@@ -66,7 +66,7 @@
     <string name="custom_dt2s_lockscreen_summary">Tocar dos veces en una zona vacía del bloqueo para apagar la pantalla</string>
     <string name="custom_dt2s_lockscreen_title">Doble toque en pantalla bloqueo</string>
     <string name="custom_dt2s_summary">Toca dos veces la barra de estado o la pantalla de bloqueo para apagar la pantalla</string>
-    <string name="custom_dt2s_title">Doble toque para suspender</string>
+    <string name="custom_dt2s_title">Doble toque en barra de estado para suspender</string>
     <string name="custom_dynamic_bar_events_title">Barra dinámica: qué mostrar</string>
     <string name="custom_dynamic_bar_keyguard_summary">Mostrar también la barra dinámica en la pantalla de bloqueo</string>
     <string name="custom_dynamic_bar_keyguard_title">Barra dinámica en pantalla de bloqueo</string>

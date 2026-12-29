@@ -64,7 +64,20 @@ private fun PrivacyEnhancementsSectionContent(
     val isEs = remember { Locale.getDefault().language.equals("es", ignoreCase = true) }
 
     var showClipboardOverlay by remember { mutableStateOf(getSecureBool(context, "custom_show_clipboard_overlay", true)) }
-    var clipboardAutoClearSec by remember { mutableIntStateOf(getSecureInt(context, "custom_clipboard_auto_clear_sec", 0)) }
+    var clipboardAutoClearMs by remember {
+        mutableIntStateOf(
+            if (getSecureBool(context, Settings.Secure.CLIPBOARD_AUTO_CLEAR_ENABLED, true)) {
+                Settings.Secure.getLongForUser(
+                    context.contentResolver,
+                    Settings.Secure.CLIPBOARD_AUTO_CLEAR_TIMEOUT,
+                    3_600_000L,
+                    android.os.UserHandle.USER_CURRENT
+                ).toInt()
+            } else {
+                0
+            }
+        )
+    }
     val sensorPrivacy = remember { context.getSystemService(SensorPrivacyManager::class.java) }
     var allSensorsOff by remember { mutableStateOf(sensorPrivacy?.isAllSensorPrivacyEnabled ?: false) }
     var usbBlockLocked by remember { mutableStateOf(getSecureBool(context, "custom_usb_block_locked", false)) }
@@ -238,22 +251,34 @@ private fun PrivacyEnhancementsSectionContent(
                     }
                 )
                 SectionDivider()
-                val clipClearOptions = listOf(0, 30, 60, 120)
-                val clipClearIndex = clipClearOptions.indexOf(clipboardAutoClearSec).let { if (it >= 0) it else 0 }
+                val clipClearOptionsMs = listOf(0, 60_000, 300_000, 3_600_000)
+                val clipClearIndex = clipClearOptionsMs.indices.minByOrNull {
+                    kotlin.math.abs(clipClearOptionsMs[it] - clipboardAutoClearMs)
+                } ?: 0
                 SegmentedRow(
                     icon = Icons.Rounded.Shield,
                     title = stringResource(R.string.custom_clipboard_auto_clear_title),
                     options = listOf(
                         stringResource(R.string.custom_udfps_ring_off),
-                        "30 s",
-                        "60 s",
-                        "2 min",
+                        "1 min",
+                        "5 min",
+                        "1 h",
                     ),
                     selectedIndex = clipClearIndex,
                     onSelect = { idx ->
-                        val sec = clipClearOptions[idx]
-                        clipboardAutoClearSec = sec
-                        putSecureInt(context, "custom_clipboard_auto_clear_sec", sec)
+                        val ms = clipClearOptionsMs[idx]
+                        clipboardAutoClearMs = ms
+                        putSecureBool(context, Settings.Secure.CLIPBOARD_AUTO_CLEAR_ENABLED, ms > 0)
+                        if (ms > 0) {
+                            Settings.Secure.putLongForUser(
+                                context.contentResolver,
+                                Settings.Secure.CLIPBOARD_AUTO_CLEAR_TIMEOUT,
+                                ms.toLong(),
+                                android.os.UserHandle.USER_CURRENT
+                            )
+                        }
+                        // Ensure legacy secondary timer stays disabled so only ClipboardService runs
+                        putSecureInt(context, "custom_clipboard_auto_clear_sec", 0)
                     }
                 )
             }

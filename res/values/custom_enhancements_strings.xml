@@ -326,7 +326,7 @@
     <!-- Pocket Mode, Gestures & Smart Heads-Up -->
     <string name="custom_pocket_mode_title">Pocket protection</string>
     <string name="custom_pocket_mode_summary">Automatically turn screen back off when woken accidentally while covered in a pocket or bag</string>
-    <string name="custom_dt2s_title">Double-tap to sleep</string>
+    <string name="custom_dt2s_title">Double-tap status bar to sleep</string>
     <string name="custom_dt2s_summary">Double-tap the status bar or lock screen to turn the display off</string>
     <string name="custom_headsup_cooldown_title">Heads-up cooldown per app</string>
     <string name="custom_headsup_landscape_title">Block heads-up in landscape</string>

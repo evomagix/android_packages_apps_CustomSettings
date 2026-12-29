@@ -105,12 +105,6 @@ private fun SystemEnhancementsSectionContent(
     var aggressiveDoze by remember { mutableStateOf(getSecureBool(context, "custom_aggressive_doze", false)) }
     var btTimeout by remember { mutableIntStateOf(getSecureInt(context, "custom_bt_off_timeout_min", 0)) }
     var hotspotTimeout by remember { mutableIntStateOf(getSecureInt(context, "custom_hotspot_off_timeout_min", 0)) }
-    var monetChroma by remember {
-        mutableIntStateOf(
-            getSecureInt(context, "custom_monet_chroma_factor", 100).coerceIn(50, 200)
-        )
-    }
-    var forceThemedIcons by remember { mutableStateOf(getSecureBool(context, "custom_force_themed_icons", false)) }
     var animScale by remember {
         mutableStateOf(
             Settings.Global.getFloat(context.contentResolver, Settings.Global.WINDOW_ANIMATION_SCALE, 1.0f)
@@ -404,31 +398,6 @@ private fun SystemEnhancementsSectionContent(
                     title = if (isEs) "Animación de apagado de pantalla" else "Screen-off animation",
                     summary = screenOffAnimSummary,
                     onClick = { activeDialog = ActiveDialog.SCREEN_OFF_ANIM }
-                )
-                SectionDivider()
-                SliderRow(
-                    icon = Icons.Rounded.Palette,
-                    title = stringResource(R.string.custom_monet_chroma_title),
-                    value = monetChroma.toFloat(),
-                    valueRange = 50f..200f,
-                    step = 5,
-                    valueLabel = "$monetChroma%",
-                    onValueChange = {
-                        val v = it.toInt().coerceIn(50, 200)
-                        monetChroma = v
-                        putSecureInt(context, "custom_monet_chroma_factor", v)
-                    }
-                )
-                SectionDivider()
-                SwitchRow(
-                    icon = Icons.Rounded.Palette,
-                    title = stringResource(R.string.custom_force_themed_icons_title),
-                    summary = stringResource(R.string.custom_force_themed_icons_summary),
-                    checked = forceThemedIcons,
-                    onCheckedChange = {
-                        forceThemedIcons = it
-                        putSecureBool(context, "custom_force_themed_icons", it)
-                    }
                 )
                 SectionDivider()
                 SwitchRow(

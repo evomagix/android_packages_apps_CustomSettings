@@ -5,6 +5,8 @@
 
 package com.customos.settings
 
+import android.content.ComponentName
+import android.content.Intent
 import android.os.UserHandle
 import lineageos.providers.LineageSettings
 import androidx.compose.animation.AnimatedVisibility
@@ -70,7 +72,6 @@ private fun StatusBarEnhancementsSectionContent(
     val isEs = remember { Locale.getDefault().language.equals("es", ignoreCase = true) }
 
     var activeDialog by remember { mutableStateOf(ActiveDialog.NONE) }
-    var overlayRefreshTick by remember { mutableIntStateOf(0) }
     var clockAutoHide by remember { mutableStateOf(getLineageSystemBool(context, LineageSettings.System.STATUS_BAR_CLOCK_AUTO_HIDE, false)) }
     var clockAmPm by remember { mutableIntStateOf(getLineageSystemInt(context, LineageSettings.System.STATUS_BAR_AM_PM, 2).coerceIn(0, 2)) }
     var sbClockChip by remember { mutableIntStateOf(getSecureInt(context, "custom_sb_clock_chip", 0).coerceIn(0, 3)) }
@@ -102,15 +103,6 @@ private fun StatusBarEnhancementsSectionContent(
     var clockPosition by remember { mutableIntStateOf(getLineageSystemInt(context, LineageSettings.System.STATUS_BAR_CLOCK, 2).coerceIn(0, 2)) }
     var clockSeconds by remember { mutableStateOf(getSecureBool(context, "clock_seconds", false)) }
     var clockWeekday by remember { mutableStateOf(getSecureBool(context, "custom_clock_weekday", false)) }
-    val signalLabel = remember(overlayRefreshTick) {
-        getSelectedOverlayLabel(context, "android.theme.customization.signal_icon", R.string.custom_iconpack_default)
-    }
-    val wifiLabel = remember(overlayRefreshTick) {
-        getSelectedOverlayLabel(context, "android.theme.customization.wifi_icon", R.string.custom_iconpack_default)
-    }
-    val batteryStyleLabel = remember(overlayRefreshTick) {
-        getSelectedOverlayLabel(context, "android.theme.customization.battery_style", R.string.custom_battery_style_default)
-    }
     val batteryPercentEntries = stringArrayResource(R.array.custom_battery_percent_entries)
     val batteryPercentValues = stringArrayResource(R.array.custom_battery_percent_values)
     val batteryPercentSummary = batteryPercentEntries.getOrNull(batteryPercentValues.indexOf(batteryPercent).coerceAtLeast(0)) ?: ""
@@ -330,17 +322,23 @@ private fun StatusBarEnhancementsSectionContent(
                 )
                 SectionDivider()
                 NavigationRow(
-                    icon = Icons.Rounded.SignalCellularAlt,
-                    title = stringResource(R.string.custom_signal_icons_title),
-                    summary = signalLabel,
-                    onClick = { activeDialog = ActiveDialog.SIGNAL_ICON }
-                )
-                SectionDivider()
-                NavigationRow(
-                    icon = Icons.Rounded.Wifi,
-                    title = stringResource(R.string.custom_wifi_icons_title),
-                    summary = wifiLabel,
-                    onClick = { activeDialog = ActiveDialog.WIFI_ICON }
+                    icon = Icons.Rounded.Palette,
+                    title = if (isEs) "Estilos de iconos (Señal, Wi-Fi y Batería)" else "Icon styles (Signal, Wi-Fi & Battery)",
+                    summary = if (isEs) "Gestiona todos los iconos desde ThemeStore sin conflictos"
+                    else "Manage all status bar icon packs in ThemeStore without conflicts",
+                    onClick = {
+                        runCatching {
+                            context.startActivity(
+                                Intent(Intent.ACTION_MAIN).apply {
+                                    component = ComponentName(
+                                        "com.android.axion.axthemestore",
+                                        "com.android.axion.axthemestore.MainActivity"
+                                    )
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                            )
+                        }
+                    }
                 )
             }
 
@@ -354,13 +352,6 @@ private fun StatusBarEnhancementsSectionContent(
                     title = stringResource(R.string.custom_battery_percent_title),
                     summary = batteryPercentSummary,
                     onClick = { activeDialog = ActiveDialog.BATTERY_PERCENT }
-                )
-                SectionDivider()
-                NavigationRow(
-                    icon = Icons.Rounded.Bolt,
-                    title = stringResource(R.string.custom_battery_style_title),
-                    summary = batteryStyleLabel,
-                    onClick = { activeDialog = ActiveDialog.BATTERY_STYLE }
                 )
                 SectionDivider()
                 SwitchRow(
@@ -534,45 +525,6 @@ private fun StatusBarEnhancementsSectionContent(
                     activeDialog = ActiveDialog.NONE
                 },
                 onDismiss = { activeDialog = ActiveDialog.NONE }
-            )
-        }
-        ActiveDialog.BATTERY_STYLE -> {
-            OverlayChoiceDialog(
-                context = context,
-                category = "android.theme.customization.battery_style",
-                title = stringResource(R.string.custom_battery_style_title),
-                defaultLabelRes = R.string.custom_battery_style_default,
-                onDismiss = { activeDialog = ActiveDialog.NONE },
-                onApplied = {
-                    overlayRefreshTick++
-                    activeDialog = ActiveDialog.NONE
-                }
-            )
-        }
-        ActiveDialog.SIGNAL_ICON -> {
-            OverlayChoiceDialog(
-                context = context,
-                category = "android.theme.customization.signal_icon",
-                title = stringResource(R.string.custom_signal_icons_title),
-                defaultLabelRes = R.string.custom_iconpack_default,
-                onDismiss = { activeDialog = ActiveDialog.NONE },
-                onApplied = {
-                    overlayRefreshTick++
-                    activeDialog = ActiveDialog.NONE
-                }
-            )
-        }
-        ActiveDialog.WIFI_ICON -> {
-            OverlayChoiceDialog(
-                context = context,
-                category = "android.theme.customization.wifi_icon",
-                title = stringResource(R.string.custom_wifi_icons_title),
-                defaultLabelRes = R.string.custom_iconpack_default,
-                onDismiss = { activeDialog = ActiveDialog.NONE },
-                onApplied = {
-                    overlayRefreshTick++
-                    activeDialog = ActiveDialog.NONE
-                }
             )
         }
         else -> Unit
