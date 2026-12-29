@@ -92,6 +92,8 @@ private fun SystemEnhancementsSectionContent(
         )
     }
     var batterySaver60Hz by remember { mutableStateOf(getSystemBool(context, "low_power_refresh_rate", true)) }
+    var bypassCharging by remember { mutableStateOf(getSecureBool(context, "custom_bypass_charging", false)) }
+    var bypassChargingGame by remember { mutableStateOf(getSecureBool(context, "custom_bypass_charging_game", false)) }
     var forceLteCaSim0 by remember {
         mutableStateOf(Settings.Global.getInt(context.contentResolver, "force_lte_ca_0", 0) == 1)
     }
@@ -240,6 +242,30 @@ private fun SystemEnhancementsSectionContent(
                     onCheckedChange = {
                         batterySaver60Hz = it
                         putSystemBool(context, "low_power_refresh_rate", it)
+                    }
+                )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.BatteryChargingFull,
+                    title = if (isEs) "Carga directa (Bypass Charging)" else "Bypass Charging",
+                    summary = if (isEs) "Alimenta el teléfono directo desde el cargador congelando la batería en su nivel actual (0 calor / 0 desgaste)"
+                    else "Power the device directly from the charger while holding the battery at its current level",
+                    checked = bypassCharging,
+                    onCheckedChange = {
+                        bypassCharging = it
+                        putSecureBool(context, "custom_bypass_charging", it)
+                    }
+                )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.SportsEsports,
+                    title = if (isEs) "Bypass automático en Modo Juego" else "Auto Bypass Charging in Game Mode",
+                    summary = if (isEs) "Activa carga directa automáticamente al jugar enchufado y vuelve a cargar al salir"
+                    else "Automatically enable bypass charging while playing games plugged in",
+                    checked = bypassChargingGame,
+                    onCheckedChange = {
+                        bypassChargingGame = it
+                        putSecureBool(context, "custom_bypass_charging_game", it)
                     }
                 )
                 SectionDivider()

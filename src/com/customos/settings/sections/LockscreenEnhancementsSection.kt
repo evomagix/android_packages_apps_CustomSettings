@@ -146,6 +146,7 @@ private fun LockscreenEnhancementsSectionContent(
     var edgeLighting by remember { mutableStateOf(getSecureBool(context, "custom_edge_lighting", true)) }
     var edgeStyle by remember { mutableIntStateOf(getSecureInt(context, "custom_edge_lighting_style", 0).coerceIn(0, 3)) }
     var edgeWidth by remember { mutableIntStateOf(getSecureInt(context, "custom_edge_lighting_width", 6).coerceIn(3, 10)) }
+    var edgeFaceDownMode by remember { mutableIntStateOf(getSecureInt(context, "custom_edge_lighting_face_down", 0).coerceIn(0, 2)) }
     var screenOffUdfps by remember { mutableStateOf(getSecureBool(context, Settings.Secure.SCREEN_OFF_UNLOCK_UDFPS_ENABLED, false)) }
     var lockscreenTimeoutMs by remember { mutableIntStateOf(getSystemInt(context, Settings.System.LOCKSCREEN_DISPLAY_TIMEOUT, -1)) }
     var aodFpOnly by remember { mutableStateOf(getSecureBool(context, Settings.Secure.DOZE_FP_ONLY, false)) }
@@ -793,6 +794,17 @@ private fun LockscreenEnhancementsSectionContent(
                                 val v = it.toInt().coerceIn(3, 10)
                                 edgeWidth = v
                                 putSecureInt(context, "custom_edge_lighting_width", v)
+                            }
+                        )
+                        SectionDivider()
+                        SegmentedRow(
+                            icon = Icons.Rounded.AutoAwesome,
+                            title = if (isEs) "Activación boca abajo (OrionOS)" else "Face-down activation (OrionOS)",
+                            options = if (isEs) listOf("Normal", "Boca abajo", "Ambos") else listOf("Normal", "Face down", "Both"),
+                            selectedIndex = edgeFaceDownMode,
+                            onSelect = { idx ->
+                                edgeFaceDownMode = idx
+                                putSecureInt(context, "custom_edge_lighting_face_down", idx)
                             }
                         )
                         SectionDivider()
