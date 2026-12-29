@@ -29,6 +29,7 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ColorLens
 import androidx.compose.material.icons.rounded.Contrast
@@ -99,10 +100,15 @@ private fun LockscreenEnhancementsSectionContent(
     var unlockAnimStyle by remember { mutableIntStateOf(getSystemInt(context, "lockscreen_unlock_animation", 0).coerceIn(0, 4)) }
     var unlockWaterFullscreen by remember { mutableStateOf(getSystemBool(context, "lockscreen_water_ripple_fullscreen", false)) }
     var unlockEffectHfr by remember { mutableStateOf(getSystemBool(context, "lockscreen_unlock_effect_hfr", false)) }
-    var lsClockStyle by remember { mutableIntStateOf(getSystemInt(context, "custom_ls_clock_style", 0).coerceIn(0, 2)) }
+    var lsClockStyle by remember { mutableIntStateOf(getSystemInt(context, "custom_ls_clock_style", 0).coerceIn(0, 3)) }
     var lsClockGlass by remember { mutableStateOf(getSystemBool(context, "custom_ls_clock_glass", false)) }
     var lsClockShadow by remember { mutableStateOf(getSystemBool(context, "custom_ls_clock_shadow", false)) }
     var lsClockTilt by remember { mutableIntStateOf(getSystemInt(context, "custom_ls_clock_tilt", 0).coerceIn(-12, 12)) }
+    var lsClockOffsetX by remember { mutableIntStateOf(getSystemInt(context, "custom_ls_clock_offset_x", 0).coerceIn(-40, 40)) }
+    var lsClockGradient by remember { mutableIntStateOf(getSystemInt(context, "custom_ls_clock_gradient", 0).coerceIn(0, 4)) }
+    var lsClockAutoColor by remember { mutableStateOf(getSystemBool(context, "custom_ls_clock_auto_color", false)) }
+    var lsClockWobble by remember { mutableStateOf(getSystemBool(context, "custom_ls_clock_charging_wobble", false)) }
+    var aodTimeoutMs by remember { mutableIntStateOf(getSecureInt(context, "doze_always_on_timeout", 0)) }
     // BlueOS Fastfetch & Dot Matrix lockscreen clocks
     var fastfetchTheme by remember { mutableIntStateOf(getSecureInt(context, "custom_fastfetch_theme", 0).coerceIn(0, 9)) }
     var fastfetchLayout by remember { mutableIntStateOf(getSecureInt(context, "custom_fastfetch_layout", 0).coerceIn(0, 2)) }
@@ -210,11 +216,47 @@ private fun LockscreenEnhancementsSectionContent(
                 SegmentedRow(
                     icon = Icons.Rounded.Schedule,
                     title = if (isEs) "Estilo de reloj de bloqueo" else "Lockscreen clock style",
-                    options = listOf("Stock", "HyperOS", "Graffiti"),
+                    options = listOf("Stock", "HyperOS", "Graffiti", "Flux"),
                     selectedIndex = lsClockStyle,
                     onSelect = { idx ->
                         lsClockStyle = idx
                         putSystemInt(context, "custom_ls_clock_style", idx)
+                    }
+                )
+                SectionDivider()
+                SegmentedRow(
+                    icon = Icons.Rounded.Palette,
+                    title = if (isEs) "Degradado del reloj" else "Clock text gradient",
+                    options = if (isEs) listOf("No", "Fondo", "Ocaso", "Océano", "Aurora")
+                    else listOf("Off", "Wallpaper", "Sunset", "Ocean", "Aurora"),
+                    selectedIndex = lsClockGradient,
+                    onSelect = { idx ->
+                        lsClockGradient = idx
+                        putSystemInt(context, "custom_ls_clock_gradient", idx)
+                    }
+                )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.Palette,
+                    title = if (isEs) "Color automático del fondo en reloj" else "Wallpaper auto-accent clock color",
+                    summary = if (isEs) "Adapta el tinte del reloj a los colores dominantes del fondo de pantalla"
+                    else "Match lockscreen clock tint to dominant wallpaper colors",
+                    checked = lsClockAutoColor,
+                    onCheckedChange = {
+                        lsClockAutoColor = it
+                        putSystemBool(context, "custom_ls_clock_auto_color", it)
+                    }
+                )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.Bolt,
+                    title = if (isEs) "Animación wobble al cargar" else "Charging wobble animation",
+                    summary = if (isEs) "Balanceo suave en el reloj grande mientras el teléfono está cargando"
+                    else "Subtle breathing wobble on the large lockscreen clock while charging",
+                    checked = lsClockWobble,
+                    onCheckedChange = {
+                        lsClockWobble = it
+                        putSystemBool(context, "custom_ls_clock_charging_wobble", it)
                     }
                 )
                 SectionDivider()
@@ -253,6 +295,20 @@ private fun LockscreenEnhancementsSectionContent(
                         val v = it.toInt().coerceIn(-12, 12)
                         lsClockTilt = v
                         putSystemInt(context, "custom_ls_clock_tilt", v)
+                    }
+                )
+                SectionDivider()
+                SliderRow(
+                    icon = Icons.Rounded.Tune,
+                    title = if (isEs) "Posición horizontal del reloj" else "Clock horizontal offset",
+                    value = lsClockOffsetX.toFloat(),
+                    valueRange = -40f..40f,
+                    step = 2,
+                    valueLabel = "${lsClockOffsetX} dp",
+                    onValueChange = {
+                        val v = it.toInt().coerceIn(-40, 40)
+                        lsClockOffsetX = v
+                        putSystemInt(context, "custom_ls_clock_offset_x", v)
                     }
                 )
                 SectionDivider()
@@ -897,6 +953,21 @@ private fun LockscreenEnhancementsSectionContent(
                     onCheckedChange = {
                         aodFpOnly = it
                         putSecureBool(context, Settings.Secure.DOZE_FP_ONLY, it)
+                    }
+                )
+                SectionDivider()
+                val aodTimeoutValues = listOf(0, 10_000, 30_000, 60_000, 120_000, 300_000)
+                val aodTimeoutIdx = aodTimeoutValues.indexOf(aodTimeoutMs).let { if (it >= 0) it else 0 }
+                SegmentedRow(
+                    icon = Icons.Rounded.Schedule,
+                    title = if (isEs) "Apagado automático de AOD" else "Always-On Display timeout",
+                    options = if (isEs) listOf("Siempre", "10s", "30s", "1m", "2m", "5m")
+                    else listOf("Always", "10s", "30s", "1m", "2m", "5m"),
+                    selectedIndex = aodTimeoutIdx,
+                    onSelect = { idx ->
+                        val ms = aodTimeoutValues[idx]
+                        aodTimeoutMs = ms
+                        putSecureInt(context, "doze_always_on_timeout", ms)
                     }
                 )
                 SectionDivider()

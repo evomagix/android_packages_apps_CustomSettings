@@ -53,6 +53,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -107,6 +108,12 @@ internal fun DuckRkpCard(
     val stage = state?.getString("stage").orEmpty()
     val error = state?.getString("error").orEmpty()
     val expiresAt = state?.getLong("expires_at", 0L) ?: 0L
+    val certState = state?.getString("certificate_state").orEmpty()
+    val revStatus = state?.getString("revocation_status").orEmpty()
+    val reqState = state?.getString("request_state").orEmpty()
+    val backoffMs = state?.getLong("retry_after_ms", 0L) ?: 0L
+    val diagReport = state?.getString("diagnostics").orEmpty()
+    var showDiag by remember { mutableStateOf(false) }
 
     Card(
         shape = RoundedCornerShape(22.dp),
@@ -195,6 +202,32 @@ internal fun DuckRkpCard(
                     Icon(Icons.Rounded.Refresh, null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(if (isEs) "Estado" else "Status")
+                }
+                if (diagReport.isNotBlank()) {
+                    OutlinedButton(onClick = { showDiag = !showDiag }) {
+                        Text(if (showDiag) (if (isEs) "Ocultar" else "Hide") else (if (isEs) "Diagnóstico" else "Diag"))
+                    }
+                }
+            }
+            if (certState.isNotEmpty() || revStatus.isNotEmpty() || backoffMs > 0L) {
+                val backoffStr = if (backoffMs > 1000L) " · Backoff: ${backoffMs / 1000}s" else ""
+                Text(
+                    text = "Cert: ${certState.ifEmpty { "-" }} · CRL: ${revStatus.ifEmpty { "-" }} · Req: ${reqState.ifEmpty { "-" }}$backoffStr",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (showDiag && diagReport.isNotBlank()) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = diagReport,
+                        style = MaterialTheme.typography.labelSmall,
+                        modifier = Modifier.padding(10.dp),
+                    )
                 }
             }
         }

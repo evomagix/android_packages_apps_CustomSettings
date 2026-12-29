@@ -98,6 +98,7 @@ private fun StatusBarEnhancementsSectionContent(
         )
     }
     var netTrafficAutoHide by remember { mutableStateOf(getLineageSecureBool(context, LineageSettings.Secure.NETWORK_TRAFFIC_AUTOHIDE, true)) }
+    var netTrafficTextScale by remember { mutableIntStateOf(getSystemInt(context, "custom_network_traffic_text_size", 100).coerceIn(70, 150)) }
     var clockPosition by remember { mutableIntStateOf(getLineageSystemInt(context, LineageSettings.System.STATUS_BAR_CLOCK, 2).coerceIn(0, 2)) }
     var clockSeconds by remember { mutableStateOf(getSecureBool(context, "clock_seconds", false)) }
     var clockWeekday by remember { mutableStateOf(getSecureBool(context, "custom_clock_weekday", false)) }
@@ -453,6 +454,20 @@ private fun StatusBarEnhancementsSectionContent(
                             onCheckedChange = {
                                 netTrafficAutoHide = it
                                 putLineageSecureBool(context, LineageSettings.Secure.NETWORK_TRAFFIC_AUTOHIDE, it)
+                            }
+                        )
+                        SectionDivider()
+                        SliderRow(
+                            icon = Icons.Rounded.Speed,
+                            title = if (isEs) "Tamaño de texto del indicador" else "Network speed text size",
+                            value = netTrafficTextScale.toFloat(),
+                            valueRange = 70f..150f,
+                            step = 5,
+                            valueLabel = "${netTrafficTextScale}%",
+                            onValueChange = {
+                                val v = it.toInt().coerceIn(70, 150)
+                                netTrafficTextScale = v
+                                putSystemInt(context, "custom_network_traffic_text_size", v)
                             }
                         )
                     }

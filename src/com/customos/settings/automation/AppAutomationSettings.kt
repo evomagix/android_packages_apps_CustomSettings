@@ -81,9 +81,11 @@ private data class AutoAppItem(
     val rotation: Int,     // 0=Sistema, 1=Girar, 2=Vertical
     val grayscale: Boolean,
     val blockSensors: Boolean,
+    val edgeToEdge: Boolean,
+    val gpuComposition: Boolean,
 ) {
     val hasAutomationRule: Boolean get() = hz != 0 || rotation != 0 || grayscale
-    val hasRule: Boolean get() = hasAutomationRule || blockSensors
+    val hasRule: Boolean get() = hasAutomationRule || blockSensors || edgeToEdge || gpuComposition
 }
 
 class AppAutomationSettings : Fragment() {
@@ -137,6 +139,20 @@ private fun AppAutomationScreen() {
             sensorBlockGlobal = true
             Settings.Global.putInt(context.contentResolver, Settings.Global.SENSOR_BLOCK, 1)
         }
+        val notchApps = updated.filter { it.edgeToEdge }.map { it.packageName }.sorted()
+        Settings.Secure.putStringForUser(
+            context.contentResolver,
+            "notch_enabled_apps",
+            notchApps.joinToString(","),
+            UserHandle.USER_CURRENT,
+        )
+        val gpuApps = updated.filter { it.gpuComposition }.map { it.packageName }.sorted()
+        Settings.Secure.putStringForUser(
+            context.contentResolver,
+            "disable_hw_overlays_apps",
+            gpuApps.joinToString(","),
+            UserHandle.USER_CURRENT,
+        )
     }
 
     val filtered = remember(apps, searchQuery, onlyConfigured) {
@@ -162,8 +178,8 @@ private fun AppAutomationScreen() {
                 Column {
                     Text(stringResource(R.string.custom_app_auto_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(
-                        if (isEs) "Hz, rotación, modo lectura y bloqueo de sensores de movimiento por app"
-                        else "Hz, rotation, reading mode, and motion sensor blocking per app",
+                        if (isEs) "Hz, rotación, lectura, SensorBlock, pantalla completa Edge-to-Edge y composición GPU por app"
+                        else "Hz, rotation, reading mode, SensorBlock, Edge-to-Edge fullscreen & GPU composition per app",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -293,6 +309,24 @@ private fun AppAutomationScreen() {
                                         )
                                     }
                                 )
+                                FilterChip(
+                                    selected = item.edgeToEdge,
+                                    onClick = {
+                                        updateApp(item.packageName) { it.copy(edgeToEdge = !it.edgeToEdge) }
+                                    },
+                                    label = {
+                                        Text(if (isEs) "Edge-to-Edge" else "Edge-to-Edge")
+                                    }
+                                )
+                                FilterChip(
+                                    selected = item.gpuComposition,
+                                    onClick = {
+                                        updateApp(item.packageName) { it.copy(gpuComposition = !it.gpuComposition) }
+                                    },
+                                    label = {
+                                        Text(if (isEs) "GPU" else "GPU")
+                                    }
+                                )
                             }
                         }
                     }
@@ -318,6 +352,14 @@ private fun loadAutoApps(context: Context): List<AutoAppItem> {
         context.contentResolver, Settings.Global.SENSOR_BLOCKED_APP
     ).orEmpty().split("|").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
 
+    val notchApps = Settings.Secure.getStringForUser(
+        context.contentResolver, "notch_enabled_apps", UserHandle.USER_CURRENT
+    ).orEmpty().split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+
+    val gpuApps = Settings.Secure.getStringForUser(
+        context.contentResolver, "disable_hw_overlays_apps", UserHandle.USER_CURRENT
+    ).orEmpty().split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+
     return pm.getInstalledApplications(PackageManager.ApplicationInfoFlags.of(0))
         .filter { (it.flags and ApplicationInfo.FLAG_SYSTEM) == 0 || pm.getLaunchIntentForPackage(it.packageName) != null }
         .map { info ->
@@ -330,6 +372,8 @@ private fun loadAutoApps(context: Context): List<AutoAppItem> {
                 rotation = r?.second ?: 0,
                 grayscale = r?.third ?: false,
                 blockSensors = info.packageName in blockedSensors,
+                edgeToEdge = info.packageName in notchApps,
+                gpuComposition = info.packageName in gpuApps,
             )
         }
         .sortedWith(compareByDescending<AutoAppItem> { it.hasRule }.thenBy { it.label.lowercase() })

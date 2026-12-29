@@ -122,6 +122,21 @@ private fun LookEnhancementsSectionContent(
             getSystemInt(context, "custom_about_phone_style", 1).coerceIn(0, 1)
         )
     }
+    var springScrollEnabled by remember {
+        mutableStateOf(getSystemBool(context, "settings_spring_scroll", false))
+    }
+    var springStiffness by remember {
+        mutableIntStateOf(getSystemInt(context, "settings_scroll_stiffness", 200).coerceIn(50, 1000))
+    }
+    var springDamping by remember {
+        mutableIntStateOf(getSystemInt(context, "settings_scroll_damping", 50).coerceIn(20, 100))
+    }
+    var springStretch by remember {
+        mutableIntStateOf(getSystemInt(context, "settings_scroll_stretch", 15).coerceIn(5, 30))
+    }
+    var springVelocity by remember {
+        mutableIntStateOf(getSystemInt(context, "settings_scroll_velocity", 25).coerceIn(0, 100))
+    }
     var switchThumbIconEnabled by remember {
         mutableStateOf(getSecureBool(context, "mist_switch_thumb_icon_enabled", false))
     }
@@ -558,6 +573,88 @@ private fun LookEnhancementsSectionContent(
                         putSystemInt(context, "custom_about_phone_style", idx)
                     }
                 )
+            }
+
+            SectionCard(
+                title = if (isEs) "Física de desplazamiento (Rebote elástico)" else "Scroll physics (Spring Bounce)",
+                icon = Icons.Rounded.AutoAwesome,
+                tone = SectionTone.PRIMARY
+            ) {
+                SwitchRow(
+                    icon = Icons.Rounded.AutoAwesome,
+                    title = if (isEs) "Rebote elástico global" else "System-wide spring scroll bounce",
+                    summary = if (isEs) "Aplica física de rebote estilo iOS/ColorOS al llegar al borde en todas las apps"
+                    else "Replace edge stretch with spring bounce physics across all apps",
+                    checked = springScrollEnabled,
+                    onCheckedChange = {
+                        springScrollEnabled = it
+                        putSystemBool(context, "settings_spring_scroll", it)
+                    }
+                )
+                AnimatedVisibility(
+                    visible = springScrollEnabled,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut()
+                ) {
+                    Column {
+                        SectionDivider()
+                        SliderRow(
+                            icon = Icons.Rounded.Tune,
+                            title = if (isEs) "Rigidez del muelle" else "Spring stiffness",
+                            value = springStiffness.toFloat(),
+                            valueRange = 50f..1000f,
+                            step = 25,
+                            valueLabel = "$springStiffness",
+                            onValueChange = {
+                                val v = it.toInt().coerceIn(50, 1000)
+                                springStiffness = v
+                                putSystemInt(context, "settings_scroll_stiffness", v)
+                            }
+                        )
+                        SectionDivider()
+                        SliderRow(
+                            icon = Icons.Rounded.Tune,
+                            title = if (isEs) "Amortiguación" else "Damping ratio",
+                            value = springDamping.toFloat(),
+                            valueRange = 20f..100f,
+                            step = 5,
+                            valueLabel = "$springDamping%",
+                            onValueChange = {
+                                val v = it.toInt().coerceIn(20, 100)
+                                springDamping = v
+                                putSystemInt(context, "settings_scroll_damping", v)
+                            }
+                        )
+                        SectionDivider()
+                        SliderRow(
+                            icon = Icons.Rounded.Tune,
+                            title = if (isEs) "Recorrido máximo de rebote" else "Maximum bounce stretch",
+                            value = springStretch.toFloat(),
+                            valueRange = 5f..30f,
+                            step = 1,
+                            valueLabel = "$springStretch%",
+                            onValueChange = {
+                                val v = it.toInt().coerceIn(5, 30)
+                                springStretch = v
+                                putSystemInt(context, "settings_scroll_stretch", v)
+                            }
+                        )
+                        SectionDivider()
+                        SliderRow(
+                            icon = Icons.Rounded.Tune,
+                            title = if (isEs) "Respuesta al impulso (fling)" else "Fling velocity response",
+                            value = springVelocity.toFloat(),
+                            valueRange = 0f..100f,
+                            step = 5,
+                            valueLabel = "$springVelocity%",
+                            onValueChange = {
+                                val v = it.toInt().coerceIn(0, 100)
+                                springVelocity = v
+                                putSystemInt(context, "settings_scroll_velocity", v)
+                            }
+                        )
+                    }
+                }
             }
 
             SectionCard(

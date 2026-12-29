@@ -69,6 +69,12 @@ private fun PrivacyEnhancementsSectionContent(
     var usbBlockLocked by remember { mutableStateOf(getSecureBool(context, "custom_usb_block_locked", false)) }
     var lockBlockPower by remember { mutableStateOf(getSecureBool(context, "custom_lockscreen_block_power", false)) }
     var disableSecureWin by remember { mutableStateOf(getSecureBool(context, "disable_secure_windows", false)) }
+    var hideScreenCapture by remember {
+        mutableStateOf(Settings.Global.getInt(context.contentResolver, "hide_screen_capture_status", 0) == 1)
+    }
+    var overrideMockLocation by remember {
+        mutableStateOf(android.os.SystemProperties.getBoolean("persist.sys.override_mock_location", false))
+    }
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -142,6 +148,32 @@ private fun PrivacyEnhancementsSectionContent(
                     onCheckedChange = {
                         disableSecureWin = it
                         putSecureBool(context, "disable_secure_windows", it)
+                    }
+                )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.Shield,
+                    title = if (isEs) "Ocultar detección de capturas y grabación" else "Hide screen capture & recording status",
+                    summary = if (isEs) "Impide que bancos y apps sepan cuándo haces captura o grabas pantalla"
+                    else "Prevent apps from detecting screenshots or screen recording via callbacks",
+                    checked = hideScreenCapture,
+                    onCheckedChange = {
+                        hideScreenCapture = it
+                        Settings.Global.putInt(context.contentResolver, "hide_screen_capture_status", if (it) 1 else 0)
+                    }
+                )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.Lock,
+                    title = if (isEs) "Ocultar ubicación simulada (Mock Location)" else "Override mock location detection",
+                    summary = if (isEs) "Oculta isMock() para que las apps no bloqueen ubicaciones simuladas"
+                    else "Hide mock provider flag from apps checking Location.isMock()",
+                    checked = overrideMockLocation,
+                    onCheckedChange = {
+                        overrideMockLocation = it
+                        runCatching {
+                            android.os.SystemProperties.set("persist.sys.override_mock_location", if (it) "true" else "false")
+                        }
                     }
                 )
                 SectionDivider()

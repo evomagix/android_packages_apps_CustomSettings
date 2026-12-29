@@ -91,6 +91,12 @@ private fun SystemEnhancementsSectionContent(
         )
     }
     var batterySaver60Hz by remember { mutableStateOf(getSystemBool(context, "low_power_refresh_rate", true)) }
+    var forceLteCaSim0 by remember {
+        mutableStateOf(Settings.Global.getInt(context.contentResolver, "force_lte_ca_0", 0) == 1)
+    }
+    var forceLteCaSim1 by remember {
+        mutableStateOf(Settings.Global.getInt(context.contentResolver, "force_lte_ca_1", 0) == 1)
+    }
     var advancedReboot by remember { mutableStateOf(getLineageSecureBool(context, LineageSettings.Secure.ADVANCED_REBOOT, false)) }
     var screenOffAnim by remember { mutableIntStateOf(getSystemInt(context, "screen_off_animation", 0).coerceIn(0, 16)) }
     var incallVibConnect by remember { mutableStateOf(getSecureBool(context, "custom_incall_vibrate_connect", true)) }
@@ -239,6 +245,32 @@ private fun SystemEnhancementsSectionContent(
                     onCheckedChange = {
                         batterySaver60Hz = it
                         putSystemBool(context, "low_power_refresh_rate", it)
+                    }
+                )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.Bolt,
+                    title = if (isEs) "Forzar LTE Carrier Aggregation (SIM 1)" else "Force LTE Carrier Aggregation (SIM 1)",
+                    summary = if (isEs) "Fuerza la agregación de bandas 4G+/LTE+ en la ranura SIM 1"
+                    else "Force LTE+ / 4G+ carrier aggregation override on SIM slot 1",
+                    checked = forceLteCaSim0,
+                    onCheckedChange = {
+                        forceLteCaSim0 = it
+                        Settings.Global.putInt(context.contentResolver, "force_lte_ca_0", if (it) 1 else 0)
+                        Settings.Global.putInt(context.contentResolver, "force_lte_ca", if (it || forceLteCaSim1) 1 else 0)
+                    }
+                )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.Bolt,
+                    title = if (isEs) "Forzar LTE Carrier Aggregation (SIM 2)" else "Force LTE Carrier Aggregation (SIM 2)",
+                    summary = if (isEs) "Fuerza la agregación de bandas 4G+/LTE+ en la ranura SIM 2 / eSIM"
+                    else "Force LTE+ / 4G+ carrier aggregation override on SIM slot 2 / eSIM",
+                    checked = forceLteCaSim1,
+                    onCheckedChange = {
+                        forceLteCaSim1 = it
+                        Settings.Global.putInt(context.contentResolver, "force_lte_ca_1", if (it) 1 else 0)
+                        Settings.Global.putInt(context.contentResolver, "force_lte_ca", if (forceLteCaSim0 || it) 1 else 0)
                     }
                 )
                 SectionDivider()
