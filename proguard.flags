@@ -1,0 +1,3 @@
+# Keep fragments instantiated by class name
+-keep class com.customos.settings.** extends androidx.fragment.app.Fragment { *; }
+-keep class com.customos.settings.nirvana.NirvanaDonutChartView { *; }

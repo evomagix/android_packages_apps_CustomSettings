@@ -1,0 +1,55 @@
+//
+// SPDX-FileCopyrightText: 2026 CustomOS
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "CustomSettings",
+
+    defaults: [
+        "SettingsLibDefaults",
+        "SpaPrivilegedLib-defaults",
+    ],
+
+    srcs: [
+        "src/**/*.java",
+        "src/**/*.kt",
+    ],
+    resource_dirs: ["res"],
+    asset_dirs: ["assets"],
+    manifest: "AndroidManifest.xml",
+
+    platform_apis: true,
+    certificate: "platform",
+    system_ext_specific: true,
+    privileged: true,
+    privapp_allowlist: "com.customos.settings.xml",
+    use_resource_processor: true,
+
+    optimize: {
+        enabled: false,
+    },
+
+    static_libs: [
+        "androidx.activity_activity-compose",
+        "androidx.appcompat_appcompat",
+        "androidx.core_core-ktx",
+        "androidx.fragment_fragment-ktx",
+        "androidx.preference_preference",
+        "androidx.recyclerview_recyclerview",
+        "com.google.android.material_material",
+        "gson",
+        "org.lineageos.platform.internal",
+        "LineagePreferenceLib",
+        "tensorflowlite_java",
+        "tflite_support_java",
+    ],
+
+    use_embedded_native_libs: true,
+    jni_libs: [
+        "libtensorflowlite_jni",
+    ],
+    aaptflags: [
+        "-0 .tflite",
+    ],
+}

@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_settings_home_style_title">Estilo de inicio de Ajustes</string>
+    <string name="custom_settings_home_style_classic">Clásico</string>
+    <string name="custom_settings_home_style_freeflow">FreeFlow Material</string>
+    <string name="custom_enhancements_style_title">Estilo de Ajustes personalizados</string>
+    <string name="custom_enhancements_style_bento">Bento Hub</string>
+    <string name="custom_enhancements_style_freeflow">FreeFlow</string>
+    <string name="custom_about_phone_style_title">Estilo de Acerca del teléfono</string>
+    <string name="custom_about_phone_style_classic">Clásico</string>
+    <string name="custom_about_phone_style_freeflow">FreeFlow</string>
+    <string name="doze_on_charge_title">Pantalla siempre activa al cargar</string>
+    <string name="doze_on_charge_summary">Activa Always-on Display automáticamente mientras el dispositivo está cargando</string>
+    <string name="radio_info_title">Información de radio</string>
+    <string name="custom_app_lock_title">Bloqueo de aplicaciones</string>
+    <string name="custom_app_lock_summary">Protege aplicaciones individuales con huella, rostro o bloqueo de pantalla</string>
+    <string name="custom_app_lock_filter_all">Todas</string>
+    <string name="custom_app_lock_filter_locked">Bloqueadas</string>
+    <string name="custom_charging_control_title">Carga inteligente</string>
+    <string name="custom_charging_control_summary">Limita el porcentaje máximo de carga o prográmala para cuidar la batería</string>
+    <!-- Gestures & Obscura -->
+    <string name="three_finger_gesture">Deslizar para capturar pantalla</string>
+    <string name="three_finger_gesture_summary">Desliza hacia abajo con tres dedos para hacer una captura de pantalla</string>
+    <string name="obscura_title">Obscura</string>
+    <string name="obscura_summary">Ocultación de aplicaciones, aislamiento (sandbox) y suplantación de ajustes</string>
+    <string name="obscura_apps_title">Control de aplicaciones</string>
+    <string name="obscura_manage_apps_title">Gestionar aplicaciones</string>
+    <string name="obscura_manage_apps_summary">Configura ocultación, aislamiento y suplantación por aplicación</string>
+    <string name="obscura_backup_menu_import">Importar ajustes</string>
+    <string name="obscura_backup_menu_export">Exportar ajustes</string>
+    <string name="obscura_backup_export_success">Ajustes exportados correctamente</string>
+    <string name="obscura_backup_export_failed">Error al exportar los ajustes</string>
+    <string name="obscura_backup_import_success">Ajustes importados. Reinicia las aplicaciones afectadas para aplicar todos los cambios.</string>
+    <string name="obscura_backup_import_failed">Archivo de copia de seguridad no válido</string>
+    <string name="obscura_save_failed">No se pudieron guardar los ajustes de Obscura. Recargando la configuración guardada.</string>
+    <string name="obscura_load_failed">No se pudieron cargar los ajustes de Obscura. Cierra esta página e inténtalo de nuevo.</string>
+    <string name="obscura_import_confirm">¿Reemplazar tu configuración de Obscura con esta copia de seguridad? Reinicia las aplicaciones afectadas tras importar para aplicar todos los cambios.</string>
+    <string name="obscura_reset_app">Restablecer ajustes de la aplicación</string>
+    <string name="obscura_reset_app_message">¿Eliminar todos los controles de Obscura y selecciones guardadas para %1$s? Se conservarán los datos de la aplicación y las reglas de otras apps.</string>
+    <string name="obscura_reboot_dialog_title">Reiniciar sistema</string>
+    <string name="obscura_reboot_dialog_message">Desactivar las restricciones de visibilidad o de Play Store requiere reiniciar el sistema para que los cambios surtan efecto en todos los lanzadores, Play Store y servicios del sistema.\n\n¿Quieres reiniciar ahora?</string>
+    <string name="obscura_reboot_dialog_button_now">Reiniciar ahora</string>
+    <string name="obscura_reboot_dialog_button_later">Reiniciar más tarde</string>
+    <string name="obscura_detach_playstore_title">Desvincular de Play Store</string>
+    <string name="obscura_detach_playstore_summary">Oculta la aplicación de Google Play Store para evitar actualizaciones automáticas</string>
+
+    <!-- PowerInsight -->
+    <string name="power_insight_title">PowerInsight</string>
+    <string name="power_insight_summary">Análisis avanzado de batería y monitorización en tiempo real</string>
+    <string name="power_insight_tab_live">En vivo</string>
+    <string name="power_insight_tab_history">Historial</string>
+    <string name="power_insight_tab_apps">Apps</string>
+    <string name="power_insight_tab_settings">Ajustes</string>
+    <string name="power_insight_session_details">Detalles de la sesión</string>
+    <string name="power_insight_navigate_up">Subir</string>
+    <string name="power_insight_status_service_unavailable">Servicio no disponible</string>
+    <string name="power_insight_status_paused">Monitorización en pausa</string>
+    <string name="power_insight_status_charging">Cargando · monitorizando</string>
+    <string name="power_insight_status_active">Monitorización activa</string>
+    <string name="power_insight_service_unavailable_title">Servicio Power Insight no disponible</string>
+    <string name="power_insight_service_unavailable_body">El servicio del sistema power_insight no se está ejecutando, por lo que no se puede leer telemetría. Se reconectará automáticamente si el servicio se inicia.</string>
+    <string name="power_insight_mode_charging">Cargando</string>
+    <string name="power_insight_mode_discharging">Descargando</string>
+    <string name="power_insight_samples_none">sin muestras</string>
+    <string name="power_insight_samples_count">%1$d muestras</string>
+    <string name="power_insight_chart_empty_charging">No hay muestras de carga en este intervalo</string>
+    <string name="power_insight_chart_empty_discharging">No hay muestras de descarga en este intervalo</string>
+    <string name="power_insight_stat_average">Media</string>
+    <string name="power_insight_stat_minimum">Mínimo</string>
+    <string name="power_insight_stat_maximum">Máximo</string>
+    <string name="power_insight_axis_oldest">más antiguo</string>
+    <string name="power_insight_axis_now">ahora</string>
+    <string name="power_insight_chart_a11y_charging">Gráfico de corriente de carga en %1$d muestras. Media %2$d miliamperios, mínimo %3$d, máximo %4$d.</string>
+    <string name="power_insight_chart_a11y_discharging">Gráfico de corriente de descarga en %1$d muestras. Media %2$d miliamperios, mínimo %3$d, máximo %4$d.</string>
+    <string name="power_insight_battery_health">Salud de la batería</string>
+    <string name="power_insight_cycles">%1$d ciclos</string>
+    <string name="power_insight_session">Sesión</string>
+    <string name="power_insight_session_value">Detalles</string>
+    <string name="power_insight_session_sub">Carga y descarga</string>
+    <string name="power_insight_active_drain">Consumo activo</string>
+    <string name="power_insight_idle_drain">Consumo en reposo</string>
+    <string name="power_insight_screen_on_lower">pantalla encendida</string>
+    <string name="power_insight_screen_off_lower">pantalla apagada</string>
+    <string name="power_insight_screen_on">Pantalla encendida</string>
+    <string name="power_insight_screen_off">Pantalla apagada</string>
+    <string name="power_insight_deep_sleep">Sueño profundo</string>
+    <string name="power_insight_held_awake">Mantenido activo</string>
+    <string name="power_insight_total_time">Tiempo total</string>
+    <string name="power_insight_history_empty_title">Aún no hay historial</string>
+    <string name="power_insight_history_empty_body">El desglose por horas aparecerá cuando el monitor lleve ejecutándose una hora completa.</string>
+    <string name="power_insight_drain_by_hour">Consumo por hora</string>
+    <string name="power_insight_screen_on_duration">Pantalla encendida %1$s</string>
+    <string name="power_insight_drain_percent">−%1$d%%</string>
+    <string name="power_insight_peak_percent">pico %1$d%%</string>
+    <string name="power_insight_hourly_a11y">Consumo horario de batería en %1$d horas. Pico del %2$d por ciento a las %3$s.</string>
+    <string name="power_insight_apps_empty_title">Aún no hay uso de aplicaciones</string>
+    <string name="power_insight_apps_empty_body">El consumo por aplicación se calcula mientras el dispositivo funciona con batería tras una carga.</string>
+    <string name="power_insight_since_last_charge">Desde la última carga</string>
+    <string name="power_insight_apps_summary">%1$d apps · %2$s en total</string>
+    <string name="power_insight_app_row_detail">%1$d%% · 1er plano %2$s · 2º plano %3$s</string>
+    <string name="power_insight_unknown_app">Desconocida</string>
+    <string name="power_insight_session_window">%1$s  →  %2$s</string>
+    <string name="power_insight_ongoing">en curso</string>
+    <string name="power_insight_charged">Cargado</string>
+    <string name="power_insight_used">Usado</string>
+    <string name="power_insight_charging_rate">Velocidad de carga</string>
+    <string name="power_insight_discharge_rate">Velocidad de descarga</string>
+    <string name="power_insight_approx">≈ %1$s</string>
+    <string name="power_insight_mah_percent">%1$s · %2$s</string>
+    <string name="power_insight_split_estimate_note">El consumo con pantalla apagada se reparte entre sueño profundo y tiempo activo usando una ponderación 1:5, por lo que es una estimación y no una medición exacta.</string>
+    <string name="power_insight_design_capacity">Capacidad de diseño</string>
+    <string name="power_insight_full_charge_capacity">Capacidad de carga completa</string>
+    <string name="power_insight_reported_status">Estado reportado</string>
+    <string name="power_insight_unknown">Desconocido</string>
+    <string name="power_insight_capacity_health">Salud por capacidad</string>
+    <string name="power_insight_cycle_count">Número de ciclos</string>
+    <string name="power_insight_cycle_health">Salud por ciclos</string>
+    <string name="power_insight_health_weighting_note">Ponderado como 70%% capacidad + 30%% ciclos.</string>
+    <string name="power_insight_overall">General</string>
+    <string name="power_insight_health_a11y">Salud general de la batería %1$d por ciento</string>
+    <string name="power_insight_group_general">General</string>
+    <string name="power_insight_group_auto_reset">Reinicio automático</string>
+    <string name="power_insight_group_alarms">Alarmas</string>
+    <string name="power_insight_notif_interval">Intervalo de actualización</string>
+    <string name="power_insight_notif_interval_summary">Cada %1$d segundos</string>
+    <string name="power_insight_notif_toggle">Mostrar notificación</string>
+    <string name="power_insight_notif_toggle_summary">Mantiene el consumo de corriente y el nivel de batería en la barra de estado</string>
+    <string name="power_insight_interval_5s">5 segundos</string>
+    <string name="power_insight_interval_10s">10 segundos</string>
+    <string name="power_insight_interval_15s">15 segundos</string>
+    <string name="power_insight_interval_30s">30 segundos</string>
+    <string name="power_insight_interval_60s">60 segundos</string>
+    <string name="power_insight_auto_reset_level_title">Reiniciar al nivel de batería</string>
+    <string name="power_insight_auto_reset_level_summary">Borra las estadísticas cuando la carga alcanza el nivel indicado abajo</string>
+    <string name="power_insight_auto_reset_level_percent">Nivel de reinicio</string>
+    <string name="power_insight_reset_plugged">Reiniciar al enchufar</string>
+    <string name="power_insight_reset_plugged_summary">Inicia una nueva sesión cada vez que se conecta un cargador</string>
+    <string name="power_insight_reset_reboot">Reiniciar al apagar o reiniciar</string>
+    <string name="power_insight_reset_reboot_summary">Descarta las estadísticas cuando se reinicia el dispositivo</string>
+    <string name="power_insight_battery_alarm_title">Alarma de nivel de batería</string>
+    <string name="power_insight_battery_alarm_summary">Avisa cuando la batería supera o baja de los niveles inferiores</string>
+    <string name="power_insight_alarm_frequency">Repetir</string>
+    <string name="power_insight_alarm_sound">Sonido de alarma</string>
+    <string name="power_insight_alarm_vibrate">Vibrar</string>
+    <string name="power_insight_alarm_vibrate_summary">Vibra además de reproducir el sonido de alarma</string>
+    <string name="power_insight_full_charge_alarm">Alarma de carga completa</string>
+    <string name="power_insight_full_charge_alarm_summary">Avisa cuando la batería alcanza el 100%%</string>
+    <string name="power_insight_manual_reset">Restablecer estadísticas</string>
+    <string name="power_insight_manual_reset_summary">Borra todos los datos de uso, atribución e historial</string>
+    <string name="power_insight_alarm_freq_once">Solo una vez</string>
+    <string name="power_insight_alarm_freq_1">Cada 1%% de cambio</string>
+    <string name="power_insight_alarm_freq_5">Cada 5%% de cambio</string>
+    <string name="power_insight_alarm_freq_10">Cada 10%% de cambio</string>
+    <string name="power_insight_alarm_freq_5min">Cada 5 minutos</string>
+    <string name="power_insight_threshold_low">Bajo %1$d%%</string>
+    <string name="power_insight_threshold_high">Alto %1$d%%</string>
+    <string name="power_insight_reset_confirm_title">¿Restablecer estadísticas?</string>
+    <string name="power_insight_reset_confirm_body">Esto borrará todo el uso registrado de batería, la atribución por aplicación y el historial de flujo. No se puede deshacer.</string>
+    <string name="power_insight_reset">Restablecer</string>
+    <string name="power_insight_cancel">Cancelar</string>
+    <string name="power_insight_confirm">Confirmar</string>
+    <string name="power_insight_close">Cerrar</string>
+    <string name="power_insight_none">Ninguno</string>
+    <string name="power_insight_percent_value">%1$d%%</string>
+    <string name="power_insight_placeholder_dash">—</string>
+    <string name="search_apps">Buscar aplicaciones</string>
+    <string name="clear_search">Borrar búsqueda</string>
+
+    <!-- System & Spoofing Tweaks -->
+    <string name="custom_system_tweaks_category">Sistema y suplantación</string>
+    <string name="custom_disable_secure_windows_title">Ignorar restricciones de captura</string>
+    <string name="custom_disable_secure_windows_summary">Permite capturas y grabación de pantalla en aplicaciones que las bloquean (FLAG_SECURE)</string>
+    <string name="custom_status_bar_title">Barra de estado</string>
+    <string name="custom_status_bar_summary">Posición del reloj, iconos del sistema, tráfico de red y control de brillo</string>
+    <string name="custom_buttons_category">Botones y gestos</string>
+    <string name="custom_buttons_title">Botones</string>
+    <string name="custom_buttons_summary">Personaliza la barra de navegación, teclas de volumen y acciones de botones</string>
+    <string name="custom_power_menu_title">Menú de encendido</string>
+    <string name="custom_power_menu_summary">Configura el reinicio avanzado, captura de pantalla y opciones de apagado</string>
+    <string name="custom_touchscreen_gestures_title">Gestos táctiles</string>
+    <string name="custom_touchscreen_gestures_summary">Configura gestos en la pantalla táctil y con pantalla apagada</string>
+
+    <!-- Motor Monet -->
+    <string name="monet_engine_title">Motor Monet</string>
+    <string name="monet_engine_summary">Personaliza el estilo de paleta Material You, color de acento, croma y luminancia</string>
+    <string name="monet_palette_category">Estilo de paleta</string>
+    <string name="monet_style_title">Estilo del tema</string>
+    <string name="monet_accent_category">Color base personalizado</string>
+    <string name="monet_accent_enabled_title">Usar color de acento personalizado</string>
+    <string name="monet_accent_enabled_summary">Anular el color extraído del fondo de pantalla</string>
+    <string name="monet_accent_preset_title">Preajuste de color</string>
+    <string name="monet_accent_hex_title">Código hexadecimal personalizado</string>
+    <string name="monet_invalid_hex">Color hexadecimal no válido (ej. #1B6EF3)</string>
+    <string name="monet_tuning_category">Ajuste de color HCT</string>
+    <string name="monet_chroma_title">Croma (saturación %)</string>
+    <string name="monet_chroma_summary">Ajusta la intensidad de los colores en las paletas del sistema</string>
+    <string name="monet_luminance_title">Luminancia (%)</string>
+    <string name="monet_luminance_summary">Ajusta el brillo de los tonos en las paletas del sistema</string>
+    <string name="monet_tint_background_title">Teñir fondos</string>
+    <string name="monet_tint_background_summary">Aplicar un sutil tinte del color de acento a superficies neutras y fondos</string>
+    <string name="monet_amoled_black_title">Negro puro AMOLED</string>
+    <string name="monet_amoled_black_summary">Sustituye los fondos oscuros por negro puro (#000000)</string>
+    <string name="monet_reset_title">Restablecer ajustes de Monet</string>
+    <string name="monet_reset_summary">Restaurar los valores predeterminados del motor Monet</string>
+    <string name="monet_reset_done">Ajustes de Monet restaurados a los valores predeterminados</string>
+
+    <string-array name="monet_style_entries">
+        <item>Automático (Fondo de pantalla y estilo)</item>
+        <item>Punto tonal</item>
+        <item>Vibrante</item>
+        <item>Expresivo</item>
+        <item>Spritz (Neutro)</item>
+        <item>Arcoíris</item>
+        <item>Macedonia</item>
+        <item>Monocromo</item>
+        <item>CMF</item>
+    </string-array>
+
+    <string-array name="monet_accent_preset_entries">
+        <item>Azul Google (#1B6EF3)</item>
+        <item>Esmeralda (#00897B)</item>
+        <item>Índigo (#3949AB)</item>
+        <item>Carmesí (#D32F2F)</item>
+        <item>Ámbar (#F57C00)</item>
+        <item>Violeta (#7B1FA2)</item>
+        <item>Cian (#0097A7)</item>
+        <item>Rosa (#C2185B)</item>
+        <item>Lima (#689F38)</item>
+    </string-array>
+
+    <!-- Play Integrity -->
+    <string name="custom_status_bar_settings_category">Ajustes de la barra de estado</string>
+    <string name="custom_battery_percent_title">Porcentaje de batería</string>
+    <string name="custom_battery_percent_hidden">Oculto</string>
+    <string name="custom_battery_percent_inside">Dentro del icono</string>
+    <string name="custom_battery_percent_next">Junto al icono</string>
+    <string name="custom_dbe_configure_events_title">Configurar eventos de la barra dinámica</string>
+    <string name="custom_dbe_configure_events_summary">Elige qué actividades en vivo y alertas se muestran</string>
+    <string name="custom_credits_summary">Basado en CustomOS. Barra dinámica de crDroid / AxionAOSP. Estilos de volumen inspirados en RisingOS (minaripenguin). Paquetes de iconos de la barra de estado por DrDisagree, Advaith Bhat, rdx420 y F5LAYD, estilos de batería de Iconify, todo vía crDroid / AxionOS.</string>
+    <string name="font_category_title">Fuente</string>
+    <string name="font_category_summary">Seleccionar una fuente</string>
+
+    <!-- Prevent ringing gesture cycle option -->
+    <string name="prevent_ringing_option_cycle">Alternar entre modos</string>
+    <string name="prevent_ringing_option_cycle_summary">Alternar entre sonido, vibración y silencio</string>
+
+    <!-- Desktop mode app handle style -->
+    <string name="desktop_mode_app_handle_style_title">Estilo del asa de apps</string>
+    <string name="desktop_mode_app_handle_style_pill">Píldora</string>
+    <string name="desktop_mode_app_handle_style_hidden">Oculta</string>
+    <string name="desktop_mode_app_handle_style_dots">Tres puntos</string>
+
+    <!-- Ambient wake toggles -->
+    <string name="doze_gesture_ambient_title">Mostrar pantalla ambiente</string>
+    <string name="doze_gesture_ambient_summary">Mostrar la pantalla ambiente en lugar de encender la pantalla completa</string>
+
+    <!-- Running services - Background processes tab -->
+    <string name="background_processes_settings_title">Procesos en segundo plano</string>
+
+    <!-- Network traffic position -->
+    <string name="custom_net_traffic_position_title">Posición del monitor de red</string>
+    <string name="custom_net_traffic_pos_left">Izquierda</string>
+    <string name="custom_net_traffic_pos_right">Derecha (señal)</string>
+
+    <!-- Smart 5G -->
+    <string name="smart_5g_title">Smart 5G</string>
+    <string name="smart_5g_summary">Cambiar automáticamente entre 5G y 4G para ahorrar batería</string>
+</resources>

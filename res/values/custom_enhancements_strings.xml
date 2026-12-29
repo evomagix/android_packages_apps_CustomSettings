@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: CustomOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Display settings: CustomOS section -->
+    <string name="custom_category_title">CustomOS</string>
+    <string name="custom_dynamic_bar_title">Dynamic bar</string>
+    <string name="custom_dynamic_bar_summary">Show music, calls and ongoing activities in a live pill on the status bar</string>
+    <string name="custom_dynamic_bar_keyguard_title">Dynamic bar on lock screen</string>
+    <string name="custom_dynamic_bar_keyguard_summary">Also show the dynamic bar on the lock screen</string>
+    <string name="custom_dynamic_bar_events_title">Dynamic bar: what to show</string>
+    <string name="custom_dbe_media_title">Media</string>
+    <string name="custom_dbe_media_summary">Music and video playing</string>
+    <string name="custom_dbe_call_title">Calls</string>
+    <string name="custom_dbe_call_summary">Ongoing phone calls</string>
+    <string name="custom_dbe_promoted_ongoing_title">Ongoing activities</string>
+    <string name="custom_dbe_promoted_ongoing_summary">Navigation, rides, deliveries and other live updates</string>
+    <string name="custom_dbe_timer_title">Timers</string>
+    <string name="custom_dbe_timer_summary">Running timers</string>
+    <string name="custom_dbe_stopwatch_title">Stopwatch</string>
+    <string name="custom_dbe_stopwatch_summary">Running stopwatch</string>
+    <string name="custom_dbe_audio_recording_title">Recording</string>
+    <string name="custom_dbe_audio_recording_summary">Audio recording in progress</string>
+    <string name="custom_dbe_aosp_chip_title">System chips</string>
+    <string name="custom_dbe_aosp_chip_summary">Screen recording, casting and other system chips</string>
+    <string name="custom_dbe_notification_title">Notifications</string>
+    <string name="custom_dbe_notification_summary">New notification previews</string>
+    <string name="custom_dbe_charging_title">Charging</string>
+    <string name="custom_dbe_charging_summary">Charging status</string>
+    <string name="custom_dbe_bluetooth_title">Bluetooth devices</string>
+    <string name="custom_dbe_bluetooth_summary">Earbuds and other devices connecting</string>
+    <string name="custom_dbe_alarm_title">Alarms</string>
+    <string name="custom_dbe_alarm_summary">Upcoming alarms</string>
+    <string name="custom_dbe_ringer_title">Ringer mode</string>
+    <string name="custom_dbe_ringer_summary">Sound, vibrate and silent changes</string>
+    <string name="custom_dbe_torch_title">Flashlight</string>
+    <string name="custom_dbe_torch_summary">Flashlight on</string>
+    <string name="custom_dbe_vpn_title">VPN</string>
+    <string name="custom_dbe_vpn_summary">VPN connected</string>
+    <string name="custom_dbe_hotspot_title">Hotspot</string>
+    <string name="custom_dbe_hotspot_summary">Hotspot on</string>
+    <string name="custom_dbe_clipboard_title">Clipboard</string>
+    <string name="custom_dbe_clipboard_summary">Copied text</string>
+    <string name="custom_dbe_app_switch_title">App switch</string>
+    <string name="custom_dbe_app_switch_summary">Switching between apps</string>
+    <string name="custom_dbe_biometric_unlock_title">Unlock</string>
+    <string name="custom_dbe_biometric_unlock_summary">Fingerprint or face unlock</string>
+    <string name="custom_dbe_sports_title">Sports</string>
+    <string name="custom_dbe_sports_summary">Live scores</string>
+    <!-- Volume panel style -->
+    <string name="custom_volume_category">Volume panel</string>
+    <string name="custom_axion_volume_title">AxionOS volume panel</string>
+    <string name="custom_axion_volume_summary">The AxionOS panel with the ringer switch and expandable sliders. Turn off to use the styles below. Restart SystemUI to apply</string>
+    <string name="custom_volume_style_title">Volume slider style</string>
+    <string-array name="custom_volume_style_entries">
+        <item>Stock</item>
+        <item>Double layer</item>
+        <item>Gradient</item>
+        <item>Neumorph</item>
+        <item>Neumorph outline</item>
+        <item>Outline</item>
+        <item>Shaded layer</item>
+    </string-array>
+    <string-array name="custom_volume_style_values">
+        <item>0</item><item>1</item><item>2</item><item>3</item><item>4</item><item>5</item><item>6</item>
+    </string-array>
+    <!-- Custom Enhancements -->
+    <string name="custom_about_category">About CustomOS</string>
+    <string name="custom_enhancements_title">Custom Settings</string>
+    <string name="custom_enhancements_summary">Dynamic bar, volume panel, shade and more</string>
+    <string name="custom_shade_category">Notification shade</string>
+    <string name="custom_split_shade_title">Separate Quick Settings</string>
+    <string name="custom_split_shade_summary">Swipe down on the left for notifications and on the right for Quick Settings. Turn off to combine them.</string>
+    <string name="custom_volume_top_title">Volume panel at the top</string>
+    <string name="custom_volume_top_summary">Show a wide volume bar across the top of the screen</string>
+    <string name="custom_look_category">Look and feel</string>
+    <string name="custom_settings_home_style_title">Settings home style</string>
+    <string name="custom_settings_home_style_classic">Classic</string>
+    <string name="custom_settings_home_style_freeflow">FreeFlow Material</string>
+    <string name="custom_enhancements_style_title">Custom Settings style</string>
+    <string name="custom_enhancements_style_bento">Bento Hub</string>
+    <string name="custom_enhancements_style_freeflow">FreeFlow</string>
+    <string name="custom_about_phone_style_title">About phone style</string>
+    <string name="custom_about_phone_style_classic">Classic</string>
+    <string name="custom_about_phone_style_freeflow">FreeFlow</string>
+    <string name="doze_on_charge_title">Always show when charging</string>
+    <string name="doze_on_charge_summary">Enable Always-on Display automatically while charging</string>
+    <string name="radio_info_title">Radio info</string>
+    <string name="custom_credits_title">Credits</string>
+    <string name="custom_credits_summary">Built on CustomOS. Dynamic bar from crDroid / AxionAOSP. Volume styles inspired by RisingOS (minaripenguin). Status bar icon packs by DrDisagree, Advaith Bhat, rdx420 and F5LAYD, battery styles from Iconify, all via crDroid / AxionOS.</string>
+    <string name="custom_fp_icon_title">Fingerprint icon</string>
+    <string-array name="custom_fp_icon_entries">
+        <item>Stock</item>
+        <item>Ripple</item>
+        <item>Dots</item>
+        <item>Ring</item>
+        <item>Vane</item>
+        <item>Scan</item>
+        <item>Glow ring</item>
+    </string-array>
+    <string-array name="custom_fp_icon_values">
+        <item>0</item><item>1</item><item>2</item><item>3</item><item>4</item><item>5</item><item>6</item>
+    </string-array>
+    <!-- Lock screen glance stack -->
+    <string name="custom_lockscreen_category">Lock screen</string>
+    <string name="custom_glance_title">Glance stack</string>
+    <string name="custom_glance_summary">Swipeable cards below the fingerprint sensor: music, battery and next alarm</string>
+    <string name="custom_ios_capsules_title">Frosted status capsules</string>
+    <string name="custom_ios_capsules_summary">Battery, Wi-Fi, mobile data, alarm and sound pills below the lock screen clock</string>
+    <string name="custom_edge_lighting_title">Edge lighting</string>
+    <string name="custom_edge_lighting_summary">Pulse screen edges with your accent color on AOD notifications</string>
+    <string name="custom_udfps_ring_title">Fingerprint glow ring</string>
+    <string name="custom_udfps_ring_off">Off</string>
+    <string name="custom_udfps_ring_white">White</string>
+    <string name="custom_udfps_ring_monet">Monet</string>
+    <string name="custom_lockscreen_block_qs_title">Block Quick Settings on lock screen</string>
+    <string name="custom_lockscreen_block_qs_summary">Prevent pulling down Quick Settings while the device is locked</string>
+    <string name="custom_lockscreen_charging_info_title">Advanced charging info</string>
+    <string name="custom_lockscreen_charging_info_summary">Show live wattage (W), current (mA) and battery temperature on lock screen</string>
+
+    <!-- About Phone Hero -->
+    <string name="custom_os_version_title">CustomOS version</string>
+    <string name="about_hero_processor">Processor</string>
+    <string name="about_hero_ram">Memory (RAM)</string>
+    <string name="about_hero_ram_format">%1$s free / %2$s</string>
+    <string name="about_hero_storage">Storage</string>
+    <string name="about_hero_battery">Battery</string>
+    <string name="about_hero_battery_charging">%1$d%% · Charging</string>
+    <string name="about_hero_display">Display</string>
+    <string name="about_hero_kernel">Kernel &amp; Security</string>
+    <!-- Classic Quick Settings -->
+    <string name="custom_qs_category">Quick Settings</string>
+    <string name="custom_qs_classic_title">Classic Quick Settings</string>
+    <string name="custom_qs_classic_summary">Big tiles, two per row, filled with your accent color when on</string>
+    <string name="custom_qs_show_blur_slider_title">Blur intensity slider</string>
+    <string name="custom_qs_show_blur_slider_summary">Show a slider in expanded Quick Settings to adjust background blur in real time</string>
+    <string name="custom_qs_tile_haptic_title">Tile haptic feedback</string>
+    <string name="custom_qs_tile_haptic_summary">Vibrate when tapping or long-pressing Quick Settings tiles</string>
+    <string name="custom_qs_tile_anim_style_title">Tile tap animation</string>
+    <string name="custom_qs_tile_anim_none">None</string>
+    <string name="custom_qs_tile_anim_flip_y">Flip horizontally</string>
+    <string name="custom_qs_tile_anim_flip_x">Flip vertically</string>
+    <string name="custom_qs_tile_anim_rotate">Rotate</string>
+    <string-array name="custom_qs_tile_anim_entries">
+        <item>@string/custom_qs_tile_anim_none</item>
+        <item>@string/custom_qs_tile_anim_flip_y</item>
+        <item>@string/custom_qs_tile_anim_flip_x</item>
+        <item>@string/custom_qs_tile_anim_rotate</item>
+    </string-array>
+    <string-array name="custom_qs_tile_anim_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="custom_qs_media_squiggly_title">Squiggly media progress bar</string>
+    <string name="custom_qs_media_squiggly_summary">Animate the media player progress bar as a wave during playback</string>
+    <string name="custom_qs_show_brightness_title">Brightness slider</string>
+    <string name="custom_qs_brightness_hidden">Hidden</string>
+    <string name="custom_qs_brightness_expanded">Expanded panel only</string>
+    <string name="custom_qs_brightness_always">Always visible (QQS &amp; QS)</string>
+    <string-array name="custom_qs_show_brightness_entries">
+        <item>@string/custom_qs_brightness_hidden</item>
+        <item>@string/custom_qs_brightness_expanded</item>
+        <item>@string/custom_qs_brightness_always</item>
+    </string-array>
+    <string-array name="custom_qs_show_brightness_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string name="custom_qs_brightness_position_title">Brightness slider position</string>
+    <string name="custom_qs_brightness_top">Top</string>
+    <string name="custom_qs_brightness_bottom">Bottom</string>
+    <string-array name="custom_qs_brightness_position_entries">
+        <item>@string/custom_qs_brightness_top</item>
+        <item>@string/custom_qs_brightness_bottom</item>
+    </string-array>
+    <string-array name="custom_qs_brightness_position_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string name="custom_qs_auto_brightness_title">Auto-brightness icon</string>
+    <string name="custom_qs_auto_brightness_summary">Show the adaptive brightness toggle next to the slider</string>
+    <string name="custom_qs_columns_title">Tile columns</string>
+    <string name="custom_qs_columns_auto">Automatic</string>
+    <string name="custom_qs_columns_2">2 columns</string>
+    <string name="custom_qs_columns_3">3 columns</string>
+    <string name="custom_qs_columns_4">4 columns</string>
+    <string-array name="custom_qs_columns_entries">
+        <item>@string/custom_qs_columns_auto</item>
+        <item>@string/custom_qs_columns_2</item>
+        <item>@string/custom_qs_columns_3</item>
+        <item>@string/custom_qs_columns_4</item>
+    </string-array>
+    <string-array name="custom_qs_columns_values" translatable="false">
+        <item>0</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string name="custom_qs_tile_shape_title">Tile shape</string>
+    <string name="custom_qs_tile_shape_default">Default</string>
+    <string name="custom_qs_tile_shape_pill">Pill / Circle</string>
+    <string name="custom_qs_tile_shape_rounded">Rounded square</string>
+    <string name="custom_qs_tile_shape_square">Square</string>
+    <string name="custom_qs_panel_opacity_title">Panel background opacity</string>
+    <string name="custom_qs_header_carrier_title">Header carrier label</string>
+    <string name="custom_qs_header_carrier_summary">Show mobile carrier name in the Quick Settings header</string>
+    <string name="custom_qs_header_battery_title">Header battery indicator</string>
+    <string name="custom_qs_header_battery_summary">Show battery icon and percentage in the Quick Settings header</string>
+    <string name="custom_qs_header_date_title">Header date</string>
+    <string name="custom_qs_header_date_summary">Show the date next to the clock in the Quick Settings header</string>
+    <string-array name="custom_qs_tile_shape_entries">
+        <item>@string/custom_qs_tile_shape_default</item>
+        <item>@string/custom_qs_tile_shape_pill</item>
+        <item>@string/custom_qs_tile_shape_rounded</item>
+        <item>@string/custom_qs_tile_shape_square</item>
+    </string-array>
+    <string-array name="custom_qs_tile_shape_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <!-- Status bar icon styles -->
+    <string name="custom_icons_category">Status bar icons</string>
+    <string name="custom_signal_icons_title">Signal icon style</string>
+    <string name="custom_wifi_icons_title">Wi-Fi icon style</string>
+    <string name="custom_iconpack_default">Forlorn (default)</string>
+    <string name="custom_battery_style_title">Battery style</string>
+    <string name="custom_battery_style_default">Default (from Status bar settings)</string>
+    <!-- Restart SystemUI -->
+    <string name="custom_restart_systemui_title">Restart SystemUI</string>
+    <string name="custom_restart_systemui_summary">Reload the status bar, lock screen and Quick Settings</string>
+    <string name="custom_restart_systemui_toast">Restarting SystemUI…</string>
+
+    <!-- Monet Engine -->
+    <string name="monet_engine_title">Monet Engine</string>
+    <string name="monet_engine_summary">Customize Material You palette style, accent color, chroma, and luminance</string>
+    <string name="monet_palette_category">Palette style</string>
+    <string name="monet_style_title">Theme style</string>
+    <string name="monet_accent_category">Custom seed color</string>
+    <string name="monet_accent_enabled_title">Use custom accent color</string>
+    <string name="monet_accent_enabled_summary">Override wallpaper-extracted seed color</string>
+    <string name="monet_accent_preset_title">Color preset</string>
+    <string name="monet_accent_hex_title">Custom Hex code</string>
+    <string name="monet_invalid_hex">Invalid hex color (e.g. #1B6EF3)</string>
+    <string name="monet_tuning_category">HCT color tuning</string>
+    <string name="monet_chroma_title">Chroma (saturation %)</string>
+    <string name="monet_chroma_summary">Adjust color vibrancy across system palettes</string>
+    <string name="monet_luminance_title">Luminance (%)</string>
+    <string name="monet_luminance_summary">Adjust tone brightness across system palettes</string>
+    <string name="monet_tint_background_title">Tint backgrounds</string>
+    <string name="monet_tint_background_summary">Apply subtle accent tint to neutral surfaces and backgrounds</string>
+    <string name="monet_amoled_black_title">Pure AMOLED black</string>
+    <string name="monet_amoled_black_summary">Replace dark backgrounds with pure black (#000000)</string>
+    <string name="monet_reset_title">Reset Monet settings</string>
+    <string name="monet_reset_summary">Restore default Monet engine values</string>
+    <string name="monet_reset_done">Monet settings restored to defaults</string>
+
+    <string-array name="monet_style_entries">
+        <item>Automatic (Wallpaper &amp; style)</item>
+        <item>Tonal Spot</item>
+        <item>Vibrant</item>
+        <item>Expressive</item>
+        <item>Spritz (Neutral)</item>
+        <item>Rainbow</item>
+        <item>Fruit Salad</item>
+        <item>Monochrome</item>
+        <item>CMF</item>
+    </string-array>
+
+    <string-array name="monet_style_values" translatable="false">
+        <item>AUTO</item>
+        <item>TONAL_SPOT</item>
+        <item>VIBRANT</item>
+        <item>EXPRESSIVE</item>
+        <item>SPRITZ</item>
+        <item>RAINBOW</item>
+        <item>FRUIT_SALAD</item>
+        <item>MONOCHROMATIC</item>
+        <item>CMF</item>
+    </string-array>
+
+    <string-array name="monet_accent_preset_entries">
+        <item>Google Blue (#1B6EF3)</item>
+        <item>Emerald (#00897B)</item>
+        <item>Indigo (#3949AB)</item>
+        <item>Crimson (#D32F2F)</item>
+        <item>Amber (#F57C00)</item>
+        <item>Violet (#7B1FA2)</item>
+        <item>Cyan (#0097A7)</item>
+        <item>Rose (#C2185B)</item>
+        <item>Lime (#689F38)</item>
+    </string-array>
+
+    <string-array name="monet_accent_preset_values" translatable="false">
+        <item>#1B6EF3</item>
+        <item>#00897B</item>
+        <item>#3949AB</item>
+        <item>#D32F2F</item>
+        <item>#F57C00</item>
+        <item>#7B1FA2</item>
+        <item>#0097A7</item>
+        <item>#C2185B</item>
+        <item>#689F38</item>
+    </string-array>
+
+    <!-- Play Integrity -->
+    <string name="play_integrity_title">Play Integrity Fix</string>
+    <string name="play_integrity_summary">Spoof certified device fingerprint for Google Play and banking apps</string>
+    <string name="pif_enabled_title">Enable Play Integrity spoofing</string>
+    <string name="pif_enabled_summary">Inject valid device props into DroidGuard and block hardware attestation</string>
+    <string name="pif_json_title">Paste pif.json</string>
+    <string name="pif_json_summary">Paste a valid JSON fingerprint payload</string>
+    <string name="pif_invalid_json">Invalid JSON or missing FINGERPRINT field</string>
+    <string name="pif_status_title">Active fingerprint</string>
+    <string name="pif_status_empty">No custom pif.json loaded yet</string>
+    <string name="pif_restart_gms_title">Restart Google Play &amp; GMS</string>
+    <string name="pif_restart_gms_summary">Force-stop Play Services and Play Store to refresh certification</string>
+    <string name="pif_gms_restarted">Play Services and Play Store restarted</string>
+
+    <!-- Pocket Mode, Gestures & Smart Heads-Up -->
+    <string name="custom_pocket_mode_title">Pocket protection</string>
+    <string name="custom_pocket_mode_summary">Automatically turn screen back off when woken accidentally while covered in a pocket or bag</string>
+    <string name="custom_dt2s_title">Double-tap to sleep</string>
+    <string name="custom_dt2s_summary">Double-tap the status bar or lock screen to turn the display off</string>
+    <string name="custom_headsup_cooldown_title">Heads-up cooldown per app</string>
+    <string name="custom_headsup_landscape_title">Block heads-up in landscape</string>
+    <string name="custom_headsup_landscape_summary">Hide non-critical notification banners while watching videos or gaming in landscape</string>
+
+    <!-- Visual & Practical ROM Enhancements -->
+    <string name="custom_qs_data_usage_title">Daily data usage in QS header</string>
+    <string name="custom_qs_data_usage_summary">Show today\'s combined mobile and Wi-Fi usage in the Quick Settings header</string>
+    <string name="custom_clock_position_title">Status bar clock position</string>
+    <string name="custom_clock_left">Left</string>
+    <string name="custom_clock_center">Center</string>
+    <string name="custom_clock_right">Right</string>
+    <string name="custom_clock_seconds_title">Show clock seconds</string>
+    <string name="custom_clock_seconds_summary">Display seconds in the status bar clock</string>
+    <string name="custom_clock_weekday_title">Show weekday in clock</string>
+    <string name="custom_clock_weekday_summary">Prefix the status bar clock with the short day of the week</string>
+    <string name="custom_lock_media_art_title">Blurred media album art</string>
+    <string name="custom_lock_media_art_summary">Show a softly blurred version of the playing album cover behind the lock screen</string>
+    <string name="custom_lock_media_art_blur_title">Album art blur intensity</string>
+    <string name="custom_blur_soft">Soft</string>
+    <string name="custom_blur_medium">Medium</string>
+    <string name="custom_blur_strong">Strong</string>
+    <string name="custom_charging_pulse_title">Charging wave animation</string>
+    <string name="custom_charging_pulse_summary">Play a Monet accent ripple from the USB-C port when plugging in</string>
+    <string name="custom_scramble_pin_title">Scramble PIN keypad</string>
+    <string name="custom_scramble_pin_summary">Randomize the numeric keypad layout on the lock screen for extra privacy</string>
+    <string name="custom_clipboard_auto_clear_title">Auto-clear clipboard</string>
+    <string name="custom_power_torch_title">Long-press power for flashlight</string>
+    <string name="custom_power_torch_summary">Hold the power button while the screen is off to toggle the flashlight</string>
+    <string name="custom_screenshot_sound_title">Screenshot shutter sound</string>
+    <string name="custom_screenshot_sound_summary">Play the camera shutter sound when taking a screenshot</string>
+
+    <!-- Round 2: Quick Pulldown, Battery Bar, Network Traffic, Animations, Haptics & Toast Icons -->
+    <string name="custom_quick_pulldown_title">Quick QS pulldown</string>
+    <string name="custom_battery_bar_title">Top battery bar</string>
+    <string name="custom_battery_bar_summary">Show a thin accent-colored battery progress line along the top edge of the screen</string>
+    <string name="custom_battery_bar_thickness_title">Battery bar thickness</string>
+    <string name="custom_net_traffic_title">Network traffic monitor</string>
+    <string name="custom_net_traffic_up">Upload</string>
+    <string name="custom_net_traffic_down">Download</string>
+    <string name="custom_net_traffic_both">Both</string>
+    <string name="custom_net_traffic_autohide_title">Auto-hide when idle</string>
+    <string name="custom_net_traffic_autohide_summary">Hide the speed indicator when there is no active traffic</string>
+    <string name="custom_anim_scale_title">System animation speed</string>
+    <string name="custom_fp_success_vib_title">Fingerprint unlock vibration</string>
+    <string name="custom_fp_success_vib_summary">Vibrate briefly when unlocking with the fingerprint sensor</string>
+    <string name="custom_fp_error_vib_title">Fingerprint error vibration</string>
+    <string name="custom_fp_error_vib_summary">Vibrate when a fingerprint scan is not recognized</string>
+    <string name="custom_toast_app_icon_title">App icon on toasts</string>
+    <string name="custom_toast_app_icon_summary">Show the source app icon inside popup toast messages</string>
+    <string name="custom_incall_vibrate_connect_title">Vibrate on call answer</string>
+    <string name="custom_incall_vibrate_connect_summary">Vibrate when the other party answers an outgoing call</string>
+    <string name="custom_incall_vibrate_disconnect_title">Vibrate on call end</string>
+    <string name="custom_incall_vibrate_disconnect_summary">Vibrate when the remote party ends an active call</string>
+
+    <!-- Round 3: Edge Lighting Pro, Icon Tuner, SB Logo, Screen-Off UDFPS, Wake-on-Plug, Adv Reboot, Flip-to-DND, Notif Cooldown -->
+    <string name="custom_edge_style_title">Edge lighting color style</string>
+    <string name="custom_edge_style_monet">Monet</string>
+    <string name="custom_edge_style_rainbow">Rainbow</string>
+    <string name="custom_edge_style_neon">Neon</string>
+    <string name="custom_edge_style_white">White</string>
+    <string name="custom_edge_width_title">Edge lighting thickness</string>
+    <string name="custom_edge_preview_title">Preview edge lighting</string>
+    <string name="custom_edge_preview_summary">Trigger the glowing edge animation right now</string>
+    <string name="custom_sb_icon_tuner_title">Status bar icon manager</string>
+    <string name="custom_sb_icon_tuner_summary">Show or hide individual status icons (Bluetooth, Alarm, VPN, NFC…)</string>
+    <string name="custom_sb_logo_title">Status bar logo</string>
+    <string name="custom_sb_logo_customos">CustomOS</string>
+    <string name="custom_sb_logo_bolt">Bolt</string>
+    <string name="custom_sb_logo_android">Android</string>
+    <string name="custom_sb_logo_accent_title">Tint logo with Monet accent</string>
+    <string name="custom_sb_logo_accent_summary">Use your system accent color instead of matching status bar text</string>
+    <string name="custom_screen_off_udfps_title">Screen-off fingerprint unlock</string>
+    <string name="custom_screen_off_udfps_summary">Unlock directly with the ultrasonic fingerprint sensor while the display is off</string>
+    <string name="custom_wake_on_plug_title">Wake screen on charger</string>
+    <string name="custom_wake_on_plug_summary">Turn the display on when connecting or disconnecting USB-C power</string>
+    <string name="custom_advanced_reboot_title">Advanced restart menu</string>
+    <string name="custom_advanced_reboot_summary">Add Recovery, Bootloader and SystemUI options to the power menu</string>
+    <string name="custom_flip_to_dnd_title">Flip to Shhh (Do Not Disturb)</string>
+    <string name="custom_flip_to_dnd_summary">Automatically enable Do Not Disturb when placing the phone face down</string>
+    <string name="custom_notif_cooldown_title">Notification sound anti-spam</string>
+    <string name="custom_no_media_ducking_title">Keep media volume on alerts</string>
+    <string name="custom_no_media_ducking_summary">Do not lower music volume when a notification arrives during playback</string>
+    <string name="battery_saver_refresh_rate_title">Reduce refresh rate on Battery Saver</string>
+    <string name="battery_saver_refresh_rate_summary">Cap display refresh rate to 60 Hz when Battery Saver is active</string>
+    <string name="custom_qs_blur_intensity_title">QS blur intensity</string>
+    <string name="custom_clock_autohide_title">Auto-hide status bar clock</string>
+    <string name="custom_clock_autohide_summary">Hide the status bar clock on the home screen after a short delay</string>
+    <string name="custom_clock_ampm_title">AM/PM indicator</string>
+    <string name="custom_clock_ampm_hidden">Hidden</string>
+    <string name="custom_clock_ampm_small">Small</string>
+    <string name="custom_clock_ampm_normal">Normal</string>
+    <string name="custom_volume_panel_left_title">Volume panel on left</string>
+    <string name="custom_volume_panel_left_summary">Show the volume slider on the left side of the screen</string>
+    <string name="custom_swap_volume_rotation_title">Reorient volume keys on rotation</string>
+    <string name="custom_swap_volume_rotation_summary">Swap volume buttons in landscape to match screen orientation</string>
+    <string name="custom_volume_wake_title">Wake screen with volume keys</string>
+    <string name="custom_volume_wake_summary">Press volume buttons to wake the display</string>
+    <string name="custom_volume_answer_title">Answer calls with volume keys</string>
+    <string name="custom_volume_answer_summary">Press either volume key to answer an incoming call</string>
+    <string name="custom_volume_cursor_title">Volume key cursor control</string>
+    <string name="custom_volume_cursor_left_right">Up/Down → L/R</string>
+    <string name="custom_volume_cursor_right_left">Up/Down → R/L</string>
+    <string name="custom_hide_gesture_pill_title">Hide gesture navigation pill</string>
+    <string name="custom_hide_gesture_pill_summary">Remove the bottom gesture indicator bar for a cleaner fullscreen look</string>
+    <string name="custom_power_torch_timeout_title">Torch auto-off timeout</string>
+    <string name="custom_power_torch_timeout_never">Never</string>
+    <string name="custom_power_end_call_title">Power button ends call</string>
+    <string name="custom_power_end_call_summary">Press the power button during an active call to hang up</string>
+    <string name="custom_proximity_wake_title">Check proximity before waking</string>
+    <string name="custom_proximity_wake_summary">Prevent accidental screen wake-ups when the proximity sensor is covered</string>
+
+    <!-- crDroid / PixelOS Extended CustomOS Controls -->
+    <string name="custom_sb_clock_chip_title">Clock background chip</string>
+    <string name="custom_sb_clock_chip_solid">Solid</string>
+    <string name="custom_sb_clock_chip_outline">Outline</string>
+    <string name="custom_sb_clock_chip_gradient">Gradient</string>
+    <string name="custom_sb_colored_icons_title">Colored notification icons</string>
+    <string name="custom_sb_colored_icons_summary">Use full-color app icons in the status bar instead of monochrome silhouettes</string>
+    <string name="custom_wifi_standard_icon_title">Wi-Fi standard badge</string>
+    <string name="custom_wifi_standard_icon_summary">Display the Wi-Fi generation (4/5/6/7) next to the signal icon</string>
+    <string name="custom_privacy_cam_title">Camera &amp; mic privacy indicator</string>
+    <string name="custom_privacy_cam_summary">Show the green indicator when apps access camera or microphone</string>
+    <string name="custom_privacy_loc_title">Location privacy indicator</string>
+    <string name="custom_privacy_loc_summary">Show the indicator when apps access your location</string>
+    <string name="custom_privacy_proj_title">Screen cast privacy indicator</string>
+    <string name="custom_privacy_proj_summary">Show the indicator during screen recording or casting</string>
+
+    <string name="custom_media_turbulence_title">Media player turbulence effect</string>
+    <string name="custom_media_turbulence_summary">Animated shimmer ripple when playing or switching media tracks</string>
+    <string name="custom_volume_timeout_title">Volume dialog timeout</string>
+    <string name="custom_adaptive_playback_title">Adaptive playback</string>
+    <string name="custom_adaptive_playback_summary">Pause media when volume is muted and auto-resume when turned back up</string>
+    <string name="custom_adaptive_playback_timeout_title">Adaptive playback resume window</string>
+
+    <string name="custom_dt2s_lockscreen_title">Double-tap lockscreen to sleep</string>
+    <string name="custom_dt2s_lockscreen_summary">Double-tap empty areas on the lockscreen to turn off the display</string>
+    <string name="custom_unlock_ripple_title">Unlock ripple effect</string>
+    <string name="custom_unlock_ripple_summary">Show expanding light ripple animation on biometric unlock</string>
+    <string name="custom_auto_pin_confirm_title">Auto-confirm PIN (4+ digits)</string>
+    <string name="custom_auto_pin_confirm_summary">Unlock immediately without pressing Enter when entering a 4+ digit PIN</string>
+    <string name="custom_auto_pin_confirm_unavailable">Set a PIN of at least 4 digits in Screen lock first</string>
+
+    <string name="custom_pulse_title">Lockscreen audio visualizer (Pulse)</string>
+    <string name="custom_pulse_summary">Real-time FFT equalizer bars at the bottom of the lockscreen during playback</string>
+    <string name="custom_pulse_color_title">Pulse bar color</string>
+    <string name="custom_pulse_bars_title">Pulse bar count</string>
+    <string name="custom_pulse_rounded_title">Rounded Pulse bars</string>
+    <string name="custom_pulse_rounded_summary">Use smooth pill-shaped equalizer bars</string>
+
+    <string name="custom_notif_alpha_shade_title">Notification opacity (shade)</string>
+    <string name="custom_notif_alpha_lock_title">Notification opacity (lockscreen)</string>
+    <string name="custom_notif_kill_app_title">Force-stop button in notifications</string>
+    <string name="custom_notif_kill_app_summary">Add a quick force-stop button when long-pressing a notification</string>
+    <string name="custom_compact_headsup_title">Compact heads-up notifications</string>
+    <string name="custom_compact_headsup_summary">Always use sleek single-line floating notification banners</string>
+    <string name="custom_less_boring_headsup_title">Smart (Less Boring) heads-up</string>
+    <string name="custom_less_boring_headsup_summary">Only show floating banners for calls, alarms, and messaging apps</string>
+    <string name="custom_notif_screen_on_title">Alert sound &amp; vibration when screen on</string>
+    <string name="custom_notif_screen_on_summary">Disable to silence non-urgent notification sounds while using your phone</string>
+    <string name="custom_show_clipboard_overlay_title">Clipboard preview overlay</string>
+    <string name="custom_show_clipboard_overlay_summary">Show floating editor popup in the bottom corner after copying text</string>
+    <string name="custom_rotation_button_title">Floating rotation button</string>
+    <string name="custom_rotation_button_summary">Show temporary rotate button in the corner when auto-rotate is off</string>
+
+    <string name="custom_flash_call_title">Flashlight blink on incoming call</string>
+    <string name="custom_flash_call_ringer">Ringer</string>
+    <string name="custom_flash_call_silent">Silent</string>
+    <string name="custom_flash_call_always">Always</string>
+    <string name="custom_flash_call_ignore_dnd_title">Blink even in Do Not Disturb</string>
+    <string name="custom_flash_call_ignore_dnd_summary">Allow incoming call flash blinking while Do Not Disturb is active</string>
+    <string name="custom_flash_call_rate_title">Flash blink speed</string>
+
+    <!-- Settings Homepage Expressive Redesign -->
+    <string name="settings_hero_battery_pill">Battery: %1$d%%</string>
+    <string name="settings_quick_network">Network</string>
+    <string name="settings_quick_bt">Bluetooth</string>
+    <string name="settings_quick_display">Display</string>
+    <string name="settings_quick_style">Style</string>
+    <string name="settings_cat_connectivity">Connectivity</string>
+    <string name="settings_cat_personalize">Display, sound &amp; apps</string>
+    <string name="settings_cat_device_system">Device &amp; system</string>
+    <string name="settings_cat_security_privacy">Security &amp; privacy</string>
+    <string name="settings_cat_accessibility_support">Accessibility &amp; help</string>
+</resources>

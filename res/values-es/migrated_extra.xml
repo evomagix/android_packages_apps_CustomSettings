@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="battery_saver_refresh_rate_summary">Limitar la tasa de refresco a 60 Hz mientras el Ahorro de batería esté activo</string>
+    <string name="battery_saver_refresh_rate_title">Reducir a 60 Hz en Ahorro de batería</string>
+    <string name="custom_about_category">Acerca de CustomOS</string>
+    <string name="custom_adaptive_playback_summary">Pausar música al silenciar y reanudar sola al subir el volumen</string>
+    <string name="custom_adaptive_playback_timeout_title">Ventana de reanudación adaptativa</string>
+    <string name="custom_adaptive_playback_title">Reproducción adaptativa</string>
+    <string name="custom_advanced_reboot_summary">Añadir opciones de Recovery, Bootloader y SystemUI al menú de apagado</string>
+    <string name="custom_advanced_reboot_title">Menú de reinicio avanzado</string>
+    <string name="custom_anim_scale_title">Velocidad de animaciones</string>
+    <string name="custom_auto_pin_confirm_summary">Desbloquear al instante sin pulsar Intro con PIN de 4 o más dígitos</string>
+    <string name="custom_auto_pin_confirm_title">Auto-confirmar PIN (4+ dígitos)</string>
+    <string name="custom_auto_pin_confirm_unavailable">Configura primero un PIN de al menos 4 dígitos en Bloqueo de pantalla</string>
+    <string name="custom_axion_volume_summary">Panel de AxionOS con selector de timbre y controles desplegables. Desactívalo para usar los estilos inferiores. Reinicia SystemUI para aplicar</string>
+    <string name="custom_axion_volume_title">Panel de volumen AxionOS</string>
+    <string name="custom_back_gesture_arrow_summary">Muestra la flecha animada al deslizar hacia atrás desde los bordes</string>
+    <string name="custom_back_gesture_arrow_title">Flecha en gesto atrás</string>
+    <string name="custom_battery_bar_summary">Mostrar una línea fina de batería con color Monet en el borde superior de la pantalla</string>
+    <string name="custom_battery_bar_thickness_title">Grosor de barra de batería</string>
+    <string name="custom_battery_bar_title">Barra de batería superior</string>
+    <string name="custom_battery_style_default">Predeterminado (desde ajustes de barra de estado)</string>
+    <string name="custom_battery_style_title">Estilo de batería</string>
+    <string name="custom_blur_medium">Medio</string>
+    <string name="custom_blur_soft">Suave</string>
+    <string name="custom_blur_strong">Intenso</string>
+    <string name="custom_charging_pulse_summary">Mostrar una onda radial con color Monet desde el puerto USB-C al conectar el cargador</string>
+    <string name="custom_charging_pulse_title">Pulso visual al cargar</string>
+    <string name="custom_clipboard_auto_clear_title">Auto-limpieza del portapapeles</string>
+    <string name="custom_clock_ampm_hidden">Oculto</string>
+    <string name="custom_clock_ampm_normal">Normal</string>
+    <string name="custom_clock_ampm_small">Pequeño</string>
+    <string name="custom_clock_ampm_title">Indicador AM/PM</string>
+    <string name="custom_clock_autohide_summary">Ocultar el reloj automáticamente tras unos segundos en la pantalla de inicio</string>
+    <string name="custom_clock_autohide_title">Auto-ocultar reloj en barra de estado</string>
+    <string name="custom_clock_center">Centro</string>
+    <string name="custom_clock_left">Izquierda</string>
+    <string name="custom_clock_position_title">Posición del reloj</string>
+    <string name="custom_clock_right">Derecha</string>
+    <string name="custom_clock_seconds_summary">Mostrar los segundos en el reloj de la barra de estado</string>
+    <string name="custom_clock_seconds_title">Mostrar segundos en el reloj</string>
+    <string name="custom_clock_weekday_summary">Añadir el día abreviado delante de la hora en la barra de estado</string>
+    <string name="custom_clock_weekday_title">Mostrar día de la semana</string>
+    <string name="custom_compact_headsup_summary">Usar siempre banners flotantes minimalistas de una línea</string>
+    <string name="custom_compact_headsup_title">Heads-Up compactos siempre</string>
+    <string name="custom_credits_title">Créditos</string>
+    <string name="custom_dbe_alarm_title">Alarmas</string>
+    <string name="custom_dbe_aosp_chip_title">Chips del sistema</string>
+    <string name="custom_dbe_app_switch_title">Cambio de app</string>
+    <string name="custom_dbe_audio_recording_title">Grabación</string>
+    <string name="custom_dbe_biometric_unlock_title">Desbloqueo</string>
+    <string name="custom_dbe_bluetooth_title">Dispositivos Bluetooth</string>
+    <string name="custom_dbe_call_title">Llamadas</string>
+    <string name="custom_dbe_charging_title">Carga</string>
+    <string name="custom_dbe_clipboard_title">Portapapeles</string>
+    <string name="custom_dbe_hotspot_title">Zona Wi-Fi</string>
+    <string name="custom_dbe_media_title">Multimedia</string>
+    <string name="custom_dbe_notification_title">Notificaciones</string>
+    <string name="custom_dbe_promoted_ongoing_title">Actividades en curso</string>
+    <string name="custom_dbe_ringer_title">Modo de sonido</string>
+    <string name="custom_dbe_sports_title">Deportes</string>
+    <string name="custom_dbe_stopwatch_title">Cronómetro</string>
+    <string name="custom_dbe_timer_title">Temporizadores</string>
+    <string name="custom_dbe_torch_title">Linterna</string>
+    <string name="custom_dbe_vpn_title">VPN</string>
+    <string name="custom_dt2s_lockscreen_summary">Tocar dos veces en una zona vacía del bloqueo para apagar la pantalla</string>
+    <string name="custom_dt2s_lockscreen_title">Doble toque en pantalla bloqueo</string>
+    <string name="custom_dt2s_summary">Toca dos veces la barra de estado o la pantalla de bloqueo para apagar la pantalla</string>
+    <string name="custom_dt2s_title">Doble toque para suspender</string>
+    <string name="custom_dynamic_bar_events_title">Barra dinámica: qué mostrar</string>
+    <string name="custom_dynamic_bar_keyguard_summary">Mostrar también la barra dinámica en la pantalla de bloqueo</string>
+    <string name="custom_dynamic_bar_keyguard_title">Barra dinámica en pantalla de bloqueo</string>
+    <string name="custom_dynamic_bar_summary">Mostrar música, llamadas y actividades en curso en una píldora interactiva en la barra de estado</string>
+    <string name="custom_dynamic_bar_title">Barra dinámica</string>
+    <string name="custom_edge_lighting_summary">Pulso luminoso con tu color Monet al recibir notificaciones en AOD</string>
+    <string name="custom_edge_lighting_title">Iluminación de bordes</string>
+    <string name="custom_edge_preview_summary">Lanzar una vista previa en vivo de la iluminación de bordes</string>
+    <string name="custom_edge_preview_title">Probar efecto ahora</string>
+    <string name="custom_edge_style_monet">Monet</string>
+    <string name="custom_edge_style_neon">Neón</string>
+    <string name="custom_edge_style_rainbow">Arcoíris</string>
+    <string name="custom_edge_style_title">Color de iluminación de bordes</string>
+    <string name="custom_edge_style_white">Blanco</string>
+    <string name="custom_edge_width_title">Grosor del borde luminoso</string>
+    <string name="custom_elixir_pastel_warm_summary">Aplica la paleta pastel cálida crema/ámbar en Ajustes (desactivado usa Monet pastel dinámico)</string>
+    <string name="custom_elixir_pastel_warm_title">Tonos pastel de Project Elixir</string>
+    <string name="custom_enhancements_title">Ajustes personalizados</string>
+    <string name="custom_face_swipe_summary">Espera a que deslices hacia arriba en el bloqueo antes de activar el reconocimiento facial</string>
+    <string name="custom_face_swipe_title">Deslizar arriba para desbloqueo facial</string>
+    <string name="custom_flash_call_always">Siempre</string>
+    <string name="custom_flash_call_ignore_dnd_summary">Permitir el parpadeo del flash aunque No Molestar esté activado</string>
+    <string name="custom_flash_call_ignore_dnd_title">Parpadear también en No Molestar</string>
+    <string name="custom_flash_call_rate_title">Velocidad de parpadeo del flash</string>
+    <string name="custom_flash_call_ringer">Timbre</string>
+    <string name="custom_flash_call_silent">Silencio</string>
+    <string name="custom_flash_call_title">Flash LED en llamadas entrantes</string>
+    <string name="custom_flip_to_dnd_summary">Activar No Molestar automáticamente al colocar el teléfono boca abajo</string>
+    <string name="custom_flip_to_dnd_title">Girar boca abajo para No Molestar</string>
+    <string name="custom_fp_error_vib_summary">Aviso háptico cuando no se reconoce la huella dactilar</string>
+    <string name="custom_fp_error_vib_title">Vibrar al fallar la huella</string>
+    <string name="custom_fp_icon_title">Icono de huella dactilar</string>
+    <string name="custom_fp_success_vib_summary">Confirmación háptica al reconocer la huella correctamente</string>
+    <string name="custom_fp_success_vib_title">Vibrar al desbloquear con huella</string>
+    <string name="custom_glance_summary">Tarjetas deslizables bajo el sensor de huellas: música, batería y próxima alarma</string>
+    <string name="custom_glance_title">Tarjetas Glance</string>
+    <string name="custom_headsup_cooldown_title">Pausa entre notificaciones flotantes</string>
+    <string name="custom_headsup_landscape_summary">Ocultar avisos flotantes no urgentes al ver vídeos o jugar en pantalla horizontal</string>
+    <string name="custom_headsup_landscape_title">Bloquear flotantes en horizontal</string>
+    <string name="custom_hide_gesture_pill_summary">Eliminar la píldora inferior de gestos para una pantalla completa más limpia</string>
+    <string name="custom_hide_gesture_pill_title">Ocultar barra de gestos inferior</string>
+    <string name="custom_iconpack_default">Forlorn (predeterminado)</string>
+    <string name="custom_incall_vibrate_connect_summary">Vibrar cuando la otra persona descuelga una llamada saliente</string>
+    <string name="custom_incall_vibrate_connect_title">Vibrar al contestar llamada</string>
+    <string name="custom_incall_vibrate_disconnect_summary">Vibrar cuando finaliza una llamada activa</string>
+    <string name="custom_incall_vibrate_disconnect_title">Vibrar al colgar llamada</string>
+    <string name="custom_ios_capsules_summary">Batería, Wi-Fi, datos móviles, alarma y sonido bajo el reloj</string>
+    <string name="custom_ios_capsules_title">Cápsulas de estado translúcidas</string>
+    <string name="custom_less_boring_headsup_summary">Mostrar banners flotantes solo para llamadas, alarmas y mensajería</string>
+    <string name="custom_less_boring_headsup_title">Heads-Up inteligentes</string>
+    <string name="custom_lock_media_art_blur_title">Intensidad del desenfoque</string>
+    <string name="custom_lock_media_art_summary">Mostrar la portada de la música en reproducción difuminada como fondo de bloqueo</string>
+    <string name="custom_lock_media_art_title">Carátula difuminada en bloqueo</string>
+    <string name="custom_lockscreen_block_qs_summary">Impide desplegar los Ajustes rápidos mientras el dispositivo está bloqueado</string>
+    <string name="custom_lockscreen_block_qs_title">Bloquear Ajustes rápidos en bloqueo</string>
+    <string name="custom_lockscreen_charging_info_summary">Muestra potencia (W), corriente (mA) y temperatura de batería al cargar</string>
+    <string name="custom_lockscreen_charging_info_title">Información de carga avanzada</string>
+    <string name="custom_lockscreen_weather_humidity_summary">Mostrar porcentaje de humedad actual</string>
+    <string name="custom_lockscreen_weather_humidity_title">Mostrar humedad</string>
+    <string name="custom_lockscreen_weather_location_summary">Mostrar el nombre de la ubicación actual</string>
+    <string name="custom_lockscreen_weather_location_title">Mostrar ciudad</string>
+    <string name="custom_lockscreen_weather_summary">Mostrar información meteorológica de OmniJaws en la pantalla de bloqueo</string>
+    <string name="custom_lockscreen_weather_text_summary">Mostrar la descripción del estado del tiempo</string>
+    <string name="custom_lockscreen_weather_text_title">Mostrar condición meteorológica</string>
+    <string name="custom_lockscreen_weather_title">Clima en pantalla de bloqueo</string>
+    <string name="custom_lockscreen_weather_wind_summary">Mostrar velocidad y dirección del viento</string>
+    <string name="custom_lockscreen_weather_wind_title">Mostrar viento</string>
+    <string name="custom_media_frosted_glass_summary">Aplica desenfoque cristal esmerilado y brillo translúcido a la carátula en bloqueo y Panel Rápido</string>
+    <string name="custom_media_frosted_glass_title">Reproductor multimedia Frosted Glass</string>
+    <string name="custom_media_turbulence_summary">Animación brillante al reproducir o cambiar de pista multimedia</string>
+    <string name="custom_media_turbulence_title">Efecto turbulencia en reproductor</string>
+    <string name="custom_net_traffic_autohide_summary">Ocultar el indicador de red cuando no haya transferencia activa</string>
+    <string name="custom_net_traffic_autohide_title">Ocultar velocidad sin tráfico</string>
+    <string name="custom_net_traffic_both">Ambos</string>
+    <string name="custom_net_traffic_down">Bajada</string>
+    <string name="custom_net_traffic_title">Velocidad de red en barra</string>
+    <string name="custom_net_traffic_up">Subida</string>
+    <string name="custom_no_media_ducking_summary">Mantener el volumen de la música sin bajarlo cuando llega una notificación</string>
+    <string name="custom_no_media_ducking_title">No atenuar música con avisos</string>
+    <string name="custom_notif_alpha_lock_title">Opacidad de notificaciones (bloqueo)</string>
+    <string name="custom_notif_alpha_shade_title">Opacidad de notificaciones (panel)</string>
+    <string name="custom_notif_cooldown_title">Anti-spam sonoro por app</string>
+    <string name="custom_notif_kill_app_summary">Añadir botón rápido para detener la app al mantener pulsada una notificación</string>
+    <string name="custom_notif_kill_app_title">Botón forzar cierre en notificación</string>
+    <string name="custom_notif_screen_on_summary">Desactívalo para silenciar avisos no urgentes mientras usas el móvil</string>
+    <string name="custom_notif_screen_on_title">Sonido/vibración con pantalla activa</string>
+    <string name="custom_notif_translucency_summary">Aplica fondo translúcido a las filas de notificaciones en la cortina</string>
+    <string name="custom_notif_translucency_title">Tarjetas de notificación translúcidas</string>
+    <string name="custom_omnijaws_settings_summary">Configurar proveedor meteorológico, unidades, frecuencia y ubicación</string>
+    <string name="custom_omnijaws_settings_title">Ajustes del servicio OmniJaws</string>
+    <string name="custom_optimization_engine_summary">Dexopt ART adaptativo y por app, compactación de zRAM, limpieza de caché y monitor de recursos</string>
+    <string name="custom_optimization_engine_title">Motor del sistema</string>
+    <string name="custom_pocket_mode_summary">Apagar la pantalla al instante si se enciende por accidente dentro del bolsillo o bolso</string>
+    <string name="custom_pocket_mode_title">Modo bolsillo</string>
+    <string name="custom_power_end_call_summary">Pulsar el botón de encendido durante una llamada activa para colgar</string>
+    <string name="custom_power_end_call_title">Colgar llamada con botón encendido</string>
+    <string name="custom_power_torch_summary">Mantener pulsado el botón de encendido con la pantalla apagada para activar la linterna</string>
+    <string name="custom_power_torch_timeout_never">Nunca</string>
+    <string name="custom_power_torch_timeout_title">Auto-apagado de linterna</string>
+    <string name="custom_power_torch_title">Linterna con botón de encendido</string>
+    <string name="custom_privacy_cam_summary">Mostrar el punto verde cuando una app accede a cámara o micrófono</string>
+    <string name="custom_privacy_cam_title">Indicador de cámara y micrófono</string>
+    <string name="custom_privacy_loc_summary">Mostrar el indicador cuando una app accede a tu ubicación</string>
+    <string name="custom_privacy_loc_title">Indicador de ubicación</string>
+    <string name="custom_privacy_proj_summary">Mostrar el indicador al grabar o emitir pantalla</string>
+    <string name="custom_privacy_proj_title">Indicador de grabación/emisión</string>
+    <string name="custom_proximity_wake_summary">Evitar encendidos accidentales de pantalla cuando el sensor está cubierto</string>
+    <string name="custom_proximity_wake_title">Comprobar proximidad al despertar</string>
+    <string name="custom_pulse_bars_title">Número de barras Pulse</string>
+    <string name="custom_pulse_color_title">Color de barras Pulse</string>
+    <string name="custom_pulse_rounded_summary">Usar barras con bordes en cápsula suavizada</string>
+    <string name="custom_pulse_rounded_title">Barras Pulse redondeadas</string>
+    <string name="custom_pulse_summary">Barras de ecualizador FFT en vivo al pie de la pantalla de bloqueo</string>
+    <string name="custom_pulse_title">Visualizador de audio Pulse</string>
+    <string name="custom_qs_auto_brightness_summary">Mostrar el botón de brillo adaptativo junto al deslizador</string>
+    <string name="custom_qs_auto_brightness_title">Icono de brillo automático</string>
+    <string name="custom_qs_blur_intensity_title">Intensidad de desenfoque QS</string>
+    <string name="custom_qs_brightness_always">Siempre visible (QQS y QS)</string>
+    <string name="custom_qs_brightness_bottom">Abajo</string>
+    <string name="custom_qs_brightness_expanded">Solo en panel expandido</string>
+    <string name="custom_qs_brightness_hidden">Oculta</string>
+    <string name="custom_qs_brightness_position_title">Posición de la barra de brillo</string>
+    <string name="custom_qs_brightness_top">Arriba</string>
+    <string name="custom_qs_classic_summary">Iconos grandes, dos por fila, rellenos con tu color de énfasis al activarse</string>
+    <string name="custom_qs_classic_title">Ajustes rápidos clásicos</string>
+    <string name="custom_qs_columns_2">2 columnas</string>
+    <string name="custom_qs_columns_3">3 columnas</string>
+    <string name="custom_qs_columns_4">4 columnas</string>
+    <string name="custom_qs_columns_auto">Automático</string>
+    <string name="custom_qs_columns_title">Columnas de tiles</string>
+    <string name="custom_qs_data_usage_summary">Mostrar el consumo diario de datos móviles y Wi-Fi en la cabecera de ajustes rápidos</string>
+    <string name="custom_qs_data_usage_title">Uso de datos diario en QS</string>
+    <string name="custom_qs_dual_shade_area_title">Zona derecha para Panel Rápido</string>
+    <string name="custom_qs_dual_shade_summary">Baja por la izquierda para notificaciones, derecha para Panel Rápido y desliza lateralmente para cambiar</string>
+    <string name="custom_qs_dual_shade_title">Panel dividido (Dual Shade)</string>
+    <string name="custom_qs_header_battery_summary">Mostrar el icono y porcentaje de batería en la cabecera</string>
+    <string name="custom_qs_header_battery_title">Batería en la cabecera</string>
+    <string name="custom_qs_header_browse_default">Abre OmniStyle para elegir una imagen de cabecera</string>
+    <string name="custom_qs_header_browse_title">Explorar imágenes (OmniStyle)</string>
+    <string name="custom_qs_header_carrier_summary">Mostrar el nombre del operador en la cabecera de Ajustes rápidos</string>
+    <string name="custom_qs_header_carrier_title">Operadora en la cabecera</string>
+    <string name="custom_qs_header_date_summary">Mostrar la fecha junto al reloj en la cabecera</string>
+    <string name="custom_qs_header_date_title">Fecha en la cabecera</string>
+    <string name="custom_qs_header_file_default">Elige una imagen PNG, JPG, WebP o GIF animado</string>
+    <string name="custom_qs_header_file_selected">Imagen de galería aplicada</string>
+    <string name="custom_qs_header_file_title">Elegir imagen de la galería</string>
+    <string name="custom_qs_header_height_title">Altura de la cabecera</string>
+    <string name="custom_qs_header_image_summary">Muestra una imagen personalizada en la cabecera del Panel Rápido</string>
+    <string name="custom_qs_header_image_title">Imagen de cabecera QS (OmniStyle)</string>
+    <string name="custom_qs_header_pack_default">Nature (por defecto)</string>
+    <string name="custom_qs_header_pack_empty">No hay packs de OmniStyle instalados</string>
+    <string name="custom_qs_header_pack_title">Pack de cabecera dinámico</string>
+    <string name="custom_qs_header_provider_daylight">Dinámica</string>
+    <string name="custom_qs_header_provider_file">Galería</string>
+    <string name="custom_qs_header_provider_static">Estática</string>
+    <string name="custom_qs_header_provider_title">Origen de la imagen</string>
+    <string name="custom_qs_header_shadow_title">Sombra / oscurecimiento</string>
+    <string name="custom_qs_media_squiggly_summary">Mostrar la barra de progreso ondulada en el widget multimedia al reproducir</string>
+    <string name="custom_qs_media_squiggly_title">Onda animada en el reproductor</string>
+    <string name="custom_qs_panel_opacity_title">Opacidad del fondo del panel</string>
+    <string name="custom_qs_ringer_mode_summary">Muestra un botón de Sonido / Vibrar / Silencio junto a la barra de volumen</string>
+    <string name="custom_qs_ringer_mode_title">Botón de timbre en Panel Rápido</string>
+    <string name="custom_qs_show_blur_slider_summary">Muestra un deslizador en los Ajustes rápidos expandidos para ajustar el desenfoque del fondo en tiempo real</string>
+    <string name="custom_qs_show_blur_slider_title">Deslizador de intensidad de desenfoque</string>
+    <string name="custom_qs_show_brightness_title">Barra de brillo</string>
+    <string name="custom_qs_tile_anim_flip_x">Volteo vertical</string>
+    <string name="custom_qs_tile_anim_flip_y">Volteo horizontal</string>
+    <string name="custom_qs_tile_anim_none">Ninguna</string>
+    <string name="custom_qs_tile_anim_rotate">Rotación</string>
+    <string name="custom_qs_tile_anim_style_title">Animación al pulsar tiles</string>
+    <string name="custom_qs_tile_haptic_summary">Vibrar al tocar o mantener pulsado un ajuste rápido</string>
+    <string name="custom_qs_tile_haptic_title">Vibración al pulsar tiles</string>
+    <string name="custom_qs_tile_shape_default">Predeterminada</string>
+    <string name="custom_qs_tile_shape_pill">Píldora / Círculo</string>
+    <string name="custom_qs_tile_shape_rounded">Cuadrado redondeado</string>
+    <string name="custom_qs_tile_shape_square">Cuadrado</string>
+    <string name="custom_qs_tile_shape_title">Forma de los tiles</string>
+    <string name="custom_qs_volume_below">Debajo</string>
+    <string name="custom_qs_volume_beside">Al lado</string>
+    <string name="custom_qs_volume_off">No</string>
+    <string name="custom_qs_volume_only">Solo vol.</string>
+    <string name="custom_qs_volume_slider_title">Barra de volumen en Panel Rápido</string>
+    <string name="custom_quick_pulldown_title">Despliegue rápido de QS</string>
+    <string name="custom_restart_systemui_toast">Reiniciando SystemUI…</string>
+    <string name="custom_rotation_button_summary">Mostrar botón temporal para girar pantalla con la auto-rotación desactivada</string>
+    <string name="custom_rotation_button_title">Botón flotante de rotación</string>
+    <string name="custom_sb_clock_chip_gradient">Degradado</string>
+    <string name="custom_sb_clock_chip_outline">Contorno</string>
+    <string name="custom_sb_clock_chip_solid">Sólido</string>
+    <string name="custom_sb_clock_chip_title">Chip de fondo en el reloj</string>
+    <string name="custom_sb_colored_icons_summary">Mostrar iconos reales a color de las apps en la barra de estado</string>
+    <string name="custom_sb_colored_icons_title">Iconos de notificación a color</string>
+    <string name="custom_sb_icon_tuner_summary">Mostrar u ocultar iconos concretos (Bluetooth, Alarma, VPN, NFC…)</string>
+    <string name="custom_sb_icon_tuner_title">Gestor de iconos de barra de estado</string>
+    <string name="custom_sb_logo_accent_summary">Pintar el logo con el acento Monet en lugar del color de la barra</string>
+    <string name="custom_sb_logo_accent_title">Color Monet en el emblema</string>
+    <string name="custom_sb_logo_android">Android</string>
+    <string name="custom_sb_logo_bolt">Rayo</string>
+    <string name="custom_sb_logo_customos">CustomOS</string>
+    <string name="custom_sb_logo_title">Emblema en la barra de estado</string>
+    <string name="custom_scramble_pin_summary">Mezclar el orden de los números en la pantalla de bloqueo para mayor privacidad</string>
+    <string name="custom_scramble_pin_title">Teclado PIN aleatorio</string>
+    <string name="custom_screen_off_udfps_summary">Desbloquear directamente con el lector ultrasónico sin encender la pantalla</string>
+    <string name="custom_screen_off_udfps_title">Huella con pantalla apagada</string>
+    <string name="custom_screenshot_sound_summary">Reproducir sonido de obturador al realizar una captura de pantalla</string>
+    <string name="custom_screenshot_sound_title">Sonido de captura de pantalla</string>
+    <string name="custom_settings_home_style_customos">CustomOS</string>
+    <string name="custom_settings_home_style_elixir">Elixir Pastel</string>
+    <string name="custom_settings_icon_style_circle">Círculo</string>
+    <string name="custom_settings_icon_style_pastel">Pastel</string>
+    <string name="custom_settings_icon_style_square">Cuadrado</string>
+    <string name="custom_settings_icon_style_stock">Stock</string>
+    <string name="custom_settings_vivid_icons_title">Estilo de iconos en Ajustes</string>
+    <string name="custom_show_clipboard_overlay_summary">Mostrar la vista previa flotante inferior al copiar texto</string>
+    <string name="custom_show_clipboard_overlay_title">Ventana flotante de portapapeles</string>
+    <string name="custom_signal_icons_title">Estilo de icono de señal</string>
+    <string name="custom_smartspace_summary">Mostrar Smartspace de Google en la pantalla de bloqueo (desactívalo para usar el clima de OmniJaws)</string>
+    <string name="custom_smartspace_title">Smartspace (De un vistazo)</string>
+    <string name="custom_sound_dsp_summary">Ecualizador AIDL nativo de 20 bandas, AutoEQ y perfiles por app y dispositivo</string>
+    <string name="custom_sound_dsp_title">CustomSound DSP</string>
+    <string name="custom_swap_volume_rotation_summary">Adaptar subir/bajar volumen a la orientación horizontal</string>
+    <string name="custom_swap_volume_rotation_title">Invertir botones de volumen al girar</string>
+    <string name="custom_toast_app_icon_summary">Mostrar el icono de la aplicación que genera cada aviso emergente</string>
+    <string name="custom_toast_app_icon_title">Icono de app en avisos Toast</string>
+    <string name="custom_udfps_ring_monet">Monet</string>
+    <string name="custom_udfps_ring_off">Desactivado</string>
+    <string name="custom_udfps_ring_title">Anillo luminoso de huella</string>
+    <string name="custom_udfps_ring_white">Blanco</string>
+    <string name="custom_unlock_ripple_summary">Mostrar la animación de onda luminosa tras desbloqueo biométrico</string>
+    <string name="custom_unlock_ripple_title">Efecto onda al desbloquear</string>
+    <string name="custom_volume_answer_summary">Pulsar cualquier botón de volumen para contestar una llamada entrante</string>
+    <string name="custom_volume_answer_title">Responder llamadas con volumen</string>
+    <string name="custom_volume_cursor_left_right">Subir/Bajar → I/D</string>
+    <string name="custom_volume_cursor_right_left">Subir/Bajar → D/I</string>
+    <string name="custom_volume_cursor_title">Control de cursor con volumen</string>
+    <string name="custom_volume_panel_left_summary">Mostrar el control de volumen en el borde izquierdo de la pantalla</string>
+    <string name="custom_volume_panel_left_title">Panel de volumen a la izquierda</string>
+    <string name="custom_volume_style_title">Estilo del deslizador de volumen</string>
+    <string name="custom_volume_timeout_title">Tiempo de cierre del panel volumen</string>
+    <string name="custom_volume_top_summary">Mostrar una barra de volumen ancha en la parte superior de la pantalla</string>
+    <string name="custom_volume_top_title">Panel de volumen arriba</string>
+    <string name="custom_volume_wake_summary">Pulsar las teclas de volumen para despertar el dispositivo</string>
+    <string name="custom_volume_wake_title">Encender pantalla con volumen</string>
+    <string name="custom_wake_on_plug_summary">Despertar la pantalla al conectar o desconectar el cargador USB-C</string>
+    <string name="custom_wake_on_plug_title">Encender pantalla al cargar</string>
+    <string name="custom_wifi_icons_title">Estilo de icono Wi-Fi</string>
+    <string name="custom_wifi_standard_icon_summary">Mostrar la generación Wi-Fi (4/5/6/7) junto al icono de señal</string>
+    <string name="custom_wifi_standard_icon_title">Indicador de estándar Wi-Fi</string>
+    <string name="ff_hero_customise">Personalizar</string>
+    <string name="ff_hero_mistify_desc">Temas, fuentes, iconos y más</string>
+    <string name="ff_search_settings">Buscar ajustes</string>
+    <string name="menu_hide_system" msgid="5197937451381420622">"Ocultar sistema"</string>
+    <string name="menu_show_system" msgid="3780310384799907818">"Mostrar sistema"</string>
+    <string name="overlay_toast_failed_to_apply" msgid="4839587811338164960">"No se ha podido crear la superposición"</string>
+    <string-array name="custom_fp_icon_entries">
+        <item>Predeterminado</item>
+        <item>Onda</item>
+        <item>Puntos</item>
+        <item>Anillo</item>
+        <item>Veleta</item>
+        <item>Escáner</item>
+        <item>Anillo luminoso</item>
+    </string-array>
+    <string-array name="custom_qs_brightness_position_entries">
+        <item>@string/custom_qs_brightness_top</item>
+        <item>@string/custom_qs_brightness_bottom</item>
+    </string-array>
+    <string-array name="custom_qs_brightness_position_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="custom_qs_columns_entries">
+        <item>@string/custom_qs_columns_auto</item>
+        <item>@string/custom_qs_columns_2</item>
+        <item>@string/custom_qs_columns_3</item>
+        <item>@string/custom_qs_columns_4</item>
+    </string-array>
+    <string-array name="custom_qs_columns_values" translatable="false">
+        <item>0</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="custom_qs_show_brightness_entries">
+        <item>@string/custom_qs_brightness_hidden</item>
+        <item>@string/custom_qs_brightness_expanded</item>
+        <item>@string/custom_qs_brightness_always</item>
+    </string-array>
+    <string-array name="custom_qs_show_brightness_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="custom_qs_tile_anim_entries">
+        <item>@string/custom_qs_tile_anim_none</item>
+        <item>@string/custom_qs_tile_anim_flip_y</item>
+        <item>@string/custom_qs_tile_anim_flip_x</item>
+        <item>@string/custom_qs_tile_anim_rotate</item>
+    </string-array>
+    <string-array name="custom_qs_tile_anim_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="custom_qs_tile_shape_entries">
+        <item>@string/custom_qs_tile_shape_default</item>
+        <item>@string/custom_qs_tile_shape_pill</item>
+        <item>@string/custom_qs_tile_shape_rounded</item>
+        <item>@string/custom_qs_tile_shape_square</item>
+    </string-array>
+    <string-array name="custom_qs_tile_shape_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="custom_volume_style_entries">
+        <item>Predeterminado</item>
+        <item>Doble capa</item>
+        <item>Degradado</item>
+        <item>Neumorfismo</item>
+        <item>Contorno neumórfico</item>
+        <item>Contorno</item>
+        <item>Capa sombreada</item>
+    </string-array>
+</resources>
