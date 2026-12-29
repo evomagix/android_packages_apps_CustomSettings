@@ -56,7 +56,8 @@ private val SYSTEM_KEYWORDS_0 = arrayOf(
                 "optimiz", "dexopt", "zram", "cache", "engine", "motor", "mantenimiento",
                 "backup", "copia", "json", "export", "import", "restaurar", "restore", "blueos",
                 "nirvana", "focus", "concentracion", "appdatabackup", "swift", "voltage",
-                "sleep", "sueño", "sueno", "nocturno", "sensorblock", "sensores"
+                "sleep", "sueño", "sueno", "nocturno", "sensorblock", "sensores",
+                "mahout", "workflow", "flujo", "n8n", "tasker", "ia", "ai", "mcp", "lte"
 )
 
 internal fun LazyListScope.systemEnhancementsSection(
@@ -348,6 +349,26 @@ private fun SystemEnhancementsSectionContent(
                     summary = stringResource(R.string.custom_sleep_mode_summary),
                     onClick = {
                         onLaunchSubSetting("com.customos.settings.automation.SleepModeSettings", R.string.custom_sleep_mode_title)
+                    }
+                )
+                SectionDivider()
+                NavigationRow(
+                    icon = Icons.Rounded.Tune,
+                    title = if (isEs) "Mahout (Automatización visual IA)" else "Mahout (AI Workflow Automation)",
+                    summary = if (isEs) "Flujos tipo n8n/Tasker con nodos locales, Gemini Nano, RAG y MCP"
+                    else "Visual n8n/Tasker DAG workflows with local nodes, Gemini Nano, RAG & MCP",
+                    onClick = {
+                        val launch = context.packageManager.getLaunchIntentForPackage("com.mob8n")
+                        if (launch != null) {
+                            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            runCatching { context.startActivity(launch) }
+                        } else {
+                            Toast.makeText(
+                                context,
+                                if (isEs) "Mahout no está instalado" else "Mahout is not installed",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
                     }
                 )
             }
