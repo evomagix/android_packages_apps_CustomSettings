@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/clipboard_auto_clear_title">
 
     <com.android.settingslib.widget.TopIntroPreference
         android:key="clipboard_auto_clear_summary"
-        android:title="@string/clipboard_auto_clear_summary"
-        settings:searchable="false" />
+        android:title="@string/clipboard_auto_clear_summary" />
 
     <com.android.settingslib.widget.MainSwitchPreference
         android:key="clipboard_auto_clear_enabled"
