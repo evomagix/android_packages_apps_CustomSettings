@@ -524,11 +524,6 @@ class ObscuraAppSettings : Fragment() {
         }
     }
 
-    override fun getMetricsCategory() = MetricsProto.MetricsEvent.VIEW_UNKNOWN
-
-    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-    }
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
