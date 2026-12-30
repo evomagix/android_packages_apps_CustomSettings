@@ -270,4 +270,5 @@
     <string name="custom_wifi_timeout_title">Auto-apagado de Wi-Fi sin conexión</string>
     <string name="custom_auto_reboot_title">Reinicio automático bloqueado (BFU)</string>
     <string name="custom_parental_control_title">Control Parental local</string>
+    <string name="custom_hotspot_clients_title">Gestor de clientes del Hotspot</string>
 </resources>

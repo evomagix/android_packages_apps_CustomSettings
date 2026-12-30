@@ -553,6 +553,16 @@ private fun SystemEnhancementsSectionContent(
                         putSecureInt(context, "custom_hotspot_off_timeout_min", hotspotTimeout)
                     }
                 )
+                SectionDivider()
+                NavigationRow(
+                    icon = Icons.Rounded.Wifi,
+                    title = stringResource(R.string.custom_hotspot_clients_title),
+                    summary = if (isEs) "Ver dispositivos conectados, ocultar SSID, fijar límite y bloquear clientes"
+                    else "View connected devices, hide SSID, limit clients, and block MACs",
+                    onClick = {
+                        onLaunchSubSetting("com.customos.settings.network.HotspotClientManagerSettings", R.string.custom_hotspot_clients_title)
+                    }
+                )
             }
 
             SectionCard(

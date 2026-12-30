@@ -268,4 +268,5 @@
     <string name="custom_wifi_timeout_title">Wi-Fi auto-off timeout</string>
     <string name="custom_auto_reboot_title">Auto-reboot when locked (BFU)</string>
     <string name="custom_parental_control_title">Local Parental Control</string>
+    <string name="custom_hotspot_clients_title">Hotspot Client Manager</string>
 </resources>

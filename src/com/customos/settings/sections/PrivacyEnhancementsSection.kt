@@ -84,6 +84,7 @@ private fun PrivacyEnhancementsSectionContent(
     var autoRebootHours by remember { mutableIntStateOf(getSecureInt(context, "custom_auto_reboot_hours", 0)) }
     var lockBlockPower by remember { mutableStateOf(getSecureBool(context, "custom_lockscreen_block_power", false)) }
     var disableSecureWin by remember { mutableStateOf(getSecureBool(context, "disable_secure_windows", false)) }
+    var noStorageRestrict by remember { mutableStateOf(getSecureBool(context, "custom_no_storage_restrict", false)) }
     var hideScreenCapture by remember {
         mutableStateOf(Settings.Global.getInt(context.contentResolver, "hide_screen_capture_status", 0) == 1)
     }
@@ -173,6 +174,18 @@ private fun PrivacyEnhancementsSectionContent(
                     onCheckedChange = {
                         disableSecureWin = it
                         putSecureBool(context, "disable_secure_windows", it)
+                    }
+                )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.Shield,
+                    title = if (isEs) "Sin restricción en Android/data y obb" else "No storage restriction (Android/data & obb)",
+                    summary = if (isEs) "Permite que los exploradores de archivos accedan a Android/data y Android/obb"
+                    else "Allow file managers to open Android/data and Android/obb directories",
+                    checked = noStorageRestrict,
+                    onCheckedChange = {
+                        noStorageRestrict = it
+                        putSecureBool(context, "custom_no_storage_restrict", it)
                     }
                 )
                 SectionDivider()

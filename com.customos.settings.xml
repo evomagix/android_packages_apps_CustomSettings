@@ -14,12 +14,15 @@
         <permission name="android.permission.MANAGE_GAME_MODE" />
         <permission name="android.permission.MANAGE_USERS" />
         <permission name="android.permission.MODIFY_AUDIO_SETTINGS_PRIVILEGED" />
+        <permission name="android.permission.NETWORK_SETTINGS" />
         <permission name="android.permission.OBSERVE_APP_USAGE" />
+        <permission name="android.permission.OVERRIDE_WIFI_CONFIG" />
         <permission name="android.permission.PACKAGE_USAGE_STATS" />
         <permission name="android.permission.READ_WALLPAPER_INTERNAL" />
         <permission name="android.permission.REBOOT" />
         <permission name="android.permission.SCHEDULE_EXACT_ALARM" />
         <permission name="android.permission.STATUS_BAR" />
+        <permission name="android.permission.TETHER_PRIVILEGED" />
         <permission name="android.permission.UPDATE_FONTS" />
         <permission name="android.permission.WRITE_MEDIA_STORAGE" />
         <permission name="android.permission.WRITE_SECURE_SETTINGS" />

@@ -16,6 +16,7 @@ import com.customos.settings.automation.SleepModeSettings
 import com.customos.settings.autostart.AutostartSettings
 import com.customos.settings.firewall.NetworkFirewallSettings
 import com.customos.settings.gamemode.GameModeSettings
+import com.customos.settings.network.HotspotClientManagerSettings
 import com.customos.settings.network.NetworkSpeedTestSettings
 import com.customos.settings.nirvana.NirvanaModeSettings
 import com.customos.settings.nirvana.NirvanaStatsFragment
@@ -103,6 +104,7 @@ open class CustomSettingsActivity : CollapsingToolbarBaseActivity() {
         AppAutomationSettings::class.java.name -> AppAutomationSettings()
         SleepModeSettings::class.java.name -> SleepModeSettings()
         NetworkSpeedTestSettings::class.java.name -> NetworkSpeedTestSettings()
+        HotspotClientManagerSettings::class.java.name -> HotspotClientManagerSettings()
         AutostartSettings::class.java.name -> AutostartSettings()
         GameModeSettings::class.java.name -> GameModeSettings()
         AppVolumeSettings::class.java.name -> AppVolumeSettings()
