@@ -1380,6 +1380,14 @@ private fun ObscuraAppDetailScreen(
                 }
             }
 
+            // Section 2b: Lightweight Contact Scopes & Storage Scopes
+            SectionCard(
+                title = "Contact & Storage Scopes",
+                subtitle = "Grant selective contacts or media folders while keeping permissions intact."
+            ) {
+                ObscuraContactStorageScopesCard(packageName = app.packageName)
+            }
+
             // Section 3: Anti-Detection & Settings Spoofing
             SectionCard(
                 title = "Settings Spoofing & Stealth",

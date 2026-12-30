@@ -30,12 +30,12 @@ import java.util.Locale
 import androidx.compose.foundation.lazy.LazyListScope
 
 private val PRIVACY_KEYWORDS_0 = arrayOf(
-    "privacy", "privacidad", "obscura",
+    "privacy", "privacidad", "obscura", "parental",
                 "applock", "bloqueo", "firewall", "seguridad", "security",
                 "tracker", "rastreador", "appwatch", "spoof", "pif", "trickystore", "keybox", "gameprops", "voltage"
 )
 private val PRIVACY_KEYWORDS_1 = arrayOf(
-    "privacy", "privacidad", "sensor", "usb", "clipboard", "portapapeles", "power", "bloqueo", "secure", "captura", "paste", "pegado"
+    "privacy", "privacidad", "sensor", "usb", "clipboard", "portapapeles", "power", "bloqueo", "secure", "captura", "paste", "pegado", "reboot", "reinicio", "bfu"
 )
 
 internal fun LazyListScope.privacyEnhancementsSection(
@@ -81,6 +81,7 @@ private fun PrivacyEnhancementsSectionContent(
     val sensorPrivacy = remember { context.getSystemService(SensorPrivacyManager::class.java) }
     var allSensorsOff by remember { mutableStateOf(sensorPrivacy?.isAllSensorPrivacyEnabled ?: false) }
     var usbBlockLocked by remember { mutableStateOf(getSecureBool(context, "custom_usb_block_locked", false)) }
+    var autoRebootHours by remember { mutableIntStateOf(getSecureInt(context, "custom_auto_reboot_hours", 0)) }
     var lockBlockPower by remember { mutableStateOf(getSecureBool(context, "custom_lockscreen_block_power", false)) }
     var disableSecureWin by remember { mutableStateOf(getSecureBool(context, "disable_secure_windows", false)) }
     var hideScreenCapture by remember {
@@ -144,6 +145,16 @@ private fun PrivacyEnhancementsSectionContent(
                     else "Manage pif.json, keybox.xml (KeyMint v4+), Google Photos, and GameProps",
                     onClick = {
                         onLaunchSubSetting("com.customos.settings.spoof.SpoofingSettings", R.string.custom_spoofing_title)
+                    }
+                )
+                SectionDivider()
+                NavigationRow(
+                    icon = Icons.Rounded.Lock,
+                    title = stringResource(R.string.custom_parental_control_title),
+                    summary = if (isEs) "Bloqueo de apps, límite diario, horario nocturno y DNS familiar con PIN"
+                    else "App blocking, daily limits, bedtime schedule, and family DNS with PIN",
+                    onClick = {
+                        onLaunchSubSetting("com.customos.settings.privacy.ParentalControlSettings", R.string.custom_parental_control_title)
                     }
                 )
             }
@@ -221,6 +232,26 @@ private fun PrivacyEnhancementsSectionContent(
                     onCheckedChange = {
                         lockBlockPower = it
                         putSecureBool(context, "custom_lockscreen_block_power", it)
+                    }
+                )
+                SectionDivider()
+                val rebootOpts = listOf(0, 6, 12, 24, 72)
+                val rebootIdx = rebootOpts.indices.minByOrNull { kotlin.math.abs(rebootOpts[it] - autoRebootHours) } ?: 0
+                SegmentedRow(
+                    icon = Icons.Rounded.Security,
+                    title = stringResource(R.string.custom_auto_reboot_title),
+                    options = listOf(
+                        stringResource(R.string.custom_udfps_ring_off),
+                        "6 h",
+                        "12 h",
+                        "24 h",
+                        "72 h",
+                    ),
+                    selectedIndex = rebootIdx,
+                    onSelect = { idx ->
+                        val h = rebootOpts[idx]
+                        autoRebootHours = h
+                        putSecureInt(context, "custom_auto_reboot_hours", h)
                     }
                 )
             }

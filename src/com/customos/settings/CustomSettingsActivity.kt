@@ -22,6 +22,7 @@ import com.customos.settings.nirvana.NirvanaStatsFragment
 import com.customos.settings.obscura.ObscuraAppSettings
 import com.customos.settings.privacy.ClipboardAccessSettings
 import com.customos.settings.privacy.ClipboardAutoClearFragment
+import com.customos.settings.privacy.ParentalControlSettings
 import com.customos.settings.spoof.SpoofingSettings
 import com.customos.settings.thermal.ThermalProfilesSettings
 
@@ -107,6 +108,7 @@ open class CustomSettingsActivity : CollapsingToolbarBaseActivity() {
         AppVolumeSettings::class.java.name -> AppVolumeSettings()
         ClipboardAccessSettings::class.java.name -> ClipboardAccessSettings()
         ClipboardAutoClearFragment::class.java.name -> ClipboardAutoClearFragment()
+        ParentalControlSettings::class.java.name -> ParentalControlSettings()
         NirvanaModeSettings::class.java.name -> NirvanaModeSettings()
         NirvanaStatsFragment::class.java.name -> NirvanaStatsFragment()
         SpoofingSettings::class.java.name -> SpoofingSettings()

@@ -106,6 +106,7 @@ private fun SystemEnhancementsSectionContent(
     var incallVibDisconnect by remember { mutableStateOf(getSecureBool(context, "custom_incall_vibrate_disconnect", true)) }
     var aggressiveDoze by remember { mutableStateOf(getSecureBool(context, "custom_aggressive_doze", false)) }
     var btTimeout by remember { mutableIntStateOf(getSecureInt(context, "custom_bt_off_timeout_min", 0)) }
+    var wifiTimeout by remember { mutableIntStateOf(getSecureInt(context, "custom_wifi_off_timeout_min", 0)) }
     var hotspotTimeout by remember { mutableIntStateOf(getSecureInt(context, "custom_hotspot_off_timeout_min", 0)) }
     var animScale by remember {
         mutableStateOf(
@@ -524,6 +525,19 @@ private fun SystemEnhancementsSectionContent(
                     onValueChange = {
                         btTimeout = it.toInt()
                         putSecureInt(context, "custom_bt_off_timeout_min", btTimeout)
+                    }
+                )
+                SectionDivider()
+                SliderRow(
+                    icon = Icons.Rounded.Wifi,
+                    title = stringResource(R.string.custom_wifi_timeout_title),
+                    value = wifiTimeout.toFloat(),
+                    valueRange = 0f..30f,
+                    step = 5,
+                    valueLabel = if (wifiTimeout == 0) stringResource(R.string.custom_never) else "$wifiTimeout min",
+                    onValueChange = {
+                        wifiTimeout = it.toInt()
+                        putSecureInt(context, "custom_wifi_off_timeout_min", wifiTimeout)
                     }
                 )
                 SectionDivider()

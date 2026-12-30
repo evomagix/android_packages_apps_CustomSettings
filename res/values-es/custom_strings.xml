@@ -265,4 +265,9 @@
     <!-- Smart 5G -->
     <string name="smart_5g_title">Smart 5G</string>
     <string name="smart_5g_summary">Cambiar automáticamente entre 5G y 4G para ahorrar batería</string>
+
+    <!-- Wi-Fi Timeout, Auto-Reboot BFU & Parental Control -->
+    <string name="custom_wifi_timeout_title">Auto-apagado de Wi-Fi sin conexión</string>
+    <string name="custom_auto_reboot_title">Reinicio automático bloqueado (BFU)</string>
+    <string name="custom_parental_control_title">Control Parental local</string>
 </resources>
