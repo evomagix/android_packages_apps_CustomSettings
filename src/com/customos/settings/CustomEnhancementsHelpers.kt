@@ -157,8 +157,14 @@ internal fun savePresetSwitchThumb(context: Context, presetId: String): String? 
                 canvas.drawPath(path, p)
             }
         }
-        java.io.FileOutputStream(out).use { fos ->
-            bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, fos)
+        java.io.ByteArrayOutputStream().use { baos ->
+            bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, baos)
+            val bytes = baos.toByteArray()
+            java.io.FileOutputStream(out).use { fos -> fos.write(bytes) }
+            val b64 = android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
+            Settings.Secure.putStringForUser(
+                context.contentResolver, "mist_switch_thumb_icon_data", b64, UserHandle.USER_CURRENT
+            )
         }
         bmp.recycle()
         out.absolutePath
@@ -173,9 +179,15 @@ internal fun saveCustomSwitchThumbUri(context: Context, uri: Uri): String? {
         val raw = context.contentResolver.openInputStream(uri)?.use {
             android.graphics.BitmapFactory.decodeStream(it)
         } ?: return null
-        val scaled = android.graphics.Bitmap.createScaledBitmap(raw, 128, 128, true)
-        java.io.FileOutputStream(out).use { fos ->
-            scaled.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, fos)
+        val scaled = android.graphics.Bitmap.createScaledBitmap(raw, 96, 96, true)
+        java.io.ByteArrayOutputStream().use { baos ->
+            scaled.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, baos)
+            val bytes = baos.toByteArray()
+            java.io.FileOutputStream(out).use { fos -> fos.write(bytes) }
+            val b64 = android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
+            Settings.Secure.putStringForUser(
+                context.contentResolver, "mist_switch_thumb_icon_data", b64, UserHandle.USER_CURRENT
+            )
         }
         if (scaled !== raw) scaled.recycle()
         raw.recycle()

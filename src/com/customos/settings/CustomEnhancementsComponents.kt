@@ -641,6 +641,9 @@ private object CustomSwitchThumbStore {
             cr.registerContentObserver(
                 Settings.Secure.getUriFor("mist_switch_thumb_icon_path"), false, obs
             )
+            cr.registerContentObserver(
+                Settings.Secure.getUriFor("mist_switch_thumb_icon_data"), false, obs
+            )
             reload(cr)
         }
     }
@@ -657,14 +660,30 @@ private object CustomSwitchThumbStore {
             } else null
             var loaded: ImageBitmap? = null
             var preset = false
-            if (!path.isNullOrBlank()) {
-                runCatching {
-                    val file = File(path)
-                    if (file.isFile) {
-                        val bmp = BitmapFactory.decodeFile(file.path)
-                        if (bmp != null) {
-                            loaded = bmp.asImageBitmap()
-                            preset = file.name.startsWith("preset_")
+            if (enabled) {
+                preset = path?.substringAfterLast('/')?.startsWith("preset_") == true
+                if (!path.isNullOrBlank()) {
+                    runCatching {
+                        val file = File(path)
+                        if (file.isFile) {
+                            val bmp = BitmapFactory.decodeFile(file.path)
+                            if (bmp != null) {
+                                loaded = bmp.asImageBitmap()
+                            }
+                        }
+                    }
+                }
+                if (loaded == null) {
+                    runCatching {
+                        val b64 = Settings.Secure.getStringForUser(
+                            cr, "mist_switch_thumb_icon_data", UserHandle.USER_CURRENT
+                        )
+                        if (!b64.isNullOrBlank()) {
+                            val bytes = android.util.Base64.decode(b64, android.util.Base64.DEFAULT)
+                            val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                            if (bmp != null) {
+                                loaded = bmp.asImageBitmap()
+                            }
                         }
                     }
                 }
