@@ -14,6 +14,7 @@ import com.customos.settings.audio.AppVolumeSettings
 import com.customos.settings.automation.AppAutomationSettings
 import com.customos.settings.automation.SleepModeSettings
 import com.customos.settings.autostart.AutostartSettings
+import com.customos.settings.display.PerAppRefreshRateSettings
 import com.customos.settings.firewall.NetworkFirewallSettings
 import com.customos.settings.gamemode.GameModeSettings
 import com.customos.settings.network.HotspotClientManagerSettings
@@ -21,6 +22,7 @@ import com.customos.settings.network.NetworkSpeedTestSettings
 import com.customos.settings.nirvana.NirvanaModeSettings
 import com.customos.settings.nirvana.NirvanaStatsFragment
 import com.customos.settings.obscura.ObscuraAppSettings
+import com.customos.settings.power.WakelockAlarmBlockerSettings
 import com.customos.settings.privacy.ClipboardAccessSettings
 import com.customos.settings.privacy.ClipboardAutoClearFragment
 import com.customos.settings.privacy.ParentalControlSettings
@@ -105,6 +107,8 @@ open class CustomSettingsActivity : CollapsingToolbarBaseActivity() {
         SleepModeSettings::class.java.name -> SleepModeSettings()
         NetworkSpeedTestSettings::class.java.name -> NetworkSpeedTestSettings()
         HotspotClientManagerSettings::class.java.name -> HotspotClientManagerSettings()
+        PerAppRefreshRateSettings::class.java.name -> PerAppRefreshRateSettings()
+        WakelockAlarmBlockerSettings::class.java.name -> WakelockAlarmBlockerSettings()
         AutostartSettings::class.java.name -> AutostartSettings()
         GameModeSettings::class.java.name -> GameModeSettings()
         AppVolumeSettings::class.java.name -> AppVolumeSettings()

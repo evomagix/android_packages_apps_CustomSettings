@@ -92,6 +92,28 @@ private fun SystemEnhancementsSectionContent(
         )
     }
     var batterySaver60Hz by remember { mutableStateOf(getSystemBool(context, "low_power_refresh_rate", true)) }
+    var smartPixelsEnabled by remember { mutableStateOf(getSecureBool(context, "custom_smart_pixels_enabled", false)) }
+    var smartPixelsOnPowerSave by remember { mutableStateOf(getSecureBool(context, "custom_smart_pixels_on_power_save", false)) }
+    var smartPixelsPattern by remember { mutableIntStateOf(getSecureInt(context, "custom_smart_pixels_pattern", 25)) }
+    var hdrBrightnessEnabled by remember {
+        mutableStateOf(
+            Settings.Secure.getIntForUser(
+                context.contentResolver, Settings.Secure.HDR_BRIGHTNESS_ENABLED, 1,
+                android.os.UserHandle.USER_CURRENT
+            ) != 0
+        )
+    }
+    var hdrBoostPct by remember {
+        mutableIntStateOf(
+            (Settings.Secure.getFloatForUser(
+                context.contentResolver, Settings.Secure.HDR_BRIGHTNESS_BOOST_LEVEL, 1.0f,
+                android.os.UserHandle.USER_CURRENT
+            ) * 100f).toInt().coerceIn(0, 100)
+        )
+    }
+    var hideImeSpace by remember { mutableStateOf(getSecureBool(context, "custom_hide_ime_space", false)) }
+    var screenStabilization by remember { mutableStateOf(getSecureBool(context, "custom_screen_stabilization", false)) }
+    var screenStabStrength by remember { mutableIntStateOf(getSecureInt(context, "custom_screen_stabilization_strength", 2).coerceIn(1, 3)) }
     var bypassCharging by remember { mutableStateOf(getSecureBool(context, "custom_bypass_charging", false)) }
     var bypassChargingGame by remember { mutableStateOf(getSecureBool(context, "custom_bypass_charging_game", false)) }
     var forceLteCaSim0 by remember {
@@ -243,6 +265,66 @@ private fun SystemEnhancementsSectionContent(
                     onCheckedChange = {
                         batterySaver60Hz = it
                         putSystemBool(context, "low_power_refresh_rate", it)
+                    }
+                )
+                SectionDivider()
+                NavigationRow(
+                    icon = Icons.Rounded.Speed,
+                    title = stringResource(R.string.custom_per_app_refresh_title),
+                    summary = if (isEs) "Fija 60 Hz, 120 Hz o Automático para cada aplicación"
+                    else "Set 60 Hz, 120 Hz, or Auto refresh rate per application",
+                    onClick = {
+                        onLaunchSubSetting("com.customos.settings.display.PerAppRefreshRateSettings", R.string.custom_per_app_refresh_title)
+                    }
+                )
+                SectionDivider()
+                NavigationRow(
+                    icon = Icons.Rounded.Bolt,
+                    title = stringResource(R.string.custom_wakelock_alarm_blocker_title),
+                    summary = if (isEs) "Bloquea wakelocks parciales y alarmas abusivas en segundo plano"
+                    else "Block abusive partial wakelocks and background app alarms",
+                    onClick = {
+                        onLaunchSubSetting("com.customos.settings.power.WakelockAlarmBlockerSettings", R.string.custom_wakelock_alarm_blocker_title)
+                    }
+                )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.BatteryChargingFull,
+                    title = stringResource(R.string.custom_smart_pixels_title),
+                    summary = if (isEs) "Apaga píxeles OLED con desplazamiento anti-quemado para ahorrar batería"
+                    else "Turn off OLED pixels with anti-burn-in shifting to save battery",
+                    checked = smartPixelsEnabled,
+                    onCheckedChange = {
+                        smartPixelsEnabled = it
+                        putSecureBool(context, "custom_smart_pixels_enabled", it)
+                        com.customos.settings.display.SmartPixelsService.sync(context)
+                    }
+                )
+                if (smartPixelsEnabled || smartPixelsOnPowerSave) {
+                    val spOpts = listOf(12, 25, 50)
+                    val spIdx = spOpts.indexOf(smartPixelsPattern).coerceAtLeast(0)
+                    SegmentedRow(
+                        icon = Icons.Rounded.Tune,
+                        title = if (isEs) "Píxeles apagados" else "Pixels turned off",
+                        options = listOf("12%", "25%", "50%"),
+                        selectedIndex = spIdx,
+                        onSelect = { idx ->
+                            smartPixelsPattern = spOpts[idx]
+                            putSecureInt(context, "custom_smart_pixels_pattern", smartPixelsPattern)
+                            com.customos.settings.display.SmartPixelsService.sync(context)
+                        }
+                    )
+                }
+                SwitchRow(
+                    icon = Icons.Rounded.BatteryChargingFull,
+                    title = if (isEs) "Activar Smart Pixels en Ahorro de batería" else "Enable Smart Pixels on Battery Saver",
+                    summary = if (isEs) "Se enciende solo al activar el ahorro de batería"
+                    else "Automatically activate when Battery Saver turns on",
+                    checked = smartPixelsOnPowerSave,
+                    onCheckedChange = {
+                        smartPixelsOnPowerSave = it
+                        putSecureBool(context, "custom_smart_pixels_on_power_save", it)
+                        com.customos.settings.display.SmartPixelsService.sync(context)
                     }
                 )
                 SectionDivider()
@@ -437,6 +519,74 @@ private fun SystemEnhancementsSectionContent(
                         putLineageSecureBool(context, LineageSettings.Secure.ADVANCED_REBOOT, it)
                     }
                 )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.Tune,
+                    title = if (isEs) "Ocultar franja vacía bajo el teclado (IME)" else "Hide empty space below keyboard (IME)",
+                    summary = if (isEs) "Elimina la barra inferior vacía al usar navegación por gestos"
+                    else "Remove the empty navigation bar area under the keyboard in gesture mode",
+                    checked = hideImeSpace,
+                    onCheckedChange = {
+                        hideImeSpace = it
+                        putSecureBool(context, "custom_hide_ime_space", it)
+                    }
+                )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.Bolt,
+                    title = if (isEs) "Brillo HDR automático" else "HDR brightness boost",
+                    summary = if (isEs) "Desactívalo para evitar picos cegadores en fotos y vídeos HDR"
+                    else "Turn off to avoid blinding brightness spikes in HDR photos and videos",
+                    checked = hdrBrightnessEnabled,
+                    onCheckedChange = {
+                        hdrBrightnessEnabled = it
+                        Settings.Secure.putIntForUser(
+                            context.contentResolver, Settings.Secure.HDR_BRIGHTNESS_ENABLED,
+                            if (it) 1 else 0, android.os.UserHandle.USER_CURRENT
+                        )
+                    }
+                )
+                if (hdrBrightnessEnabled) {
+                    SliderRow(
+                        icon = Icons.Rounded.Tune,
+                        title = if (isEs) "Intensidad del brillo HDR" else "HDR brightness intensity",
+                        value = hdrBoostPct.toFloat(),
+                        valueRange = 0f..100f,
+                        step = 10,
+                        valueLabel = "$hdrBoostPct%",
+                        onValueChange = { v ->
+                            hdrBoostPct = v.toInt()
+                            Settings.Secure.putFloatForUser(
+                                context.contentResolver, Settings.Secure.HDR_BRIGHTNESS_BOOST_LEVEL,
+                                hdrBoostPct / 100f, android.os.UserHandle.USER_CURRENT
+                            )
+                        }
+                    )
+                }
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.Speed,
+                    title = stringResource(R.string.custom_screen_stabilization_title),
+                    summary = if (isEs) "Micro-estabiliza la pantalla con el giroscopio al leer andando o en transporte (tiene tile QS)"
+                    else "Micro-stabilize the display using the gyroscope while walking or in transit (QS tile available)",
+                    checked = screenStabilization,
+                    onCheckedChange = {
+                        screenStabilization = it
+                        putSecureBool(context, "custom_screen_stabilization", it)
+                    }
+                )
+                if (screenStabilization) {
+                    SegmentedRow(
+                        icon = Icons.Rounded.Tune,
+                        title = if (isEs) "Fuerza de estabilización" else "Stabilization strength",
+                        options = if (isEs) listOf("Suave", "Media", "Alta") else listOf("Low", "Medium", "High"),
+                        selectedIndex = (screenStabStrength - 1).coerceIn(0, 2),
+                        onSelect = { idx ->
+                            screenStabStrength = idx + 1
+                            putSecureInt(context, "custom_screen_stabilization_strength", screenStabStrength)
+                        }
+                    )
+                }
             }
 
             SectionCard(

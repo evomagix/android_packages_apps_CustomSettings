@@ -269,4 +269,8 @@
     <string name="custom_auto_reboot_title">Auto-reboot when locked (BFU)</string>
     <string name="custom_parental_control_title">Local Parental Control</string>
     <string name="custom_hotspot_clients_title">Hotspot Client Manager</string>
+    <string name="custom_per_app_refresh_title">Per-app refresh rate</string>
+    <string name="custom_smart_pixels_title">Smart Pixels (OLED)</string>
+    <string name="custom_wakelock_alarm_blocker_title">Wakelock &amp; Alarm Blocker</string>
+    <string name="custom_screen_stabilization_title">Screen Stabilization</string>
 </resources>

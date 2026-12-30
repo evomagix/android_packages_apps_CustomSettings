@@ -271,4 +271,8 @@
     <string name="custom_auto_reboot_title">Reinicio automático bloqueado (BFU)</string>
     <string name="custom_parental_control_title">Control Parental local</string>
     <string name="custom_hotspot_clients_title">Gestor de clientes del Hotspot</string>
+    <string name="custom_per_app_refresh_title">Tasa de refresco por app</string>
+    <string name="custom_smart_pixels_title">Smart Pixels (OLED)</string>
+    <string name="custom_wakelock_alarm_blocker_title">Bloqueador de Wakelocks y Alarmas</string>
+    <string name="custom_screen_stabilization_title">Estabilización de pantalla</string>
 </resources>

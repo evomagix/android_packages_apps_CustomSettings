@@ -46,6 +46,7 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.STATUS_BAR" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.SUSPEND_APPS" />
     <uses-permission android:name="android.permission.UPDATE_FONTS" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
@@ -149,6 +150,43 @@
                 <action android:name="com.customos.settings.action.ENFORCE_PARENTAL" />
             </intent-filter>
         </receiver>
+
+        <!-- Smart Pixels OLED Overlay & Quick Settings Tiles -->
+        <service
+            android:name="com.customos.settings.display.SmartPixelsService"
+            android:exported="false" />
+
+        <receiver
+            android:name="com.customos.settings.display.SmartPixelsBootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.os.action.POWER_SAVE_MODE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name="com.customos.settings.display.SmartPixelsTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_homepage_custom"
+            android:label="@string/custom_smart_pixels_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name="com.customos.settings.display.ScreenStabilizationTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_homepage_custom"
+            android:label="@string/custom_screen_stabilization_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
 
     </application>
 </manifest>
