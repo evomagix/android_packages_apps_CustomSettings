@@ -283,7 +283,7 @@
     <string name="custom_show_clipboard_overlay_summary">Mostrar la vista previa flotante inferior al copiar texto</string>
     <string name="custom_show_clipboard_overlay_title">Ventana flotante de portapapeles</string>
     <string name="custom_signal_icons_title">Estilo de icono de señal</string>
-    <string name="custom_smartspace_summary">Mostrar Smartspace de Google en la pantalla de bloqueo (desactívalo para usar el clima de OmniJaws)</string>
+    <string name="custom_smartspace_summary">Muestra fecha, clima, próxima alarma, calendario y música bajo el reloj de bloqueo (desactívalo para usar solo el clima clásico)</string>
     <string name="custom_smartspace_title">Smartspace (De un vistazo)</string>
     <string name="custom_sound_dsp_summary">Ecualizador AIDL nativo de 20 bandas, AutoEQ y perfiles por app y dispositivo</string>
     <string name="custom_sound_dsp_title">CustomSound DSP</string>

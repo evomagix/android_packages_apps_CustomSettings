@@ -153,7 +153,7 @@
     
     
     <string name="custom_smartspace_title">Smartspace (At a Glance)</string>
-    <string name="custom_smartspace_summary">Show Google Smartspace on lock screen (disable to use OmniJaws weather)</string>
+    <string name="custom_smartspace_summary">Show date, weather, next alarm, calendar and now playing below the lock screen clock (disable for classic weather)</string>
     <string name="custom_lockscreen_weather_title">Lock screen weather</string>
     <string name="custom_lockscreen_weather_summary">Show OmniJaws weather info on the lock screen</string>
     <string name="custom_lockscreen_weather_location_title">Show city</string>
