@@ -158,6 +158,16 @@ private fun PrivacyEnhancementsSectionContent(
                         onLaunchSubSetting("com.customos.settings.privacy.ParentalControlSettings", R.string.custom_parental_control_title)
                     }
                 )
+                SectionDivider()
+                NavigationRow(
+                    icon = Icons.Rounded.Shield,
+                    title = stringResource(R.string.custom_work_profile_title),
+                    summary = if (isEs) "Crea un perfil aislado, pausa notificaciones y clona apps (Apps Duales)"
+                    else "Create an isolated work profile, pause in 1 tap, and clone dual apps",
+                    onClick = {
+                        onLaunchSubSetting("com.customos.settings.privacy.WorkProfileSettings", R.string.custom_work_profile_title)
+                    }
+                )
             }
         }
         if (showCard1) {

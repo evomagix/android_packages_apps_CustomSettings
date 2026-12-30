@@ -276,4 +276,5 @@
     <string name="custom_nightstand_title">Nightstand Mode (StandBy)</string>
     <string name="custom_haptic_remix_title">Haptic Remix</string>
     <string name="custom_video_wallpaper_title">Video Wallpaper</string>
+    <string name="custom_work_profile_title">Work Profile &amp; Dual Apps</string>
 </resources>

@@ -278,4 +278,5 @@
     <string name="custom_nightstand_title">Modo Mesilla de Noche (StandBy)</string>
     <string name="custom_haptic_remix_title">Haptic Remix (Vibración por app)</string>
     <string name="custom_video_wallpaper_title">Fondo de pantalla de vídeo</string>
+    <string name="custom_work_profile_title">Perfil de Trabajo y Apps Duales</string>
 </resources>

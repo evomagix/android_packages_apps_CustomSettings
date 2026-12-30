@@ -27,6 +27,7 @@ import com.customos.settings.power.WakelockAlarmBlockerSettings
 import com.customos.settings.privacy.ClipboardAccessSettings
 import com.customos.settings.privacy.ClipboardAutoClearFragment
 import com.customos.settings.privacy.ParentalControlSettings
+import com.customos.settings.privacy.WorkProfileSettings
 import com.customos.settings.spoof.SpoofingSettings
 import com.customos.settings.thermal.ThermalProfilesSettings
 
@@ -117,6 +118,7 @@ open class CustomSettingsActivity : CollapsingToolbarBaseActivity() {
         ClipboardAccessSettings::class.java.name -> ClipboardAccessSettings()
         ClipboardAutoClearFragment::class.java.name -> ClipboardAutoClearFragment()
         ParentalControlSettings::class.java.name -> ParentalControlSettings()
+        WorkProfileSettings::class.java.name -> WorkProfileSettings()
         NirvanaModeSettings::class.java.name -> NirvanaModeSettings()
         NirvanaStatsFragment::class.java.name -> NirvanaStatsFragment()
         SpoofingSettings::class.java.name -> SpoofingSettings()
