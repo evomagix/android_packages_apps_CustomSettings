@@ -114,6 +114,11 @@ private fun SystemEnhancementsSectionContent(
     var hideImeSpace by remember { mutableStateOf(getSecureBool(context, "custom_hide_ime_space", false)) }
     var screenStabilization by remember { mutableStateOf(getSecureBool(context, "custom_screen_stabilization", false)) }
     var screenStabStrength by remember { mutableIntStateOf(getSecureInt(context, "custom_screen_stabilization_strength", 2).coerceIn(1, 3)) }
+    var batteryRingEnabled by remember { mutableStateOf(getSecureBool(context, "custom_battery_ring_enabled", false)) }
+    var batteryRingThickness by remember { mutableIntStateOf(getSecureInt(context, "custom_battery_ring_thickness", 3).coerceIn(2, 7)) }
+    var screenshotHideStatus by remember { mutableStateOf(getSecureBool(context, "custom_screenshot_hide_statusbar", false)) }
+    var screenshotCopyClip by remember { mutableStateOf(getSecureBool(context, "custom_screenshot_copy_clipboard", false)) }
+    var screenshotClipOnly by remember { mutableStateOf(getSecureBool(context, "custom_screenshot_clipboard_only", false)) }
     var bypassCharging by remember { mutableStateOf(getSecureBool(context, "custom_bypass_charging", false)) }
     var bypassChargingGame by remember { mutableStateOf(getSecureBool(context, "custom_bypass_charging_game", false)) }
     var forceLteCaSim0 by remember {
@@ -587,6 +592,70 @@ private fun SystemEnhancementsSectionContent(
                         }
                     )
                 }
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.BatteryChargingFull,
+                    title = if (isEs) "Anillo de batería en cámara frontal" else "Punch-hole battery ring",
+                    summary = if (isEs) "Aro neón alrededor del recorte de cámara con animación de carga rápida"
+                    else "Neon ring around the front camera cutout with live fast-charge pulse",
+                    checked = batteryRingEnabled,
+                    onCheckedChange = {
+                        batteryRingEnabled = it
+                        putSecureBool(context, "custom_battery_ring_enabled", it)
+                        com.customos.settings.display.BatteryRingService.sync(context)
+                    }
+                )
+                if (batteryRingEnabled) {
+                    SliderRow(
+                        icon = Icons.Rounded.Tune,
+                        title = if (isEs) "Grosor del anillo" else "Ring thickness",
+                        value = batteryRingThickness.toFloat(),
+                        valueRange = 2f..7f,
+                        step = 1,
+                        valueLabel = "${batteryRingThickness} dp",
+                        onValueChange = { v ->
+                            batteryRingThickness = v.toInt()
+                            putSecureInt(context, "custom_battery_ring_thickness", batteryRingThickness)
+                            com.customos.settings.display.BatteryRingService.sync(context)
+                        }
+                    )
+                }
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.Tune,
+                    title = if (isEs) "Ocultar barra de estado en capturas" else "Hide status bar in screenshots",
+                    summary = if (isEs) "Recorta automáticamente la barra superior para capturas limpias"
+                    else "Automatically crop the top status bar for clean screenshots",
+                    checked = screenshotHideStatus,
+                    onCheckedChange = {
+                        screenshotHideStatus = it
+                        putSecureBool(context, "custom_screenshot_hide_statusbar", it)
+                    }
+                )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.Tune,
+                    title = if (isEs) "Copiar capturas al portapapeles" else "Auto-copy screenshots to clipboard",
+                    summary = if (isEs) "Deja la captura lista para pegar al instante en cualquier chat"
+                    else "Put screenshots directly into the clipboard for instant pasting",
+                    checked = screenshotCopyClip,
+                    onCheckedChange = {
+                        screenshotCopyClip = it
+                        putSecureBool(context, "custom_screenshot_copy_clipboard", it)
+                    }
+                )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.Tune,
+                    title = if (isEs) "Solo portapapeles (no llenar galería)" else "Clipboard-only screenshots",
+                    summary = if (isEs) "Copia al portapapeles y elimina el archivo temporal tras 60 s"
+                    else "Copy to clipboard and auto-clean temporary file after 60 s",
+                    checked = screenshotClipOnly,
+                    onCheckedChange = {
+                        screenshotClipOnly = it
+                        putSecureBool(context, "custom_screenshot_clipboard_only", it)
+                    }
+                )
             }
 
             SectionCard(

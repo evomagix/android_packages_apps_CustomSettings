@@ -156,6 +156,19 @@
             android:name="com.customos.settings.display.SmartPixelsService"
             android:exported="false" />
 
+        <service
+            android:name="com.customos.settings.display.BatteryRingService"
+            android:exported="false" />
+
+        <receiver
+            android:name="com.customos.settings.display.BatteryRingBootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
         <receiver
             android:name="com.customos.settings.display.SmartPixelsBootReceiver"
             android:enabled="true"

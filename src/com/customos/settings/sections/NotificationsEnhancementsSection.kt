@@ -11,9 +11,25 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextOverflow
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Notifications
@@ -87,6 +103,15 @@ private fun NotificationsEnhancementsSectionContent(
     var notifRowTranslucency by remember { mutableStateOf(getSecureBool(context, "notification_row_transparency", true)) }
     var toastAppIcon by remember { mutableStateOf(getSecureBool(context, "custom_toast_app_icon", true)) }
     var headsUpCooldownSec by remember { mutableIntStateOf(getSecureInt(context, "custom_headsup_cooldown_sec", 0)) }
+    var headsUpTimeoutSec by remember { mutableIntStateOf(getSecureInt(context, "custom_headsup_timeout_sec", 0)) }
+    var headsUpStoplist by remember {
+        mutableStateOf(
+            android.provider.Settings.Secure.getStringForUser(
+                context.contentResolver, "custom_headsup_stoplist", android.os.UserHandle.USER_CURRENT
+            ).orEmpty().split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        )
+    }
+    var showStoplistDialog by remember { mutableStateOf(false) }
     var headsUpBlockLandscape by remember { mutableStateOf(getSecureBool(context, "custom_headsup_block_landscape", false)) }
 
     Column(
@@ -222,6 +247,29 @@ private fun NotificationsEnhancementsSectionContent(
                         putSecureBool(context, "custom_headsup_block_landscape", it)
                     }
                 )
+                SectionDivider()
+                SliderRow(
+                    icon = Icons.Rounded.Speed,
+                    title = if (isEs) "Duración de notificaciones flotantes" else "Heads-Up display duration",
+                    value = headsUpTimeoutSec.toFloat(),
+                    valueRange = 0f..10f,
+                    step = 1,
+                    valueLabel = if (headsUpTimeoutSec < 2) "Auto" else "${headsUpTimeoutSec} s",
+                    onValueChange = {
+                        val v = it.toInt()
+                        headsUpTimeoutSec = if (v == 1) 2 else v
+                        putSecureInt(context, "custom_headsup_timeout_sec", headsUpTimeoutSec)
+                    }
+                )
+                SectionDivider()
+                NavigationRow(
+                    icon = Icons.Rounded.Shield,
+                    title = if (isEs) "Lista negra de Heads-Up (${headsUpStoplist.size})"
+                    else "Heads-Up app blacklist (${headsUpStoplist.size})",
+                    summary = if (isEs) "Oculta banners flotantes por app sin silenciar notificaciones"
+                    else "Hide peeking banners per app without muting notifications",
+                    onClick = { showStoplistDialog = true }
+                )
             }
 
             SectionCard(
@@ -353,5 +401,87 @@ private fun NotificationsEnhancementsSectionContent(
                 )
             }
         }
+    }
+
+    if (showStoplistDialog) {
+        var allApps by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
+        var selected by remember { mutableStateOf(headsUpStoplist) }
+        var query by remember { mutableStateOf("") }
+        LaunchedEffect(Unit) {
+            allApps = withContext(Dispatchers.IO) {
+                val pm = context.packageManager
+                pm.getInstalledApplications(android.content.pm.PackageManager.ApplicationInfoFlags.of(0))
+                    .filter { pm.getLaunchIntentForPackage(it.packageName) != null }
+                    .map { it.packageName to it.loadLabel(pm).toString() }
+                    .sortedBy { it.second.lowercase(Locale.ROOT) }
+            }
+        }
+        val filtered = remember(allApps, query) {
+            val q = query.trim().lowercase(Locale.ROOT)
+            if (q.isEmpty()) allApps else allApps.filter {
+                it.second.lowercase(Locale.ROOT).contains(q) || it.first.lowercase(Locale.ROOT).contains(q)
+            }
+        }
+        AlertDialog(
+            onDismissRequest = { showStoplistDialog = false },
+            title = { Text(if (isEs) "Sin Heads-Up en estas apps" else "Suppress Heads-Up for apps") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        singleLine = true,
+                        placeholder = { Text(if (isEs) "Buscar app…" else "Search app…") },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    LazyColumn(modifier = Modifier.heightIn(max = 300.dp)) {
+                        items(filtered, key = { it.first }) { (pkg, label) ->
+                            val checked = pkg in selected
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        selected = if (checked) selected - pkg else selected + pkg
+                                    }
+                                    .padding(vertical = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Checkbox(
+                                    checked = checked,
+                                    onCheckedChange = { c ->
+                                        selected = if (c) selected + pkg else selected - pkg
+                                    }
+                                )
+                                Text(
+                                    text = label,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    headsUpStoplist = selected
+                    android.provider.Settings.Secure.putStringForUser(
+                        context.contentResolver,
+                        "custom_headsup_stoplist",
+                        selected.sorted().joinToString(","),
+                        android.os.UserHandle.USER_CURRENT
+                    )
+                    showStoplistDialog = false
+                }) {
+                    Text(if (isEs) "Guardar" else "Save")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showStoplistDialog = false }) {
+                    Text(if (isEs) "Cancelar" else "Cancel")
+                }
+            }
+        )
     }
 }
