@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
 import com.customos.settings.applock.AppLockSettings
 import com.customos.settings.audio.AppVolumeSettings
+import com.customos.settings.audio.HapticRemixSettings
 import com.customos.settings.automation.AppAutomationSettings
 import com.customos.settings.automation.SleepModeSettings
 import com.customos.settings.autostart.AutostartSettings
@@ -112,6 +113,7 @@ open class CustomSettingsActivity : CollapsingToolbarBaseActivity() {
         AutostartSettings::class.java.name -> AutostartSettings()
         GameModeSettings::class.java.name -> GameModeSettings()
         AppVolumeSettings::class.java.name -> AppVolumeSettings()
+        HapticRemixSettings::class.java.name -> HapticRemixSettings()
         ClipboardAccessSettings::class.java.name -> ClipboardAccessSettings()
         ClipboardAutoClearFragment::class.java.name -> ClipboardAutoClearFragment()
         ParentalControlSettings::class.java.name -> ParentalControlSettings()

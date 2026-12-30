@@ -201,5 +201,32 @@
             </intent-filter>
         </service>
 
+        <!-- Nightstand Mode (StandBy OLED DreamService) -->
+        <service
+            android:name="com.customos.settings.display.NightstandDreamService"
+            android:exported="true"
+            android:icon="@drawable/ic_homepage_custom"
+            android:label="@string/custom_nightstand_title"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+
+        <!-- Native Video Wallpaper Service -->
+        <service
+            android:name="com.customos.settings.display.VideoWallpaperService"
+            android:exported="true"
+            android:label="@string/custom_video_wallpaper_title"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/custom_video_wallpaper" />
+        </service>
+
     </application>
 </manifest>

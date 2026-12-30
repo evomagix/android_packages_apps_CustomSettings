@@ -5,6 +5,7 @@
 
 package com.customos.settings
 
+import android.app.WallpaperManager
 import android.content.ComponentName
 import android.content.Intent
 import android.os.UserHandle
@@ -21,7 +22,12 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Notifications
@@ -52,8 +58,10 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.customos.settings.R
+import com.customos.settings.display.VideoWallpaperService
 import com.customos.settings.theme.ElixirPastelPalette
 import com.customos.settings.theme.FreeFlowStyle
+import com.customos.settings.theme.ThemeRemixHelper
 import com.customos.settings.theme.VividSettingsIcons
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -697,6 +705,106 @@ private fun LookEnhancementsSectionContent(
                     summary = stringResource(R.string.font_category_summary),
                     onClick = { onLaunchLineagePart("font_settings") }
                 )
+                SectionDivider()
+                var remixSnapshot by remember { mutableStateOf<ThemeRemixHelper.ThemeSnapshot?>(null) }
+                val videoPickerLauncher = rememberLauncherForActivityResult(
+                    contract = ActivityResultContracts.OpenDocument()
+                ) { uri: Uri? ->
+                    if (uri != null) {
+                        runCatching {
+                            context.contentResolver.takePersistableUriPermission(
+                                uri, Intent.FLAG_GRANT_READ_URI_PERMISSION
+                            )
+                        }
+                        Settings.Secure.putStringForUser(
+                            context.contentResolver,
+                            VideoWallpaperService.KEY_VIDEO_WALLPAPER_URI,
+                            uri.toString(),
+                            UserHandle.USER_CURRENT
+                        )
+                        runCatching {
+                            context.startActivity(
+                                Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
+                                    putExtra(
+                                        WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
+                                        ComponentName(context, VideoWallpaperService::class.java)
+                                    )
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                            )
+                        }
+                    }
+                }
+                NavigationRow(
+                    icon = Icons.Rounded.PhotoLibrary,
+                    title = stringResource(R.string.custom_video_wallpaper_title),
+                    summary = if (isEs) "Elige un vídeo de tu galería como fondo animado silencioso"
+                    else "Pick any gallery video as a silent hardware-accelerated live wallpaper",
+                    onClick = { videoPickerLauncher.launch(arrayOf("video/*")) }
+                )
+                SectionDivider()
+                NavigationRow(
+                    icon = Icons.Rounded.WbSunny,
+                    title = stringResource(R.string.custom_nightstand_title),
+                    summary = if (isEs) "Reloj OLED horizontal al cargar con tinte nocturno rojo automático"
+                    else "StandBy OLED bedside clock while charging with automatic red night tint",
+                    onClick = {
+                        runCatching {
+                            context.startActivity(
+                                Intent(Settings.ACTION_DREAM_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            )
+                        }
+                    }
+                )
+                SectionDivider()
+                NavigationRow(
+                    icon = Icons.Rounded.VolumeUp,
+                    title = stringResource(R.string.custom_haptic_remix_title),
+                    summary = if (isEs) "Asigna patrones de vibración distintos a cada aplicación"
+                    else "Assign distinct custom vibration patterns per application",
+                    onClick = {
+                        onLaunchSubSetting("com.customos.settings.audio.HapticRemixSettings", R.string.custom_haptic_remix_title)
+                    }
+                )
+                SectionDivider()
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    FilledTonalButton(
+                        onClick = {
+                            if (remixSnapshot == null) {
+                                remixSnapshot = ThemeRemixHelper.captureSnapshot(context)
+                            }
+                            val name = ThemeRemixHelper.applyRandomRemix(context)
+                            Toast.makeText(
+                                context,
+                                if (isEs) "Remix aplicado: $name" else "Remix applied: $name",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(if (isEs) "Remix It (Tema aleatorio)" else "Remix It (Random theme)")
+                    }
+                    if (remixSnapshot != null) {
+                        OutlinedButton(
+                            onClick = {
+                                remixSnapshot?.let { ThemeRemixHelper.restoreSnapshot(context, it) }
+                                remixSnapshot = null
+                                Toast.makeText(
+                                    context,
+                                    if (isEs) "Tema anterior restaurado" else "Previous theme restored",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        ) {
+                            Text(if (isEs) "Deshacer" else "Undo")
+                        }
+                    }
+                }
             }
 
             SectionCard(

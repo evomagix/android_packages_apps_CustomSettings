@@ -275,4 +275,7 @@
     <string name="custom_smart_pixels_title">Smart Pixels (OLED)</string>
     <string name="custom_wakelock_alarm_blocker_title">Bloqueador de Wakelocks y Alarmas</string>
     <string name="custom_screen_stabilization_title">Estabilización de pantalla</string>
+    <string name="custom_nightstand_title">Modo Mesilla de Noche (StandBy)</string>
+    <string name="custom_haptic_remix_title">Haptic Remix (Vibración por app)</string>
+    <string name="custom_video_wallpaper_title">Fondo de pantalla de vídeo</string>
 </resources>
