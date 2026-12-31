@@ -466,16 +466,23 @@ private fun SystemEnhancementsSectionContent(
                     summary = if (isEs) "Flujos tipo n8n/Tasker con nodos locales, Gemini Nano, RAG y MCP"
                     else "Visual n8n/Tasker DAG workflows with local nodes, Gemini Nano, RAG & MCP",
                     onClick = {
-                        val launch = context.packageManager.getLaunchIntentForPackage("com.mob8n")
-                        if (launch != null) {
-                            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            runCatching { context.startActivity(launch) }
-                        } else {
-                            Toast.makeText(
-                                context,
-                                if (isEs) "Mahout no está instalado" else "Mahout is not installed",
-                                Toast.LENGTH_SHORT
-                            ).show()
+                        val direct = Intent().apply {
+                            setClassName("com.mob8n", "com.mob8n.MainActivity")
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        val launched = runCatching { context.startActivity(direct) }.isSuccess
+                        if (!launched) {
+                            val launch = context.packageManager.getLaunchIntentForPackage("com.mob8n")
+                            if (launch != null) {
+                                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                runCatching { context.startActivity(launch) }
+                            } else {
+                                Toast.makeText(
+                                    context,
+                                    if (isEs) "Mahout no está instalado" else "Mahout is not installed",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
                         }
                     }
                 )

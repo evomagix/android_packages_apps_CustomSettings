@@ -10,6 +10,7 @@ import android.content.Intent
 import android.os.UserHandle
 import android.provider.Settings
 import android.widget.Toast
+import lineageos.providers.LineageSettings
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.rememberLauncherForActivityResult
 import android.net.Uri
@@ -189,7 +190,18 @@ private fun LockscreenEnhancementsSectionContent(
     var lockMediaArtBlur by remember { mutableIntStateOf(getSecureInt(context, "custom_lockscreen_media_art_blur", 1).coerceIn(0, 2)) }
     var chargingPulse by remember { mutableStateOf(getSecureBool(context, "custom_charging_pulse", true)) }
     var chargingPlugAnim by remember { mutableIntStateOf(getSystemInt(context, "charging_plug_animation", 0).coerceIn(0, 4)) }
-    var scramblePin by remember { mutableStateOf(getSecureBool(context, "lockscreen_scramble_pin_layout", false)) }
+    var scramblePin by remember {
+        mutableStateOf(
+            runCatching {
+                LineageSettings.System.getIntForUser(
+                    context.contentResolver,
+                    LineageSettings.System.LOCKSCREEN_PIN_SCRAMBLE_LAYOUT,
+                    0,
+                    UserHandle.USER_CURRENT
+                ) == 1
+            }.getOrDefault(false)
+        )
+    }
     var fpSuccessVib by remember { mutableStateOf(getSecureBool(context, "custom_fp_success_vib", true)) }
     var fpErrorVib by remember { mutableStateOf(getSecureBool(context, "custom_fp_error_vib", true)) }
     var pocketMode by remember { mutableStateOf(getSecureBool(context, "custom_pocket_mode", false)) }
@@ -234,20 +246,50 @@ private fun LockscreenEnhancementsSectionContent(
                     onSelect = { idx ->
                         lsClockGradient = idx
                         putSystemInt(context, "custom_ls_clock_gradient", idx)
+                        if (idx != 0) {
+                            if (lsClockGlass) {
+                                lsClockGlass = false
+                                putSystemBool(context, "custom_ls_clock_glass", false)
+                            }
+                            if (lsClockAutoColor) {
+                                lsClockAutoColor = false
+                                putSystemBool(context, "custom_ls_clock_auto_color", false)
+                            }
+                        }
                     }
                 )
-                SectionDivider()
-                SwitchRow(
-                    icon = Icons.Rounded.Palette,
-                    title = if (isEs) "Color automático del fondo en reloj" else "Wallpaper auto-accent clock color",
-                    summary = if (isEs) "Adapta el tinte del reloj a los colores dominantes del fondo de pantalla"
-                    else "Match lockscreen clock tint to dominant wallpaper colors",
-                    checked = lsClockAutoColor,
-                    onCheckedChange = {
-                        lsClockAutoColor = it
-                        putSystemBool(context, "custom_ls_clock_auto_color", it)
+                AnimatedVisibility(
+                    visible = lsClockGradient == 0,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut()
+                ) {
+                    Column {
+                        SectionDivider()
+                        SwitchRow(
+                            icon = Icons.Rounded.Palette,
+                            title = if (isEs) "Color automático del fondo en reloj" else "Wallpaper auto-accent clock color",
+                            summary = if (isEs) "Adapta el tinte del reloj a los colores dominantes del fondo de pantalla"
+                            else "Match lockscreen clock tint to dominant wallpaper colors",
+                            checked = lsClockAutoColor,
+                            onCheckedChange = {
+                                lsClockAutoColor = it
+                                putSystemBool(context, "custom_ls_clock_auto_color", it)
+                            }
+                        )
+                        SectionDivider()
+                        SwitchRow(
+                            icon = Icons.Rounded.BlurOn,
+                            title = if (isEs) "Texto cristal (Glass) en reloj" else "Clock glass text effect",
+                            summary = if (isEs) "Degradado translúcido luminoso sobre los dígitos del reloj"
+                            else "Apply luminous translucent glass shader to lockscreen clock digits",
+                            checked = lsClockGlass,
+                            onCheckedChange = {
+                                lsClockGlass = it
+                                putSystemBool(context, "custom_ls_clock_glass", it)
+                            }
+                        )
                     }
-                )
+                }
                 SectionDivider()
                 SwitchRow(
                     icon = Icons.Rounded.Bolt,
@@ -258,18 +300,6 @@ private fun LockscreenEnhancementsSectionContent(
                     onCheckedChange = {
                         lsClockWobble = it
                         putSystemBool(context, "custom_ls_clock_charging_wobble", it)
-                    }
-                )
-                SectionDivider()
-                SwitchRow(
-                    icon = Icons.Rounded.BlurOn,
-                    title = if (isEs) "Texto cristal (Glass) en reloj" else "Clock glass text effect",
-                    summary = if (isEs) "Degradado translúcido luminoso sobre los dígitos del reloj"
-                    else "Apply luminous translucent glass shader to lockscreen clock digits",
-                    checked = lsClockGlass,
-                    onCheckedChange = {
-                        lsClockGlass = it
-                        putSystemBool(context, "custom_ls_clock_glass", it)
                     }
                 )
                 SectionDivider()
@@ -676,23 +706,31 @@ private fun LockscreenEnhancementsSectionContent(
                                         putSystemBool(context, "lockscreen_weather_humidity_info", it)
                                     }
                                 )
-                                SectionDivider()
-                                NavigationRow(
-                                    icon = Icons.Rounded.WbSunny,
-                                    title = stringResource(R.string.custom_omnijaws_settings_title),
-                                    summary = stringResource(R.string.custom_omnijaws_settings_summary),
-                                    onClick = {
-                                        val intent = Intent(Intent.ACTION_MAIN).apply {
-                                            component = ComponentName(
-                                                "org.omnirom.omnijaws",
-                                                "org.omnirom.omnijaws.SettingsActivity"
-                                            )
-                                        }
-                                        runCatching { context.startActivity(intent) }
-                                    }
-                                )
                             }
                         }
+                    }
+                }
+                AnimatedVisibility(
+                    visible = lockSmartspace || lockWeather,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut()
+                ) {
+                    Column {
+                        SectionDivider()
+                        NavigationRow(
+                            icon = Icons.Rounded.WbSunny,
+                            title = stringResource(R.string.custom_omnijaws_settings_title),
+                            summary = stringResource(R.string.custom_omnijaws_settings_summary),
+                            onClick = {
+                                val intent = Intent(Intent.ACTION_MAIN).apply {
+                                    component = ComponentName(
+                                        "org.omnirom.omnijaws",
+                                        "org.omnirom.omnijaws.SettingsActivity"
+                                    )
+                                }
+                                runCatching { context.startActivity(intent) }
+                            }
+                        )
                     }
                 }
             }
@@ -711,20 +749,32 @@ private fun LockscreenEnhancementsSectionContent(
                     onCheckedChange = {
                         lockStackedNotifs = it
                         putSecureBool(context, "lock_screen_stacked_notifications", it)
+                        if (it && lockMotoCompact) {
+                            lockMotoCompact = false
+                            putSecureBool(context, "lock_screen_moto_compact_notifications", false)
+                        }
                     }
                 )
-                SectionDivider()
-                SwitchRow(
-                    icon = Icons.Rounded.Tune,
-                    title = if (isEs) "Anclar notificaciones abajo" else "Bottom-anchored lockscreen notifications",
-                    summary = if (isEs) "Alinea las notificaciones hacia la parte inferior de la pantalla de bloqueo"
-                    else "Anchor lock screen notifications towards the bottom of the screen",
-                    checked = lockNotifsBottom,
-                    onCheckedChange = {
-                        lockNotifsBottom = it
-                        putSecureBool(context, "lock_screen_notifications_bottom_anchored", it)
+                AnimatedVisibility(
+                    visible = !lockMotoCompact,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut()
+                ) {
+                    Column {
+                        SectionDivider()
+                        SwitchRow(
+                            icon = Icons.Rounded.Tune,
+                            title = if (isEs) "Anclar notificaciones abajo" else "Bottom-anchored lockscreen notifications",
+                            summary = if (isEs) "Alinea las notificaciones hacia la parte inferior de la pantalla de bloqueo"
+                            else "Anchor lock screen notifications towards the bottom of the screen",
+                            checked = lockNotifsBottom,
+                            onCheckedChange = {
+                                lockNotifsBottom = it
+                                putSecureBool(context, "lock_screen_notifications_bottom_anchored", it)
+                            }
+                        )
                     }
-                )
+                }
                 SectionDivider()
                 SwitchRow(
                     icon = Icons.Rounded.Notifications,
@@ -735,6 +785,16 @@ private fun LockscreenEnhancementsSectionContent(
                     onCheckedChange = {
                         lockMotoCompact = it
                         putSecureBool(context, "lock_screen_moto_compact_notifications", it)
+                        if (it) {
+                            if (lockStackedNotifs) {
+                                lockStackedNotifs = false
+                                putSecureBool(context, "lock_screen_stacked_notifications", false)
+                            }
+                            if (lockNotifsBottom) {
+                                lockNotifsBottom = false
+                                putSecureBool(context, "lock_screen_notifications_bottom_anchored", false)
+                            }
+                        }
                     }
                 )
                 SectionDivider()
@@ -1026,17 +1086,6 @@ private fun LockscreenEnhancementsSectionContent(
                     }
                 )
                 SectionDivider()
-                SwitchRow(
-                    icon = Icons.Rounded.Bolt,
-                    title = stringResource(R.string.custom_charging_pulse_title),
-                    summary = stringResource(R.string.custom_charging_pulse_summary),
-                    checked = chargingPulse,
-                    onCheckedChange = {
-                        chargingPulse = it
-                        putSecureBool(context, "custom_charging_pulse", it)
-                    }
-                )
-                SectionDivider()
                 SegmentedRow(
                     icon = Icons.Rounded.BatteryChargingFull,
                     title = if (isEs) "Animación al conectar el cargador" else "Plug-in charging animation",
@@ -1048,6 +1097,25 @@ private fun LockscreenEnhancementsSectionContent(
                         putSystemInt(context, "charging_plug_animation", idx)
                     }
                 )
+                AnimatedVisibility(
+                    visible = chargingPlugAnim == 0,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut()
+                ) {
+                    Column {
+                        SectionDivider()
+                        SwitchRow(
+                            icon = Icons.Rounded.Bolt,
+                            title = stringResource(R.string.custom_charging_pulse_title),
+                            summary = stringResource(R.string.custom_charging_pulse_summary),
+                            checked = chargingPulse,
+                            onCheckedChange = {
+                                chargingPulse = it
+                                putSecureBool(context, "custom_charging_pulse", it)
+                            }
+                        )
+                    }
+                }
                 SectionDivider()
                 SwitchRow(
                     icon = Icons.Rounded.BatteryChargingFull,
@@ -1178,7 +1246,14 @@ private fun LockscreenEnhancementsSectionContent(
                     checked = scramblePin,
                     onCheckedChange = {
                         scramblePin = it
-                        putSecureBool(context, "lockscreen_scramble_pin_layout", it)
+                        runCatching {
+                            LineageSettings.System.putIntForUser(
+                                context.contentResolver,
+                                LineageSettings.System.LOCKSCREEN_PIN_SCRAMBLE_LAYOUT,
+                                if (it) 1 else 0,
+                                UserHandle.USER_CURRENT
+                            )
+                        }
                     }
                 )
                 SectionDivider()
