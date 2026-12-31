@@ -105,7 +105,7 @@ private fun HotspotClientManagerScreen() {
                 }
 
                 override fun onConnectedClientsChanged(info: SoftApInfo, clients: List<WifiClient>) {
-                    val key = info.apInstanceIdentifier ?: "default"
+                    val key = info.bssid?.toString() ?: info.frequency.toString()
                     perInstance[key] = clients
                     connectedClients = perInstance.values.flatten().distinctBy { it.macAddress }
                 }
@@ -226,13 +226,6 @@ private fun HotspotClientManagerScreen() {
                                         fontWeight = FontWeight.Medium,
                                         style = MaterialTheme.typography.bodyMedium
                                     )
-                                    client.apInstanceIdentifier?.let { inst ->
-                                        Text(
-                                            text = inst,
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
                                 }
                                 OutlinedButton(
                                     onClick = {
