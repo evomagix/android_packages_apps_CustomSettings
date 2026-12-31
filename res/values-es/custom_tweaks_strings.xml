@@ -37,10 +37,6 @@
     <string name="custom_gamemode_gestures_title">Bloquear gestos laterales atrás</string>
     <string name="custom_gamemode_gestures_summary">Evita salidas accidentales deslizando desde los bordes</string>
     <string name="custom_gamemode_detected_pkg">Juego detectado • %1$s</string>
-    <string name="custom_appvol_title">Volumen por aplicación</string>
-    <string name="custom_appvol_summary">Ajusta la ganancia multimedia independiente de cada app</string>
-    <string name="custom_appvol_row_title">Volumen independiente por aplicación</string>
-    <string name="custom_appvol_row_summary">Controla el volumen multimedia de cada app por separado</string>
     <string name="custom_navbar_hint_title">Mostrar barra de navegación por gestos</string>
     <string name="custom_navbar_hint_summary">Oculta la píldora inferior para aprovechar toda la pantalla</string>
     <string name="custom_back_left_title">Sensibilidad gesto atrás (Izquierda)</string>

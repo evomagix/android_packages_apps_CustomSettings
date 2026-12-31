@@ -33,8 +33,8 @@ class NirvanaTimeLimitUtils(private val context: Context) {
         private const val OBSERVER_ID_MASK = 0xFFFF
         private const val DAILY_RESET_REQUEST_CODE = 709999
 
-        const val EXTRA_LIMIT_PACKAGE = "com.power.hub.extra.NIRVANA_LIMIT_PACKAGE"
-        const val EXTRA_LIMIT_USER = "com.power.hub.extra.NIRVANA_LIMIT_USER"
+        const val EXTRA_LIMIT_PACKAGE = "com.customos.settings.extra.NIRVANA_LIMIT_PACKAGE"
+        const val EXTRA_LIMIT_USER = "com.customos.settings.extra.NIRVANA_LIMIT_USER"
     }
 
     private val resolver = context.contentResolver

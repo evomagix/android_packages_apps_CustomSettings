@@ -32,7 +32,6 @@ import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Vibration
-import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -430,15 +429,6 @@ private fun SystemEnhancementsSectionContent(
                     summary = stringResource(R.string.custom_autostart_row_summary),
                     onClick = {
                         onLaunchSubSetting("com.customos.settings.autostart.AutostartSettings", R.string.custom_autostart_title)
-                    }
-                )
-                SectionDivider()
-                NavigationRow(
-                    icon = Icons.Rounded.VolumeUp,
-                    title = stringResource(R.string.custom_appvol_row_title),
-                    summary = stringResource(R.string.custom_appvol_row_summary),
-                    onClick = {
-                        onLaunchSubSetting("com.customos.settings.audio.AppVolumeSettings", R.string.custom_appvol_title)
                     }
                 )
                 SectionDivider()

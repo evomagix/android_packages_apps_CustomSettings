@@ -37,10 +37,6 @@
     <string name="custom_gamemode_gestures_title">Block side back gestures</string>
     <string name="custom_gamemode_gestures_summary">Prevent accidental exits when swiping from edges</string>
     <string name="custom_gamemode_detected_pkg">Detected game • %1$s</string>
-    <string name="custom_appvol_title">Per-app volume</string>
-    <string name="custom_appvol_summary">Adjust independent media gain for each app</string>
-    <string name="custom_appvol_row_title">Per-app independent volume</string>
-    <string name="custom_appvol_row_summary">Control media volume for each app separately</string>
     <string name="custom_navbar_hint_title">Show gesture navigation bar</string>
     <string name="custom_navbar_hint_summary">Hide the bottom pill for full-screen immersion</string>
     <string name="custom_back_left_title">Back gesture sensitivity (Left)</string>

@@ -74,7 +74,7 @@ class KeyboxAlertReceiver : BroadcastReceiver() {
                         Settings.Secure.SPOOF_TRICKYSTORE_KEYBOX_URL,
                         UserHandle.USER_CURRENT,
                     )?.trim().orEmpty()
-                    if (url.startsWith("https://") || url.startsWith("http://")) {
+                    if (url.startsWith("https://")) {
                         val syncRes = syncKeyboxFromUrl(appCtx, url)
                         if (syncRes.isSuccess) {
                             if (alertsEnabled) postAutoSyncedNotification(appCtx)

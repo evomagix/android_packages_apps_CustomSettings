@@ -27,9 +27,9 @@ import android.os.UserHandle
  */
 class NirvanaModeReceiver : BroadcastReceiver() {
     companion object {
-        const val ACTION_UPDATE_NIRVANA_SCHEDULE = "com.power.hub.action.UPDATE_NIRVANA_SCHEDULE"
-        const val ACTION_NIRVANA_TIME_LIMIT_REACHED = "com.power.hub.action.NIRVANA_TIME_LIMIT_REACHED"
-        const val ACTION_NIRVANA_DAILY_RESET = "com.power.hub.action.NIRVANA_DAILY_RESET"
+        const val ACTION_UPDATE_NIRVANA_SCHEDULE = "com.customos.settings.action.UPDATE_NIRVANA_SCHEDULE"
+        const val ACTION_NIRVANA_TIME_LIMIT_REACHED = "com.customos.settings.action.NIRVANA_TIME_LIMIT_REACHED"
+        const val ACTION_NIRVANA_DAILY_RESET = "com.customos.settings.action.NIRVANA_DAILY_RESET"
         private const val TAG = "NirvanaModeReceiver"
     }
 
