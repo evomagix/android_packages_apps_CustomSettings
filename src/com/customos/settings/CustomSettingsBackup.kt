@@ -21,8 +21,40 @@ import org.json.JSONObject
  * to/from a human-readable JSON file via SAF (CreateDocument / OpenDocument).
  */
 object CustomSettingsBackup {
-    private val SECURE_PREFIXES = listOf("custom_", "ax_", "blueos_", "lockscreen_", "doze_", "spoof_", "sleep_mode_")
-    private val SYSTEM_PREFIXES = listOf("custom_", "status_bar_", "qs_", "screen_off_", "volbtn_", "double_tap_")
+    private val SECURE_PREFIXES = listOf(
+        "custom_",
+        "ax_",
+        "blueos_",
+        "lockscreen_",
+        "doze_",
+        "spoof_",
+        "sleep_mode_",
+        "mist_",
+        "nirvana_",
+    )
+    private val SECURE_EXACT_KEYS = setOf(
+        Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES,
+    )
+    private val EXCLUDED_SECURE_KEYS = setOf(
+        "nirvana_mode_tracked_state",
+        "nirvana_app_time_limit_blocked",
+        "nirvana_app_time_limit_blocked_day",
+        "nirvana_app_time_limit_observers",
+    )
+    private val SYSTEM_PREFIXES = listOf(
+        "custom_",
+        "status_bar_",
+        "qs_",
+        "screen_off_",
+        "volbtn_",
+        "double_tap_",
+        "mist_",
+    )
+
+    private fun isIncludedSecureKey(name: String): Boolean {
+        if (name in EXCLUDED_SECURE_KEYS) return false
+        return name in SECURE_EXACT_KEYS || SECURE_PREFIXES.any { name.startsWith(it) }
+    }
     private val GLOBAL_KEYS = listOf(
         "blueos_charging_stopped_sound",
         "blueos_battery_full_sound",
@@ -46,7 +78,7 @@ object CustomSettingsBackup {
             while (c.moveToNext()) {
                 val name = c.getString(0) ?: continue
                 val value = c.getString(1) ?: continue
-                if (SECURE_PREFIXES.any { name.startsWith(it) }) {
+                if (isIncludedSecureKey(name)) {
                     secObj.put(name, value)
                     count++
                 }
@@ -93,7 +125,7 @@ object CustomSettingsBackup {
             val keys = sec.keys()
             while (keys.hasNext()) {
                 val k = keys.next()
-                if (SECURE_PREFIXES.any { k.startsWith(it) }) {
+                if (isIncludedSecureKey(k)) {
                     val v = sec.optString(k, null)
                     if (v != null && runCatching {
                             Settings.Secure.putStringForUser(cr, k, v, UserHandle.USER_CURRENT)

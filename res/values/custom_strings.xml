@@ -277,4 +277,21 @@
     <string name="custom_haptic_remix_title">Haptic Remix</string>
     <string name="custom_video_wallpaper_title">Video Wallpaper</string>
     <string name="custom_work_profile_title">Work Profile &amp; Dual Apps</string>
+
+    <!-- In-app search empty state & quick results -->
+    <string name="custom_search_no_results">No matching settings</string>
+    <string name="custom_search_no_results_summary">Try a different keyword or clear the search filter.</string>
+    <string name="custom_search_clear">Clear search</string>
+    <string name="custom_search_quick_results">Matching tools</string>
+
+    <!-- Backup restore SystemUI restart prompt -->
+    <string name="custom_backup_restore_done_title">Backup restored</string>
+    <string name="custom_backup_restore_done_message">Restored %1$d settings. Restart SystemUI now to apply visual and theme changes?</string>
+    <string name="custom_backup_restart_systemui">Restart SystemUI</string>
+    <string name="custom_backup_restart_later">Later</string>
+
+    <!-- QS Tiles -->
+    <string name="custom_qs_nirvana_active_subtitle">%1$d apps paused</string>
+    <string name="custom_qs_gamemode_on">On</string>
+    <string name="custom_qs_gamemode_off">Off</string>
 </resources>

@@ -40,7 +40,7 @@ open class CustomSettingsActivity : CollapsingToolbarBaseActivity() {
         if (titleRes != 0) {
             setTitle(titleRes)
         } else {
-            val defaultTitle = resolveTitleForAction(intent?.action)
+            val defaultTitle = resolveTitleForIntent(intent)
             if (defaultTitle != 0) setTitle(defaultTitle)
         }
 
@@ -70,6 +70,16 @@ open class CustomSettingsActivity : CollapsingToolbarBaseActivity() {
         if (!destination.isNullOrBlank()) {
             return createFragmentByName(destination)
         }
+        val searchKey = intent?.getStringExtra(EXTRA_FRAGMENT_ARG_KEY)
+        if (!searchKey.isNullOrBlank()) {
+            if (searchKey.startsWith(CustomSearchIndexablesProvider.KEY_CATEGORY_PREFIX)) {
+                val categoryName = searchKey.removePrefix(CustomSearchIndexablesProvider.KEY_CATEGORY_PREFIX)
+                return CustomEnhancements.newInstance(categoryName)
+            }
+            if (searchKey.startsWith("com.customos.settings.")) {
+                return createFragmentByName(searchKey)
+            }
+        }
         return when (intent?.action) {
             ACTION_MONET_SETTINGS -> MonetSettings()
             ACTION_NETWORK_SPEED_TEST -> NetworkSpeedTestSettings()
@@ -82,6 +92,37 @@ open class CustomSettingsActivity : CollapsingToolbarBaseActivity() {
             ACTION_NIRVANA_MODE_SETTINGS -> NirvanaModeSettings()
             else -> CustomEnhancements()
         }
+    }
+
+    private fun resolveTitleForIntent(intent: Intent?): Int {
+        val searchKey = intent?.getStringExtra(EXTRA_FRAGMENT_ARG_KEY)
+        if (!searchKey.isNullOrBlank()) {
+            resolveTitleForFragmentName(searchKey)?.let { return it }
+        }
+        return resolveTitleForAction(intent?.action)
+    }
+
+    private fun resolveTitleForFragmentName(name: String): Int? = when (name) {
+        MonetSettings::class.java.name -> R.string.monet_engine_title
+        ObscuraAppSettings::class.java.name -> R.string.obscura_title
+        AppLockSettings::class.java.name -> R.string.custom_app_lock_title
+        NetworkFirewallSettings::class.java.name -> R.string.custom_firewall_row_title
+        ThermalProfilesSettings::class.java.name -> R.string.custom_thermal_row_title
+        AppAutomationSettings::class.java.name -> R.string.custom_app_auto_title
+        SleepModeSettings::class.java.name -> R.string.custom_sleep_mode_title
+        NetworkSpeedTestSettings::class.java.name -> R.string.custom_speed_test_title
+        HotspotClientManagerSettings::class.java.name -> R.string.custom_hotspot_clients_title
+        PerAppRefreshRateSettings::class.java.name -> R.string.custom_per_app_refresh_title
+        WakelockAlarmBlockerSettings::class.java.name -> R.string.custom_wakelock_alarm_blocker_title
+        AutostartSettings::class.java.name -> R.string.custom_autostart_title
+        GameModeSettings::class.java.name -> R.string.custom_gamemode_title
+        HapticRemixSettings::class.java.name -> R.string.custom_haptic_remix_title
+        ClipboardAutoClearFragment::class.java.name -> R.string.clipboard_auto_clear_title
+        ParentalControlSettings::class.java.name -> R.string.custom_parental_control_title
+        WorkProfileSettings::class.java.name -> R.string.custom_work_profile_title
+        NirvanaModeSettings::class.java.name -> R.string.nirvana_mode_title
+        SpoofingSettings::class.java.name -> R.string.custom_spoofing_title
+        else -> null
     }
 
     private fun resolveTitleForAction(action: String?): Int = when (action) {
@@ -126,6 +167,7 @@ open class CustomSettingsActivity : CollapsingToolbarBaseActivity() {
     companion object {
         const val EXTRA_DESTINATION = "com.customos.settings.EXTRA_DESTINATION"
         const val EXTRA_TITLE_RES = "com.customos.settings.EXTRA_TITLE_RES"
+        const val EXTRA_FRAGMENT_ARG_KEY = ":settings:fragment_args_key"
 
         const val ACTION_CUSTOM_ENHANCEMENTS = "org.custom.settings.CUSTOM_ENHANCEMENTS"
         const val ACTION_MONET_SETTINGS = "org.custom.settings.MONET_SETTINGS"

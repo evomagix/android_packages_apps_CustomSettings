@@ -8,10 +8,14 @@ package com.customos.settings
 import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
+import android.os.UserHandle
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import lineageos.providers.LineageSettings
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -38,36 +42,65 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.customos.settings.R
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 import androidx.compose.foundation.lazy.LazyListScope
 
-private val SYSTEM_KEYWORDS_0 = arrayOf(
-    "system", "sistema", "thermal",
-                "autostart", "gamemode", "audio", "doze", "bluetooth", "hotspot", "monet", "chroma",
-                "crt", "scale", "apagado", "screen", "themed", "iconos", "anim", "velocidad",
-                "llamada", "call", "vibrar", "flash", "reboot", "reinicio", "recovery", "60hz", "bateria",
-                "optimiz", "dexopt", "zram", "cache", "engine", "motor", "mantenimiento",
-                "backup", "copia", "json", "export", "import", "restaurar", "restore", "blueos",
-                "nirvana", "focus", "concentracion", "appdatabackup", "swift", "voltage",
-                "sleep", "sueño", "sueno", "nocturno", "sensorblock", "sensores",
-                "mahout", "workflow", "flujo", "n8n", "tasker", "ia", "ai", "mcp", "lte"
+private val SYSTEM_GAMING_KEYWORDS = arrayOf(
+    "system", "sistema", "game", "gamemode", "gamespace", "juegos",
+    "thermal", "termico", "optimiz", "dexopt", "zram", "cache", "engine", "motor", "mantenimiento"
+)
+private val SYSTEM_BATTERY_KEYWORDS = arrayOf(
+    "system", "sistema", "battery", "bateria", "power", "energia", "60hz", "120hz", "refresh",
+    "wakelock", "alarm", "smart pixels", "oled", "bypass", "charging", "carga", "lte", "doze", "wake"
+)
+private val SYSTEM_AUTOMATION_KEYWORDS = arrayOf(
+    "system", "sistema", "automation", "automatizacion", "autostart", "nirvana", "focus",
+    "concentracion", "voltage", "sleep", "sueno", "nocturno", "mahout", "workflow", "flujo",
+    "n8n", "tasker", "ia", "ai", "mcp"
+)
+private val SYSTEM_ANIMATIONS_KEYWORDS = arrayOf(
+    "system", "sistema", "anim", "velocidad", "scale", "crt", "apagado", "screen", "reboot",
+    "reinicio", "recovery", "ime", "keyboard", "teclado", "hdr", "brightness", "brillo",
+    "stabilization", "estabilizacion", "battery ring", "anillo", "screenshot", "captura", "clipboard"
+)
+private val SYSTEM_CALLS_KEYWORDS = arrayOf(
+    "system", "sistema", "call", "llamada", "flash", "vibrar", "vibrate",
+    "bluetooth", "wifi", "hotspot", "timeout", "conectividad"
+)
+private val SYSTEM_BACKUP_KEYWORDS = arrayOf(
+    "system", "sistema", "backup", "copia", "json", "export", "import", "restaurar", "restore",
+    "blueos", "appdatabackup", "swift", "monet", "mist", "nirvana", "theme"
 )
 
 internal fun LazyListScope.systemEnhancementsSection(
     shouldShowSection: (EnhancementCategory, Array<out String>) -> Boolean,
     onLaunchSubSetting: (String, Int) -> Unit,
 ) {
-    val showCard0 = shouldShowSection(EnhancementCategory.SYSTEM, SYSTEM_KEYWORDS_0)
-    if (!showCard0) return
+    val showGaming = shouldShowSection(EnhancementCategory.SYSTEM, SYSTEM_GAMING_KEYWORDS)
+    val showBattery = shouldShowSection(EnhancementCategory.SYSTEM, SYSTEM_BATTERY_KEYWORDS)
+    val showAutomation = shouldShowSection(EnhancementCategory.SYSTEM, SYSTEM_AUTOMATION_KEYWORDS)
+    val showAnimations = shouldShowSection(EnhancementCategory.SYSTEM, SYSTEM_ANIMATIONS_KEYWORDS)
+    val showCalls = shouldShowSection(EnhancementCategory.SYSTEM, SYSTEM_CALLS_KEYWORDS)
+    val showBackup = shouldShowSection(EnhancementCategory.SYSTEM, SYSTEM_BACKUP_KEYWORDS)
+    if (!showGaming && !showBattery && !showAutomation && !showAnimations && !showCalls && !showBackup) return
     item(key = "section_system") {
         SystemEnhancementsSectionContent(
-            showCard0 = showCard0,
+            showGaming = showGaming,
+            showBattery = showBattery,
+            showAutomation = showAutomation,
+            showAnimations = showAnimations,
+            showCalls = showCalls,
+            showBackup = showBackup,
             onLaunchSubSetting = onLaunchSubSetting,
         )
     }
@@ -75,13 +108,21 @@ internal fun LazyListScope.systemEnhancementsSection(
 
 @Composable
 private fun SystemEnhancementsSectionContent(
-    showCard0: Boolean,
+    showGaming: Boolean,
+    showBattery: Boolean,
+    showAutomation: Boolean,
+    showAnimations: Boolean,
+    showCalls: Boolean,
+    showBackup: Boolean,
     onLaunchSubSetting: (String, Int) -> Unit,
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val isEs = remember { Locale.getDefault().language.equals("es", ignoreCase = true) }
 
     var activeDialog by remember { mutableStateOf(ActiveDialog.NONE) }
+    var backupBusy by remember { mutableStateOf(false) }
+    var restoredCountPrompt by remember { mutableStateOf<Int?>(null) }
     var flashCallMode by remember { mutableIntStateOf(getSecureInt(context, "custom_flash_on_call_mode", 0).coerceIn(0, 3)) }
     var flashCallIgnoreDnd by remember { mutableStateOf(getSecureBool(context, "custom_flash_on_call_ignore_dnd", false)) }
     var flashCallRate by remember { mutableIntStateOf(getSecureInt(context, "custom_flash_on_call_rate", 2).coerceIn(1, 5)) }
@@ -158,33 +199,57 @@ private fun SystemEnhancementsSectionContent(
     val exportBackupLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
     ) { uri: Uri? ->
-        if (uri != null) {
-            val res = runCatching { CustomSettingsBackup.exportToUri(context, uri) }
-            val msg = res.fold(
-                onSuccess = { n ->
-                    if (isEs) "Copia exportada ($n ajustes)" else "Backup exported ($n settings)"
-                },
-                onFailure = {
-                    if (isEs) "Error al exportar copia" else "Failed to export backup"
+        if (uri != null && !backupBusy) {
+            backupBusy = true
+            scope.launch {
+                val res = withContext(Dispatchers.IO) {
+                    runCatching { CustomSettingsBackup.exportToUri(context, uri) }
                 }
-            )
-            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                backupBusy = false
+                val msg = res.fold(
+                    onSuccess = { n ->
+                        if (isEs) "Copia exportada ($n ajustes)" else "Backup exported ($n settings)"
+                    },
+                    onFailure = {
+                        if (isEs) "Error al exportar copia" else "Failed to export backup"
+                    }
+                )
+                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+            }
         }
     }
     val importBackupLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
-        if (uri != null) {
-            val res = runCatching { CustomSettingsBackup.importFromUri(context, uri) }
-            val msg = res.fold(
-                onSuccess = { n ->
-                    if (isEs) "Copia restaurada ($n ajustes)" else "Backup restored ($n settings)"
-                },
-                onFailure = {
-                    if (isEs) "Error al restaurar copia" else "Failed to restore backup"
+        if (uri != null && !backupBusy) {
+            backupBusy = true
+            scope.launch {
+                val res = withContext(Dispatchers.IO) {
+                    runCatching { CustomSettingsBackup.importFromUri(context, uri) }
                 }
-            )
-            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                backupBusy = false
+                res.fold(
+                    onSuccess = { n ->
+                        if (n > 0) {
+                            restoredCountPrompt = n
+                        } else {
+                            Toast.makeText(
+                                context,
+                                if (isEs) "No se encontraron ajustes para restaurar"
+                                else "No matching settings found to restore",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    },
+                    onFailure = {
+                        Toast.makeText(
+                            context,
+                            if (isEs) "Error al restaurar copia" else "Failed to restore backup",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                )
+            }
         }
     }
 
@@ -192,7 +257,7 @@ private fun SystemEnhancementsSectionContent(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        if (showCard0) {
+        if (showGaming) {
             SectionCard(
                 title = if (isEs) "Juegos y rendimiento" else "Gaming & performance",
                 icon = Icons.Rounded.SportsEsports,
@@ -255,7 +320,9 @@ private fun SystemEnhancementsSectionContent(
                     }
                 )
             }
+        }
 
+        if (showBattery) {
             SectionCard(
                 title = if (isEs) "Batería y energía" else "Battery & power",
                 icon = Icons.Rounded.BatteryChargingFull,
@@ -408,7 +475,9 @@ private fun SystemEnhancementsSectionContent(
                     }
                 )
             }
+        }
 
+        if (showAutomation) {
             SectionCard(
                 title = if (isEs) "Apps y automatización" else "Apps & automation",
                 icon = Icons.Rounded.Refresh,
@@ -477,7 +546,9 @@ private fun SystemEnhancementsSectionContent(
                     }
                 )
             }
+        }
 
+        if (showAnimations) {
             SectionCard(
                 title = if (isEs) "Animaciones y sistema" else "Animations & system",
                 icon = Icons.Rounded.Speed,
@@ -654,7 +725,9 @@ private fun SystemEnhancementsSectionContent(
                     }
                 )
             }
+        }
 
+        if (showCalls) {
             SectionCard(
                 title = if (isEs) "Llamadas y conectividad" else "Calls & connectivity",
                 icon = Icons.Rounded.Wifi,
@@ -780,7 +853,9 @@ private fun SystemEnhancementsSectionContent(
                     }
                 )
             }
+        }
 
+        if (showBackup) {
             SectionCard(
                 title = if (isEs) "Copia de seguridad (Apps y JSON)" else "Backup & restore (Apps & JSON)",
                 icon = Icons.Rounded.Refresh,
@@ -847,5 +922,31 @@ private fun SystemEnhancementsSectionContent(
             )
         }
         else -> Unit
+    }
+    restoredCountPrompt?.let { restoredCount ->
+        AlertDialog(
+            onDismissRequest = { restoredCountPrompt = null },
+            title = { Text(stringResource(R.string.custom_backup_restore_done_title)) },
+            text = { Text(stringResource(R.string.custom_backup_restore_done_message, restoredCount)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        restoredCountPrompt = null
+                        Toast.makeText(context, R.string.custom_restart_systemui_toast, Toast.LENGTH_SHORT).show()
+                        context.sendBroadcastAsUser(
+                            Intent("org.custom.action.RESTART_SYSTEMUI").setPackage("com.android.systemui"),
+                            UserHandle.SYSTEM
+                        )
+                    }
+                ) {
+                    Text(stringResource(R.string.custom_backup_restart_systemui))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { restoredCountPrompt = null }) {
+                    Text(stringResource(R.string.custom_backup_restart_later))
+                }
+            }
+        )
     }
 }

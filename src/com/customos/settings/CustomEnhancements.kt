@@ -55,7 +55,13 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.SearchOff
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.SportsEsports
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Vibration
+import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -82,6 +88,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
@@ -89,13 +96,145 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.platform.rememberNestedScrollInteropConnection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.customos.settings.R
 import androidx.fragment.app.Fragment
 import com.android.settingslib.spa.framework.theme.SettingsTheme
-import kotlinx.coroutines.launch
+import java.text.Normalizer
 import java.util.Locale
+
+private val COMBINING_DIACRITICS = Regex("\\p{InCombiningDiacriticalMarks}+")
+
+private fun normalizeForSearch(text: String): String {
+    val decomposed = Normalizer.normalize(text.trim(), Normalizer.Form.NFD)
+    return COMBINING_DIACRITICS.replace(decomposed, "").lowercase(Locale.ROOT)
+}
+
+private data class SearchToolEntry(
+    val titleRes: Int,
+    val destination: String,
+    val icon: ImageVector,
+    val keywords: String,
+)
+
+private val SEARCH_TOOL_ENTRIES = listOf(
+    SearchToolEntry(
+        R.string.monet_engine_title,
+        "com.customos.settings.MonetSettings",
+        Icons.Rounded.Palette,
+        "monet theme color chroma luminance accent palette tema colores",
+    ),
+    SearchToolEntry(
+        R.string.custom_app_lock_title,
+        "com.customos.settings.applock.AppLockSettings",
+        Icons.Rounded.Lock,
+        "app lock applock biometric fingerprint privacy bloqueo huella",
+    ),
+    SearchToolEntry(
+        R.string.custom_gamemode_title,
+        "com.customos.settings.gamemode.GameModeSettings",
+        Icons.Rounded.SportsEsports,
+        "game mode gamemode gaming 120hz performance juegos rendimiento",
+    ),
+    SearchToolEntry(
+        R.string.nirvana_mode_title,
+        "com.customos.settings.nirvana.NirvanaModeSettings",
+        Icons.Rounded.Shield,
+        "nirvana focus suspend distractions concentracion",
+    ),
+    SearchToolEntry(
+        R.string.custom_sleep_mode_title,
+        "com.customos.settings.automation.SleepModeSettings",
+        Icons.Rounded.Tune,
+        "sleep mode bedtime night schedule sueno nocturno",
+    ),
+    SearchToolEntry(
+        R.string.custom_spoofing_title,
+        "com.customos.settings.spoof.SpoofingSettings",
+        Icons.Rounded.Shield,
+        "spoof play integrity pif keybox trickystore gameprops banking",
+    ),
+    SearchToolEntry(
+        R.string.obscura_title,
+        "com.customos.settings.obscura.ObscuraAppSettings",
+        Icons.Rounded.Shield,
+        "obscura hide apps sandbox privacy spoof",
+    ),
+    SearchToolEntry(
+        R.string.custom_firewall_row_title,
+        "com.customos.settings.firewall.NetworkFirewallSettings",
+        Icons.Rounded.Shield,
+        "firewall network wifi mobile data vpn cortafuegos red",
+    ),
+    SearchToolEntry(
+        R.string.custom_thermal_row_title,
+        "com.customos.settings.thermal.ThermalProfilesSettings",
+        Icons.Rounded.Tune,
+        "thermal profiles temperature performance termico perfiles",
+    ),
+    SearchToolEntry(
+        R.string.custom_per_app_refresh_title,
+        "com.customos.settings.display.PerAppRefreshRateSettings",
+        Icons.Rounded.Speed,
+        "refresh rate hz 60hz 120hz display tasa refresco",
+    ),
+    SearchToolEntry(
+        R.string.custom_wakelock_alarm_blocker_title,
+        "com.customos.settings.power.WakelockAlarmBlockerSettings",
+        Icons.Rounded.Tune,
+        "wakelock alarm blocker battery power bateria",
+    ),
+    SearchToolEntry(
+        R.string.custom_app_auto_title,
+        "com.customos.settings.automation.AppAutomationSettings",
+        Icons.Rounded.Refresh,
+        "automation rules per app automatizacion reglas",
+    ),
+    SearchToolEntry(
+        R.string.custom_autostart_title,
+        "com.customos.settings.autostart.AutostartSettings",
+        Icons.Rounded.Tune,
+        "autostart boot startup inicio automatico",
+    ),
+    SearchToolEntry(
+        R.string.custom_hotspot_clients_title,
+        "com.customos.settings.network.HotspotClientManagerSettings",
+        Icons.Rounded.Wifi,
+        "hotspot tethering wifi clients punto acceso",
+    ),
+    SearchToolEntry(
+        R.string.custom_speed_test_title,
+        "com.customos.settings.network.NetworkSpeedTestSettings",
+        Icons.Rounded.Speed,
+        "speed test network bandwidth ping velocidad red",
+    ),
+    SearchToolEntry(
+        R.string.custom_haptic_remix_title,
+        "com.customos.settings.audio.HapticRemixSettings",
+        Icons.Rounded.Vibration,
+        "haptic vibration remix vibracion",
+    ),
+    SearchToolEntry(
+        R.string.clipboard_auto_clear_title,
+        "com.customos.settings.privacy.ClipboardAutoClearFragment",
+        Icons.Rounded.Shield,
+        "clipboard auto clear privacy portapapeles",
+    ),
+    SearchToolEntry(
+        R.string.custom_parental_control_title,
+        "com.customos.settings.privacy.ParentalControlSettings",
+        Icons.Rounded.Shield,
+        "parental control quota schedule kids control parental",
+    ),
+    SearchToolEntry(
+        R.string.custom_work_profile_title,
+        "com.customos.settings.privacy.WorkProfileSettings",
+        Icons.Rounded.Shield,
+        "work profile dual apps clone perfil trabajo apps duales",
+    ),
+)
 
 class CustomEnhancements : Fragment() {
 
@@ -104,11 +243,15 @@ class CustomEnhancements : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+        val initialCategory = arguments?.getString(ARG_INITIAL_CATEGORY)?.let { name ->
+            runCatching { EnhancementCategory.valueOf(name) }.getOrNull()
+        }
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
                 SettingsTheme {
                     CustomEnhancementsScreen(
+                        initialCategory = initialCategory,
                         onTitleChange = { title ->
                             activity?.title = title
                         },
@@ -126,7 +269,9 @@ class CustomEnhancements : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        requireActivity().setTitle(R.string.custom_enhancements_title)
+        if (arguments?.getString(ARG_INITIAL_CATEGORY).isNullOrBlank()) {
+            requireActivity().setTitle(R.string.custom_enhancements_title)
+        }
     }
 
     private fun launchLineagePart(context: Context, key: String) {
@@ -139,11 +284,23 @@ class CustomEnhancements : Fragment() {
         }
         runCatching { context.startActivity(intent) }
     }
+
+    companion object {
+        private const val ARG_INITIAL_CATEGORY = "initial_category"
+
+        fun newInstance(categoryName: String): CustomEnhancements =
+            CustomEnhancements().apply {
+                arguments = Bundle().apply {
+                    putString(ARG_INITIAL_CATEGORY, categoryName)
+                }
+            }
+    }
 }
 
 
 @Composable
 private fun CustomEnhancementsScreen(
+    initialCategory: EnhancementCategory?,
     onTitleChange: (CharSequence) -> Unit,
     onLaunchSubSetting: (String, Int) -> Unit,
     onLaunchLineagePart: (String) -> Unit
@@ -152,7 +309,7 @@ private fun CustomEnhancementsScreen(
     val isEs = remember { Locale.getDefault().language.equals("es", ignoreCase = true) }
     val rootTitle = stringResource(R.string.custom_enhancements_title)
 
-    var selectedCategory by remember { mutableStateOf<EnhancementCategory?>(null) }
+    var selectedCategory by remember(initialCategory) { mutableStateOf<EnhancementCategory?>(initialCategory) }
     LaunchedEffect(selectedCategory, isEs, rootTitle) {
         val cat = selectedCategory
         onTitleChange(if (cat == null) rootTitle else if (isEs) cat.labelEs else cat.labelEn)
@@ -194,7 +351,11 @@ private fun CustomEnhancementsScreen(
             runCatching { cr.unregisterContentObserver(observer) }
         }
     }
-    val normalizedQuery = searchQuery.trim().lowercase(Locale.getDefault())
+    val normalizedQuery = remember(searchQuery) { normalizeForSearch(searchQuery) }
+    val queryTokens = remember(normalizedQuery) {
+        if (normalizedQuery.isEmpty()) emptyList()
+        else normalizedQuery.split(Regex("\\s+")).filter { it.isNotEmpty() }
+    }
     val isDashboardHome = selectedCategory == null && normalizedQuery.isEmpty()
     val isFreeFlowHub = customEnhancementsStyle == 1
     BackHandler(enabled = selectedCategory != null || searchQuery.isNotEmpty() || freeFlowSearchExpanded) {
@@ -206,13 +367,31 @@ private fun CustomEnhancementsScreen(
             selectedCategory = null
         }
     }
-    fun shouldShowSection(cat: EnhancementCategory, vararg keywords: String): Boolean {
-        if (normalizedQuery.isNotEmpty()) {
-            return keywords.any { it.lowercase(Locale.getDefault()).contains(normalizedQuery) } ||
-                cat.labelEn.lowercase(Locale.getDefault()).contains(normalizedQuery) ||
-                cat.labelEs.lowercase(Locale.getDefault()).contains(normalizedQuery)
+    val matchingTools = remember(queryTokens, context) {
+        if (queryTokens.isEmpty()) emptyList()
+        else SEARCH_TOOL_ENTRIES.filter { entry ->
+            val haystack = normalizeForSearch(
+                "${context.getString(entry.titleRes)} ${entry.keywords}"
+            )
+            queryTokens.all { token -> haystack.contains(token) }
         }
-        return selectedCategory == cat
+    }
+    fun matchesKeywords(cat: EnhancementCategory, keywords: Array<out String>): Boolean {
+        if (queryTokens.isEmpty()) return false
+        val haystack = buildString {
+            append(normalizeForSearch(cat.labelEn))
+            append(' ')
+            append(normalizeForSearch(cat.labelEs))
+            append(' ')
+            append(normalizeForSearch(cat.descEn))
+            append(' ')
+            append(normalizeForSearch(cat.descEs))
+            for (kw in keywords) {
+                append(' ')
+                append(normalizeForSearch(kw))
+            }
+        }
+        return queryTokens.all { token -> haystack.contains(token) }
     }
 
     val nestedScrollConnection = rememberNestedScrollInteropConnection()
@@ -695,6 +874,36 @@ private fun CustomEnhancementsScreen(
         }
 
 
+        var anySearchMatch = matchingTools.isNotEmpty()
+        fun shouldShowSection(cat: EnhancementCategory, vararg keywords: String): Boolean {
+            if (normalizedQuery.isNotEmpty()) {
+                val matched = matchesKeywords(cat, keywords)
+                if (matched) anySearchMatch = true
+                return matched
+            }
+            return selectedCategory == cat
+        }
+
+        if (normalizedQuery.isNotEmpty() && matchingTools.isNotEmpty()) {
+            item(key = "search_matching_tools") {
+                SectionCard(
+                    title = stringResource(R.string.custom_search_quick_results),
+                    icon = Icons.Rounded.Search,
+                    tone = SectionTone.PRIMARY
+                ) {
+                    matchingTools.forEachIndexed { idx, tool ->
+                        if (idx > 0) SectionDivider()
+                        NavigationRow(
+                            icon = tool.icon,
+                            title = stringResource(tool.titleRes),
+                            summary = "",
+                            onClick = { onLaunchSubSetting(tool.destination, tool.titleRes) }
+                        )
+                    }
+                }
+            }
+        }
+
         qsEnhancementsSection(
             shouldShowSection = { cat, kw -> shouldShowSection(cat, *kw) },
         )
@@ -726,6 +935,65 @@ private fun CustomEnhancementsScreen(
             shouldShowSection = { cat, kw -> shouldShowSection(cat, *kw) },
             onLaunchSubSetting = onLaunchSubSetting,
         )
+
+        if (normalizedQuery.isNotEmpty() && !anySearchMatch) {
+            item(key = "search_empty_state") {
+                Card(
+                    shape = RoundedCornerShape(24.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                    ),
+                    border = BorderStroke(
+                        1.dp,
+                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 24.dp, vertical = 32.dp)
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .size(52.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.SearchOff,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(26.dp)
+                            )
+                        }
+                        Text(
+                            text = stringResource(R.string.custom_search_no_results),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Center
+                        )
+                        Text(
+                            text = stringResource(R.string.custom_search_no_results_summary),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        FilledTonalButton(
+                            onClick = { searchQuery = "" },
+                            shape = RoundedCornerShape(16.dp)
+                        ) {
+                            Text(text = stringResource(R.string.custom_search_clear))
+                        }
+                    }
+                }
+            }
+        }
 
         if (isDashboardHome) {
         item {
