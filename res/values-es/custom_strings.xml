@@ -296,4 +296,8 @@
     <string name="custom_qs_nirvana_active_subtitle">%1$d apps pausadas</string>
     <string name="custom_qs_gamemode_on">Activado</string>
     <string name="custom_qs_gamemode_off">Desactivado</string>
+    <string name="qs_bypass_charging_label">Carga directa</string>
+    <string name="qs_bypass_charging_subtitle_on">%1$d%% · Activado</string>
+    <string name="qs_bypass_charging_on">Activado</string>
+    <string name="qs_bypass_charging_off">Desactivado</string>
 </resources>

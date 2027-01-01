@@ -294,4 +294,8 @@
     <string name="custom_qs_nirvana_active_subtitle">%1$d apps paused</string>
     <string name="custom_qs_gamemode_on">On</string>
     <string name="custom_qs_gamemode_off">Off</string>
+    <string name="qs_bypass_charging_label">Bypass Charging</string>
+    <string name="qs_bypass_charging_subtitle_on">%1$d%% · On</string>
+    <string name="qs_bypass_charging_on">On</string>
+    <string name="qs_bypass_charging_off">Off</string>
 </resources>

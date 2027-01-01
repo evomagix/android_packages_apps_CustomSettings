@@ -238,6 +238,17 @@
             </intent-filter>
         </service>
 
+        <service
+            android:name="com.customos.settings.battery.BypassChargingTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_qs_bypass_charging"
+            android:label="@string/qs_bypass_charging_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- Nightstand Mode (StandBy OLED DreamService) -->
         <service
             android:name="com.customos.settings.display.NightstandDreamService"
