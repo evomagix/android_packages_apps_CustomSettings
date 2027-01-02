@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.ColorLens
 import androidx.compose.material.icons.rounded.DashboardCustomize
+import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Shield
@@ -49,7 +50,8 @@ private val STATUS_BAR_KEYWORDS_0 = arrayOf(
     "status", "barra", "battery", "bateria", "signal", "wifi", "icon",
                 "clock", "reloj", "seconds", "segundos", "weekday", "dia", "chip", "color",
                 "traffic", "trafico", "red", "velocidad", "network", "bar", "privacidad", "privacy",
-                "logo", "emblema", "tuner", "ocultar", "bluetooth", "vpn", "nfc", "am", "pm"
+                "logo", "emblema", "tuner", "ocultar", "bluetooth", "vpn", "nfc", "am", "pm",
+                "lyrics", "letras", "musica", "music"
 )
 
 internal fun LazyListScope.statusBarEnhancementsSection(
@@ -76,6 +78,7 @@ private fun StatusBarEnhancementsSectionContent(
     var clockAmPm by remember { mutableIntStateOf(getLineageSystemInt(context, LineageSettings.System.STATUS_BAR_AM_PM, 2).coerceIn(0, 2)) }
     var sbClockChip by remember { mutableIntStateOf(getSecureInt(context, "custom_sb_clock_chip", 0).coerceIn(0, 3)) }
     var sbColoredIcons by remember { mutableStateOf(getSecureBool(context, "custom_sb_colored_icons", false)) }
+    var sbLyricsEnabled by remember { mutableStateOf(getSecureBool(context, "custom_statusbar_lyrics_enabled", false)) }
     var wifiStandardIcon by remember { mutableStateOf(getSecureBool(context, "custom_wifi_standard_icon", false)) }
     var smallNetworkType by remember { mutableStateOf(getSecureBool(context, "status_bar_small_network_type", false)) }
     var sbVolteIcon by remember { mutableStateOf(getSecureBool(context, "custom_sb_volte_icon", true)) }
@@ -263,6 +266,17 @@ private fun StatusBarEnhancementsSectionContent(
                     onCheckedChange = {
                         sbColoredIcons = it
                         putSecureBool(context, "custom_sb_colored_icons", it)
+                    }
+                )
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.MusicNote,
+                    title = stringResource(R.string.custom_statusbar_lyrics_title),
+                    summary = stringResource(R.string.custom_statusbar_lyrics_summary),
+                    checked = sbLyricsEnabled,
+                    onCheckedChange = {
+                        sbLyricsEnabled = it
+                        putSecureBool(context, "custom_statusbar_lyrics_enabled", it)
                     }
                 )
                 SectionDivider()

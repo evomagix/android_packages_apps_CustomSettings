@@ -15,6 +15,7 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -32,7 +33,8 @@ import androidx.compose.foundation.lazy.LazyListScope
 private val PRIVACY_KEYWORDS_0 = arrayOf(
     "privacy", "privacidad", "obscura", "parental",
                 "applock", "bloqueo", "firewall", "seguridad", "security",
-                "tracker", "rastreador", "appwatch", "spoof", "pif", "trickystore", "keybox", "gameprops", "voltage"
+                "tracker", "rastreador", "appwatch", "spoof", "pif", "trickystore", "keybox", "gameprops", "voltage",
+                "dev", "developer", "desarrollador", "adb", "depuracion", "ocultar", "hide"
 )
 private val PRIVACY_KEYWORDS_1 = arrayOf(
     "privacy", "privacidad", "sensor", "usb", "clipboard", "portapapeles", "power", "bloqueo", "secure", "captura", "paste", "pegado", "reboot", "reinicio", "bfu"
@@ -166,6 +168,18 @@ private fun PrivacyEnhancementsSectionContent(
                     else "Create an isolated work profile, pause in 1 tap, and clone dual apps",
                     onClick = {
                         onLaunchSubSetting("com.customos.settings.privacy.WorkProfileSettings", R.string.custom_work_profile_title)
+                    }
+                )
+                SectionDivider()
+                NavigationRow(
+                    icon = Icons.Rounded.VisibilityOff,
+                    title = stringResource(R.string.custom_hide_dev_options_title),
+                    summary = stringResource(R.string.custom_hide_dev_options_summary),
+                    onClick = {
+                        onLaunchSubSetting(
+                            "com.customos.settings.privacy.HideDevOptionsSettings",
+                            R.string.custom_hide_dev_options_title
+                        )
                     }
                 )
             }

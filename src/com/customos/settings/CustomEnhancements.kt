@@ -234,6 +234,12 @@ private val SEARCH_TOOL_ENTRIES = listOf(
         Icons.Rounded.Shield,
         "work profile dual apps clone perfil trabajo apps duales",
     ),
+    SearchToolEntry(
+        R.string.custom_hide_dev_options_title,
+        "com.customos.settings.privacy.HideDevOptionsSettings",
+        Icons.Rounded.Shield,
+        "hide developer options adb usb debugging ocultar desarrollador depuracion banking",
+    ),
 )
 
 class CustomEnhancements : Fragment() {

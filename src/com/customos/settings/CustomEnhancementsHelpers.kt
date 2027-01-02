@@ -92,6 +92,43 @@ internal fun saveDepthSubjectUri(context: Context, uri: Uri): String? {
     }.getOrNull()
 }
 
+internal fun importCustomFontUri(context: Context, uri: Uri): String? {
+    return runCatching {
+        var displayName: String? = null
+        context.contentResolver.query(
+            uri,
+            arrayOf(android.provider.OpenableColumns.DISPLAY_NAME),
+            null,
+            null,
+            null
+        )?.use { cursor ->
+            if (cursor.moveToFirst()) {
+                val idx = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+                if (idx >= 0) displayName = cursor.getString(idx)
+            }
+        }
+        val rawName = (displayName ?: "custom_font_${System.currentTimeMillis()}.ttf")
+            .substringAfterLast('/')
+            .substringAfterLast('\\')
+            .trim()
+        val lower = rawName.lowercase()
+        val safeName = when {
+            lower.endsWith(".ttf") || lower.endsWith(".otf") -> rawName
+            !rawName.contains('.') -> "$rawName.ttf"
+            else -> return null
+        }
+        val dir = File(context.filesDir, "custom_fonts")
+        if (!dir.exists()) dir.mkdirs()
+        val out = File(dir, safeName)
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            java.io.FileOutputStream(out).use { fos ->
+                input.copyTo(fos)
+            }
+        } ?: return null
+        safeName
+    }.getOrNull()
+}
+
 internal fun savePresetSwitchThumb(context: Context, presetId: String): String? {
     return runCatching {
         val dir = File(android.os.Environment.getExternalStorageDirectory(), "CustomOS/SwitchThumbIcon")

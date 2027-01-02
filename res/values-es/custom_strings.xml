@@ -323,4 +323,29 @@
     <string name="custom_firewall_filter_all">Todas (%1$d)</string>
     <string name="custom_firewall_filter_blocked">Bloqueadas (%1$d)</string>
     <string name="custom_firewall_filter_active">Activas (%1$d)</string>
+
+    <!-- Quick Tap & Shake Gesture -->
+    <string name="custom_quick_tap_title">Toque rápido</string>
+    <string name="custom_quick_tap_summary">Toca dos veces la parte trasera para iniciar acciones</string>
+    <string name="custom_shake_gesture_title">Gesto de agitar</string>
+    <string name="custom_shake_action_flashlight">Linterna</string>
+    <string name="custom_shake_action_camera">Cámara</string>
+    <string name="custom_shake_action_screenshot">Captura</string>
+
+    <!-- Hide Developer Options / ADB per app -->
+    <string name="custom_hide_dev_options_title">Ocultar opciones de desarrollador y ADB</string>
+    <string name="custom_hide_dev_options_summary">Oculta las opciones de desarrollador y la depuración USB a las apps seleccionadas</string>
+    <string name="custom_hide_dev_options_count_summary">%1$d ocultas de %2$d apps</string>
+    <string name="custom_hide_dev_options_filter_all">Todas (%1$d)</string>
+    <string name="custom_hide_dev_options_filter_hidden">Ocultas (%1$d)</string>
+
+    <!-- Status Bar Lyrics -->
+    <string name="custom_statusbar_lyrics_title">Letras en la barra de estado</string>
+    <string name="custom_statusbar_lyrics_summary">Muestra las letras sincronizadas de la canción en la barra de estado</string>
+
+    <!-- Custom Font Import -->
+    <string name="custom_import_font_title">Importar fuente personalizada (.ttf / .otf)</string>
+    <string name="custom_import_font_summary">Selecciona un archivo de fuente TrueType u OpenType para instalarlo</string>
+    <string name="custom_import_font_success">Fuente importada: %1$s</string>
+    <string name="custom_import_font_failed">No se pudo importar la fuente. Selecciona un archivo .ttf u .otf válido</string>
 </resources>

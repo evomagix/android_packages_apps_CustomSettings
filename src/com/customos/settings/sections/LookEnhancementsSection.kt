@@ -71,7 +71,7 @@ private val LOOK_KEYWORDS_0 = arrayOf(
     "volume", "volumen", "axion", "panel", "sound", "sonido", "audio", "dsp", "eq", "ecualizador", "customsound", "autoeq"
 )
 private val LOOK_KEYWORDS_1 = arrayOf(
-    "monet", "font", "fuente", "fingerprint", "huella", "look", "aspecto", "tema", "theme", "color", "amoled",
+    "monet", "font", "fuente", "ttf", "otf", "importar", "fingerprint", "huella", "look", "aspecto", "tema", "theme", "color", "amoled",
                 "inicio", "home", "estilo", "style", "freeflow", "bento", "clasico", "classic", "mistify", "ajustes", "settings",
                 "about", "acerca", "telefono", "phone", "dispositivo",
                 "animacion", "animation", "ios", "one ui", "widget", "esquina", "corner", "clima", "weather", "lluvia", "nieve", "rain", "snow", "omnijaws", "blueos"
@@ -704,6 +704,37 @@ private fun LookEnhancementsSectionContent(
                     title = stringResource(R.string.font_category_title),
                     summary = stringResource(R.string.font_category_summary),
                     onClick = { onLaunchLineagePart("font_settings") }
+                )
+                SectionDivider()
+                val customFontPicker = rememberLauncherForActivityResult(
+                    contract = ActivityResultContracts.OpenDocument()
+                ) { uri: Uri? ->
+                    if (uri != null) {
+                        val importedName = importCustomFontUri(context, uri)
+                        val msg = if (importedName != null) {
+                            context.getString(R.string.custom_import_font_success, importedName)
+                        } else {
+                            context.getString(R.string.custom_import_font_failed)
+                        }
+                        Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                    }
+                }
+                NavigationRow(
+                    icon = Icons.Rounded.FontDownload,
+                    title = stringResource(R.string.custom_import_font_title),
+                    summary = stringResource(R.string.custom_import_font_summary),
+                    onClick = {
+                        customFontPicker.launch(
+                            arrayOf(
+                                "font/ttf",
+                                "font/otf",
+                                "application/x-font-ttf",
+                                "application/x-font-otf",
+                                "application/octet-stream",
+                                "*/*"
+                            )
+                        )
+                    }
                 )
                 SectionDivider()
                 var remixSnapshot by remember { mutableStateOf<ThemeRemixHelper.ThemeSnapshot?>(null) }

@@ -321,4 +321,29 @@
     <string name="custom_firewall_filter_all">All (%1$d)</string>
     <string name="custom_firewall_filter_blocked">Blocked (%1$d)</string>
     <string name="custom_firewall_filter_active">Active (%1$d)</string>
+
+    <!-- Quick Tap & Shake Gesture -->
+    <string name="custom_quick_tap_title">Quick Tap</string>
+    <string name="custom_quick_tap_summary">Double-tap the back of your phone to start actions</string>
+    <string name="custom_shake_gesture_title">Shake gesture</string>
+    <string name="custom_shake_action_flashlight">Flashlight</string>
+    <string name="custom_shake_action_camera">Camera</string>
+    <string name="custom_shake_action_screenshot">Screenshot</string>
+
+    <!-- Hide Developer Options / ADB per app -->
+    <string name="custom_hide_dev_options_title">Hide Developer Options &amp; ADB</string>
+    <string name="custom_hide_dev_options_summary">Hide developer options and USB debugging status from selected apps</string>
+    <string name="custom_hide_dev_options_count_summary">%1$d hidden of %2$d apps</string>
+    <string name="custom_hide_dev_options_filter_all">All (%1$d)</string>
+    <string name="custom_hide_dev_options_filter_hidden">Hidden (%1$d)</string>
+
+    <!-- Status Bar Lyrics -->
+    <string name="custom_statusbar_lyrics_title">Status bar lyrics</string>
+    <string name="custom_statusbar_lyrics_summary">Show synchronized song lyrics in the status bar while playing music</string>
+
+    <!-- Custom Font Import -->
+    <string name="custom_import_font_title">Import custom font (.ttf / .otf)</string>
+    <string name="custom_import_font_summary">Pick a TrueType or OpenType font file to install locally</string>
+    <string name="custom_import_font_success">Font imported: %1$s</string>
+    <string name="custom_import_font_failed">Could not import font. Select a valid .ttf or .otf file</string>
 </resources>

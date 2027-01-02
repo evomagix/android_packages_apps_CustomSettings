@@ -23,6 +23,7 @@ import com.customos.settings.nirvana.NirvanaModeSettings
 import com.customos.settings.obscura.ObscuraAppSettings
 import com.customos.settings.power.WakelockAlarmBlockerSettings
 import com.customos.settings.privacy.ClipboardAutoClearFragment
+import com.customos.settings.privacy.HideDevOptionsSettings
 import com.customos.settings.privacy.ParentalControlSettings
 import com.customos.settings.privacy.WorkProfileSettings
 import com.customos.settings.spoof.SpoofingSettings
@@ -219,6 +220,12 @@ class CustomSearchIndexablesProvider : SearchIndexablesProvider() {
             summary = if (isEs) "Perfil de trabajo y aplicaciones duales" else "Work profile and dual apps",
             keywords = "work profile, dual apps, clone, perfil de trabajo, apps duales",
         )
+        addEntry(
+            key = HideDevOptionsSettings::class.java.name,
+            title = ctx.getString(R.string.custom_hide_dev_options_title),
+            summary = ctx.getString(R.string.custom_hide_dev_options_summary),
+            keywords = "hide developer options, adb, usb debugging, ocultar desarrollador, depuracion, banking",
+        )
 
         return cursor
     }
@@ -227,17 +234,17 @@ class CustomSearchIndexablesProvider : SearchIndexablesProvider() {
         EnhancementCategory.QS ->
             "quick settings, qs, tiles, blur, brightness, dynamic bar, header, panel rapido"
         EnhancementCategory.STATUS_BAR ->
-            "status bar, clock, battery, logo, traffic, wifi, signal, barra de estado, reloj"
+            "status bar, clock, battery, logo, traffic, wifi, signal, lyrics, letras, barra de estado, reloj"
         EnhancementCategory.LOCK ->
             "lockscreen, edge light, pulse, fft, udfps, fingerprint, depth wallpaper, pin, bloqueo"
         EnhancementCategory.LOOK ->
-            "theme, monet, fonts, icons, volume panel, audio, freeflow, elixir, mist, tema"
+            "theme, monet, fonts, ttf, otf, icons, volume panel, audio, freeflow, elixir, mist, tema"
         EnhancementCategory.NOTIFICATIONS ->
             "notifications, heads up, liquid drop, glass, anti spam, notificaciones"
         EnhancementCategory.GESTURES ->
-            "gestures, buttons, three finger, screenshot, torch, pill, gestos, botones"
+            "gestures, buttons, three finger, screenshot, torch, pill, quick tap, toque rapido, columbus, shake, agitar, gestos, botones"
         EnhancementCategory.PRIVACY ->
-            "privacy, app lock, firewall, usb, sensors, clipboard, spoof, obscura, privacidad"
+            "privacy, app lock, firewall, usb, sensors, clipboard, spoof, obscura, hide developer options, adb, privacidad"
         EnhancementCategory.SYSTEM ->
             "system, power, battery, game mode, thermal, smart pixels, bypass charging, backup, json, nirvana, sistema"
     }

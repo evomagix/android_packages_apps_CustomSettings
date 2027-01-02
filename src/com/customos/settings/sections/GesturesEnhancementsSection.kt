@@ -5,6 +5,8 @@
 
 package com.customos.settings
 
+import android.content.ComponentName
+import android.content.Intent
 import android.hardware.display.ColorDisplayManager
 import android.os.UserHandle
 import android.provider.Settings
@@ -25,6 +27,7 @@ import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.VolumeUp
@@ -46,7 +49,8 @@ import androidx.compose.foundation.lazy.LazyListScope
 private val GESTURES_KEYWORDS_0 = arrayOf(
     "power", "encendido", "menu", "gestos", "gesture", "linterna", "torch", "3 dedos", "screenshot", "captura", "doble toque",
     "pildora", "navbar", "back", "atras", "rotacion", "rotation", "haptic", "vibracion", "brillo", "dim", "proximidad", "colgar",
-    "fan", "abanico", "radial", "flotante", "float", "blueos", "notas", "notes", "sidebar", "barra lateral"
+    "fan", "abanico", "radial", "flotante", "float", "blueos", "notas", "notes", "sidebar", "barra lateral",
+    "toque rapido", "quick tap", "columbus", "agitar", "shake"
 )
 
 internal fun LazyListScope.gesturesEnhancementsSection(
@@ -94,6 +98,7 @@ private fun GesturesEnhancementsSectionContent(
     var backScaleRight by remember { mutableStateOf(Settings.Secure.getFloatForUser(context.contentResolver, "back_gesture_inset_scale_right", 1.0f, UserHandle.USER_CURRENT)) }
     var navBarHint by remember { mutableStateOf(getSystemBool(context, "navigation_bar_hint", true)) }
     var hapticLevel by remember { mutableIntStateOf(getSystemInt(context, "haptic_feedback_intensity", 2).coerceIn(0, 3)) }
+    var shakeGestureAction by remember { mutableIntStateOf(getSecureInt(context, "custom_shake_gesture_action", 0).coerceIn(0, 3)) }
     // BlueOS Back Fan Menu
     var backFanEnabled by remember { mutableStateOf(getSecureBool(context, "custom_back_fan_enabled", false)) }
     // Smart Sidebar
@@ -140,6 +145,44 @@ private fun GesturesEnhancementsSectionContent(
                 icon = Icons.Rounded.Gesture,
                 tone = SectionTone.PRIMARY
             ) {
+                NavigationRow(
+                    icon = Icons.Rounded.TouchApp,
+                    title = stringResource(R.string.custom_quick_tap_title),
+                    summary = stringResource(R.string.custom_quick_tap_summary),
+                    onClick = {
+                        val launched = runCatching {
+                            context.startActivity(
+                                Intent().apply {
+                                    component = ComponentName(
+                                        "com.android.settings",
+                                        "com.android.settings.Settings\$ColumbusSettingsActivity"
+                                    )
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                            )
+                        }.isSuccess
+                        if (!launched) {
+                            onLaunchLineagePart("org.lineageos.lineageparts.gestures.TouchscreenGestureSettings")
+                        }
+                    }
+                )
+                SectionDivider()
+                SegmentedRow(
+                    icon = Icons.Rounded.Vibration,
+                    title = stringResource(R.string.custom_shake_gesture_title),
+                    options = listOf(
+                        stringResource(R.string.custom_off),
+                        stringResource(R.string.custom_shake_action_flashlight),
+                        stringResource(R.string.custom_shake_action_camera),
+                        stringResource(R.string.custom_shake_action_screenshot),
+                    ),
+                    selectedIndex = shakeGestureAction,
+                    onSelect = { idx ->
+                        shakeGestureAction = idx
+                        putSecureInt(context, "custom_shake_gesture_action", idx)
+                    }
+                )
+                SectionDivider()
                 NavigationRow(
                     icon = Icons.Rounded.PowerSettingsNew,
                     title = stringResource(R.string.custom_power_menu_title),

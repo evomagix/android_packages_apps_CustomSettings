@@ -1246,6 +1246,7 @@ private fun LockscreenEnhancementsSectionContent(
                     checked = scramblePin,
                     onCheckedChange = {
                         scramblePin = it
+                        putSecureBool(context, "lockscreen_scramble_pin_layout", it)
                         runCatching {
                             LineageSettings.System.putIntForUser(
                                 context.contentResolver,

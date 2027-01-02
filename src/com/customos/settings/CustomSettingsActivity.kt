@@ -25,6 +25,7 @@ import com.customos.settings.obscura.ObscuraAppSettings
 import com.customos.settings.power.WakelockAlarmBlockerSettings
 import com.customos.settings.privacy.ClipboardAccessSettings
 import com.customos.settings.privacy.ClipboardAutoClearFragment
+import com.customos.settings.privacy.HideDevOptionsSettings
 import com.customos.settings.privacy.ParentalControlSettings
 import com.customos.settings.privacy.WorkProfileSettings
 import com.customos.settings.spoof.SpoofingSettings
@@ -118,6 +119,7 @@ open class CustomSettingsActivity : CollapsingToolbarBaseActivity() {
         GameModeSettings::class.java.name -> R.string.custom_gamemode_title
         HapticRemixSettings::class.java.name -> R.string.custom_haptic_remix_title
         ClipboardAutoClearFragment::class.java.name -> R.string.clipboard_auto_clear_title
+        HideDevOptionsSettings::class.java.name -> R.string.custom_hide_dev_options_title
         ParentalControlSettings::class.java.name -> R.string.custom_parental_control_title
         WorkProfileSettings::class.java.name -> R.string.custom_work_profile_title
         NirvanaModeSettings::class.java.name -> R.string.nirvana_mode_title
@@ -156,6 +158,7 @@ open class CustomSettingsActivity : CollapsingToolbarBaseActivity() {
         HapticRemixSettings::class.java.name -> HapticRemixSettings()
         ClipboardAccessSettings::class.java.name -> ClipboardAccessSettings()
         ClipboardAutoClearFragment::class.java.name -> ClipboardAutoClearFragment()
+        HideDevOptionsSettings::class.java.name -> HideDevOptionsSettings()
         ParentalControlSettings::class.java.name -> ParentalControlSettings()
         WorkProfileSettings::class.java.name -> WorkProfileSettings()
         NirvanaModeSettings::class.java.name -> NirvanaModeSettings()
