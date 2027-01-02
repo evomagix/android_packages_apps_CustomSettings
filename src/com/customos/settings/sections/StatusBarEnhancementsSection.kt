@@ -86,7 +86,7 @@ private fun StatusBarEnhancementsSectionContent(
     var privacyProj by remember { mutableStateOf(getSecureBool(context, "enable_projection_privacy_indicator", true)) }
     var sbLogo by remember { mutableIntStateOf(getSecureInt(context, "custom_sb_logo", 0).coerceIn(0, 3)) }
     var sbLogoAccent by remember { mutableStateOf(getSecureBool(context, "custom_sb_logo_accent", false)) }
-    var batteryPercent by remember { mutableStateOf(getSystemInt(context, "status_bar_show_battery_percent", 0).toString()) }
+    var batteryPercent by remember { mutableStateOf(getLineageSystemInt(context, LineageSettings.System.STATUS_BAR_SHOW_BATTERY_PERCENT, 0).toString()) }
     var batteryBar by remember { mutableStateOf(getSystemBool(context, "custom_battery_bar", false)) }
     var batteryBarThickness by remember { mutableIntStateOf(getSystemInt(context, "custom_battery_bar_thickness", 2).coerceIn(1, 5)) }
     var netTrafficMode by remember { mutableIntStateOf(getLineageSecureInt(context, LineageSettings.Secure.NETWORK_TRAFFIC_MODE, 0).coerceIn(0, 3)) }
@@ -521,7 +521,7 @@ private fun StatusBarEnhancementsSectionContent(
                 selectedValue = batteryPercent,
                 onSelect = {
                     batteryPercent = it
-                    putSystemInt(context, "status_bar_show_battery_percent", it.toIntOrNull() ?: 0)
+                    putLineageSystemInt(context, LineageSettings.System.STATUS_BAR_SHOW_BATTERY_PERCENT, it.toIntOrNull() ?: 0)
                     activeDialog = ActiveDialog.NONE
                 },
                 onDismiss = { activeDialog = ActiveDialog.NONE }
