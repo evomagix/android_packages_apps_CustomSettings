@@ -156,6 +156,11 @@ private fun SystemEnhancementsSectionContent(
     var screenStabStrength by remember { mutableIntStateOf(getSecureInt(context, "custom_screen_stabilization_strength", 2).coerceIn(1, 3)) }
     var batteryRingEnabled by remember { mutableStateOf(getSecureBool(context, "custom_battery_ring_enabled", false)) }
     var batteryRingThickness by remember { mutableIntStateOf(getSecureInt(context, "custom_battery_ring_thickness", 3).coerceIn(2, 7)) }
+    var cameraRingIndicators by remember {
+        mutableStateOf(
+            getSecureBool(context, com.customos.settings.display.BatteryRingService.KEY_INDICATORS, true)
+        )
+    }
     var screenshotHideStatus by remember { mutableStateOf(getSecureBool(context, "custom_screenshot_hide_statusbar", false)) }
     var screenshotCopyClip by remember { mutableStateOf(getSecureBool(context, "custom_screenshot_copy_clipboard", false)) }
     var screenshotClipOnly by remember { mutableStateOf(getSecureBool(context, "custom_screenshot_clipboard_only", false)) }
@@ -684,6 +689,22 @@ private fun SystemEnhancementsSectionContent(
                         onValueChange = { v ->
                             batteryRingThickness = v.toInt()
                             putSecureInt(context, "custom_battery_ring_thickness", batteryRingThickness)
+                            com.customos.settings.display.BatteryRingService.sync(context)
+                        }
+                    )
+                    SectionDivider()
+                    SwitchRow(
+                        icon = Icons.Rounded.Tune,
+                        title = stringResource(R.string.custom_camera_ring_indicators_title),
+                        summary = stringResource(R.string.custom_camera_ring_indicators_summary),
+                        checked = cameraRingIndicators,
+                        onCheckedChange = {
+                            cameraRingIndicators = it
+                            putSecureBool(
+                                context,
+                                com.customos.settings.display.BatteryRingService.KEY_INDICATORS,
+                                it
+                            )
                             com.customos.settings.display.BatteryRingService.sync(context)
                         }
                     )

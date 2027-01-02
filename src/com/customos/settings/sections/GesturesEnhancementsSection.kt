@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.DashboardCustomize
 import androidx.compose.material.icons.rounded.Gesture
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.PowerSettingsNew
@@ -45,7 +46,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 private val GESTURES_KEYWORDS_0 = arrayOf(
     "power", "encendido", "menu", "gestos", "gesture", "linterna", "torch", "3 dedos", "screenshot", "captura", "doble toque",
     "pildora", "navbar", "back", "atras", "rotacion", "rotation", "haptic", "vibracion", "brillo", "dim", "proximidad", "colgar",
-    "fan", "abanico", "radial", "flotante", "float", "blueos", "notas", "notes"
+    "fan", "abanico", "radial", "flotante", "float", "blueos", "notas", "notes", "sidebar", "barra lateral"
 )
 
 internal fun LazyListScope.gesturesEnhancementsSection(
@@ -95,6 +96,12 @@ private fun GesturesEnhancementsSectionContent(
     var hapticLevel by remember { mutableIntStateOf(getSystemInt(context, "haptic_feedback_intensity", 2).coerceIn(0, 3)) }
     // BlueOS Back Fan Menu
     var backFanEnabled by remember { mutableStateOf(getSecureBool(context, "custom_back_fan_enabled", false)) }
+    // Smart Sidebar
+    var smartSidebarEnabled by remember {
+        mutableStateOf(
+            getSecureBool(context, com.customos.settings.sidebar.SmartSidebarService.KEY_ENABLED, false)
+        )
+    }
     var backFanTop by remember {
         mutableStateOf(
             Settings.Secure.getStringForUser(context.contentResolver, "custom_back_fan_top", UserHandle.USER_CURRENT)
@@ -373,6 +380,22 @@ private fun GesturesEnhancementsSectionContent(
                         )
                     }
                 }
+                SectionDivider()
+                SwitchRow(
+                    icon = Icons.Rounded.DashboardCustomize,
+                    title = stringResource(R.string.custom_smart_sidebar_title),
+                    summary = stringResource(R.string.custom_smart_sidebar_summary),
+                    checked = smartSidebarEnabled,
+                    onCheckedChange = {
+                        smartSidebarEnabled = it
+                        putSecureBool(
+                            context,
+                            com.customos.settings.sidebar.SmartSidebarService.KEY_ENABLED,
+                            it
+                        )
+                        com.customos.settings.sidebar.SmartSidebarService.sync(context)
+                    }
+                )
             }
 
             SectionCard(

@@ -300,4 +300,27 @@
     <string name="qs_bypass_charging_subtitle_on">%1$d%% · Activado</string>
     <string name="qs_bypass_charging_on">Activado</string>
     <string name="qs_bypass_charging_off">Desactivado</string>
+    <string name="qs_guest_loan_label">Modo Préstamo</string>
+    <string name="qs_guest_loan_on">No molestar activo</string>
+    <string name="qs_guest_loan_off">Desactivado</string>
+
+    <!-- Multi-purpose Camera Ring Indicators -->
+    <string name="custom_camera_ring_indicators_title">Indicadores de privacidad y llamada</string>
+    <string name="custom_camera_ring_indicators_summary">Colorea el anillo en verde para cámara, naranja para micrófono y azul en llamada</string>
+
+    <!-- Smart Sidebar -->
+    <string name="custom_smart_sidebar_title">Barra lateral inteligente</string>
+    <string name="custom_smart_sidebar_summary">Pestaña flotante lateral para abrir Calculadora, Notas, Archivos y Música en ventana libre</string>
+    <string name="custom_smart_sidebar_app_calc">Calculadora</string>
+    <string name="custom_smart_sidebar_app_notes">Notas</string>
+    <string name="custom_smart_sidebar_app_files">Archivos</string>
+    <string name="custom_smart_sidebar_app_music">Música</string>
+
+    <!-- Network Firewall Search & Summary -->
+    <string name="custom_firewall_header_title">Cortafuegos por aplicación</string>
+    <string name="custom_firewall_header_subtitle">Bloquea Wi-Fi, datos móviles o VPN de forma individual por UID</string>
+    <string name="custom_firewall_blocked_summary">%1$d bloqueadas · %2$d activas</string>
+    <string name="custom_firewall_filter_all">Todas (%1$d)</string>
+    <string name="custom_firewall_filter_blocked">Bloqueadas (%1$d)</string>
+    <string name="custom_firewall_filter_active">Activas (%1$d)</string>
 </resources>

@@ -10,6 +10,7 @@
     android:versionName="1.0">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.NETWORK_SETTINGS" />
@@ -184,6 +185,20 @@
             </intent-filter>
         </receiver>
 
+        <!-- Smart Sidebar Edge Handle & Floating Launcher -->
+        <service
+            android:name="com.customos.settings.sidebar.SmartSidebarService"
+            android:exported="false" />
+
+        <receiver
+            android:name="com.customos.settings.sidebar.SmartSidebarBootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
         <receiver
             android:name="com.customos.settings.display.SmartPixelsBootReceiver"
             android:enabled="true"
@@ -243,6 +258,17 @@
             android:exported="true"
             android:icon="@drawable/ic_qs_bypass_charging"
             android:label="@string/qs_bypass_charging_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name="com.customos.settings.privacy.GuestLoanTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_qs_guest_loan"
+            android:label="@string/qs_guest_loan_label"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />

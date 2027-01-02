@@ -298,4 +298,27 @@
     <string name="qs_bypass_charging_subtitle_on">%1$d%% · On</string>
     <string name="qs_bypass_charging_on">On</string>
     <string name="qs_bypass_charging_off">Off</string>
+    <string name="qs_guest_loan_label">Loan / Guest Pin</string>
+    <string name="qs_guest_loan_on">DND Active</string>
+    <string name="qs_guest_loan_off">Off</string>
+
+    <!-- Multi-purpose Camera Ring Indicators -->
+    <string name="custom_camera_ring_indicators_title">Privacy &amp; call ring indicators</string>
+    <string name="custom_camera_ring_indicators_summary">Color the camera ring green for camera, orange for mic recording, and blue during calls</string>
+
+    <!-- Smart Sidebar -->
+    <string name="custom_smart_sidebar_title">Smart Sidebar</string>
+    <string name="custom_smart_sidebar_summary">Floating edge handle to launch Calc, Notes, Files, and Music in freeform windows</string>
+    <string name="custom_smart_sidebar_app_calc">Calc</string>
+    <string name="custom_smart_sidebar_app_notes">Notes</string>
+    <string name="custom_smart_sidebar_app_files">Files</string>
+    <string name="custom_smart_sidebar_app_music">Music</string>
+
+    <!-- Network Firewall Search & Summary -->
+    <string name="custom_firewall_header_title">Per-app Firewall</string>
+    <string name="custom_firewall_header_subtitle">Block Wi-Fi, mobile data, or VPN individually per UID</string>
+    <string name="custom_firewall_blocked_summary">%1$d blocked · %2$d active</string>
+    <string name="custom_firewall_filter_all">All (%1$d)</string>
+    <string name="custom_firewall_filter_blocked">Blocked (%1$d)</string>
+    <string name="custom_firewall_filter_active">Active (%1$d)</string>
 </resources>

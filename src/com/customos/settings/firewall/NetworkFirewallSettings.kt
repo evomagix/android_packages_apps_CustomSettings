@@ -107,6 +107,12 @@ class NetworkFirewallSettings : Fragment() {
     }
 }
 
+private enum class FirewallFilter {
+    ALL,
+    BLOCKED,
+    ACTIVE,
+}
+
 @Composable
 private fun NetworkFirewallScreen() {
     val context = LocalContext.current
@@ -114,7 +120,7 @@ private fun NetworkFirewallScreen() {
     var apps by remember { mutableStateOf<List<FirewallAppItem>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
     var searchQuery by remember { mutableStateOf("") }
-    var onlyRestricted by remember { mutableStateOf(false) }
+    var activeFilter by remember { mutableStateOf(FirewallFilter.ALL) }
 
     LaunchedEffect(Unit) {
         apps = withContext(Dispatchers.IO) { loadInternetApps(context, policyManager) }
@@ -138,15 +144,21 @@ private fun NetworkFirewallScreen() {
         }
     }
 
-    val filtered = remember(apps, searchQuery, onlyRestricted) {
+    val filtered = remember(apps, searchQuery, activeFilter) {
         val q = searchQuery.trim().lowercase()
         apps.filter {
-            (!onlyRestricted || it.hasAnyRestriction) &&
+            val matchesFilter = when (activeFilter) {
+                FirewallFilter.ALL -> true
+                FirewallFilter.BLOCKED -> it.hasAnyRestriction
+                FirewallFilter.ACTIVE -> !it.hasAnyRestriction
+            }
+            matchesFilter &&
                 (q.isEmpty() || it.label.lowercase().contains(q) || it.packageName.lowercase().contains(q))
         }
     }
 
-    val restrictedCount = remember(apps) { apps.count { it.hasAnyRestriction } }
+    val blockedCount = remember(apps) { apps.count { it.hasAnyRestriction } }
+    val activeCount = apps.size - blockedCount
 
     Column(
         modifier = Modifier
@@ -172,14 +184,25 @@ private fun NetworkFirewallScreen() {
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Cortafuegos por aplicación",
+                        text = stringResource(R.string.custom_firewall_header_title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "Bloquea Wi-Fi, datos móviles o VPN de forma individual por UID",
+                        text = stringResource(R.string.custom_firewall_header_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.custom_firewall_blocked_summary,
+                            blockedCount,
+                            activeCount
+                        ),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (blockedCount > 0) MaterialTheme.colorScheme.error
+                        else MaterialTheme.colorScheme.primary
                     )
                 }
             }
@@ -204,14 +227,19 @@ private fun NetworkFirewallScreen() {
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
-                selected = !onlyRestricted,
-                onClick = { onlyRestricted = false },
-                label = { Text("Todas (${apps.size})") }
+                selected = activeFilter == FirewallFilter.ALL,
+                onClick = { activeFilter = FirewallFilter.ALL },
+                label = { Text(stringResource(R.string.custom_firewall_filter_all, apps.size)) }
             )
             FilterChip(
-                selected = onlyRestricted,
-                onClick = { onlyRestricted = true },
-                label = { Text("Restringidas ($restrictedCount)") }
+                selected = activeFilter == FirewallFilter.BLOCKED,
+                onClick = { activeFilter = FirewallFilter.BLOCKED },
+                label = { Text(stringResource(R.string.custom_firewall_filter_blocked, blockedCount)) }
+            )
+            FilterChip(
+                selected = activeFilter == FirewallFilter.ACTIVE,
+                onClick = { activeFilter = FirewallFilter.ACTIVE },
+                label = { Text(stringResource(R.string.custom_firewall_filter_active, activeCount)) }
             )
         }
 

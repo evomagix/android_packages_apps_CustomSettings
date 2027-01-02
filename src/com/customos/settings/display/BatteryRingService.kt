@@ -11,13 +11,19 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.database.ContentObserver
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PixelFormat
 import android.graphics.RectF
+import android.hardware.camera2.CameraManager
+import android.media.AudioManager
+import android.media.AudioRecordingConfiguration
 import android.os.BatteryManager
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.os.UserHandle
 import android.provider.Settings
 import android.view.Gravity
@@ -29,12 +35,20 @@ import kotlin.math.abs
 
 /**
  * Punch-hole neon battery ring around the front camera cutout, with live
- * charging pulse animation and real-time wattage calculation.
+ * charging pulse animation, real-time wattage calculation, and optional
+ * multi-purpose privacy/status indicators (camera, microphone, in-call).
  */
 class BatteryRingService : Service() {
 
     private var ringView: BatteryRingOverlayView? = null
     private var receiverRegistered = false
+    private var indicatorsRegistered = false
+    private var observerRegistered = false
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val activeCameras = mutableSetOf<String>()
+    private var micRecording = false
+    private var inCall = false
 
     private val batteryReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -56,6 +70,36 @@ class BatteryRingService : Service() {
         }
     }
 
+    private val cameraCallback = object : CameraManager.AvailabilityCallback() {
+        override fun onCameraUnavailable(cameraId: String) {
+            activeCameras.add(cameraId)
+            updateIndicatorState()
+        }
+
+        override fun onCameraAvailable(cameraId: String) {
+            activeCameras.remove(cameraId)
+            updateIndicatorState()
+        }
+    }
+
+    private val audioRecordingCallback = object : AudioManager.AudioRecordingCallback() {
+        override fun onRecordingConfigChanged(configs: List<AudioRecordingConfiguration>) {
+            micRecording = configs.isNotEmpty()
+            updateIndicatorState()
+        }
+    }
+
+    private val audioModeListener = AudioManager.OnModeChangedListener { mode ->
+        inCall = mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION
+        updateIndicatorState()
+    }
+
+    private val indicatorsObserver = object : ContentObserver(mainHandler) {
+        override fun onChange(selfChange: Boolean) {
+            syncIndicators()
+        }
+    }
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (!isEnabled(this)) {
             teardown()
@@ -63,6 +107,7 @@ class BatteryRingService : Service() {
             return START_NOT_STICKY
         }
         ensureOverlay()
+        syncIndicators()
         val strokeDp = Settings.Secure.getIntForUser(
             contentResolver, KEY_THICKNESS, 3, UserHandle.USER_CURRENT
         ).coerceIn(2, 7)
@@ -105,9 +150,78 @@ class BatteryRingService : Service() {
             registerReceiver(batteryReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
             receiverRegistered = true
         }
+        if (!observerRegistered) {
+            runCatching {
+                contentResolver.registerContentObserver(
+                    Settings.Secure.getUriFor(KEY_INDICATORS),
+                    false,
+                    indicatorsObserver,
+                    UserHandle.USER_CURRENT
+                )
+                observerRegistered = true
+            }
+        }
+    }
+
+    private fun syncIndicators() {
+        if (areIndicatorsEnabled(this)) {
+            registerIndicators()
+        } else {
+            unregisterIndicators()
+        }
+    }
+
+    private fun registerIndicators() {
+        if (indicatorsRegistered) return
+        val cm = getSystemService(CameraManager::class.java)
+        val am = getSystemService(AudioManager::class.java)
+        runCatching {
+            cm?.registerAvailabilityCallback(cameraCallback, mainHandler)
+        }
+        runCatching {
+            am?.registerAudioRecordingCallback(audioRecordingCallback, mainHandler)
+            micRecording = am?.activeRecordingConfigurations?.isNotEmpty() == true
+        }
+        runCatching {
+            am?.addOnModeChangedListener(mainExecutor, audioModeListener)
+            val mode = am?.mode ?: AudioManager.MODE_NORMAL
+            inCall = mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION
+        }
+        indicatorsRegistered = true
+        updateIndicatorState()
+    }
+
+    private fun unregisterIndicators() {
+        if (indicatorsRegistered) {
+            val cm = getSystemService(CameraManager::class.java)
+            val am = getSystemService(AudioManager::class.java)
+            runCatching { cm?.unregisterAvailabilityCallback(cameraCallback) }
+            runCatching { am?.unregisterAudioRecordingCallback(audioRecordingCallback) }
+            runCatching { am?.removeOnModeChangedListener(audioModeListener) }
+            indicatorsRegistered = false
+        }
+        activeCameras.clear()
+        micRecording = false
+        inCall = false
+        ringView?.updateIndicator(IndicatorState.IDLE)
+    }
+
+    private fun updateIndicatorState() {
+        val state = when {
+            activeCameras.isNotEmpty() -> IndicatorState.CAMERA
+            micRecording -> IndicatorState.MIC
+            inCall -> IndicatorState.IN_CALL
+            else -> IndicatorState.IDLE
+        }
+        ringView?.updateIndicator(state)
     }
 
     private fun teardown() {
+        unregisterIndicators()
+        if (observerRegistered) {
+            runCatching { contentResolver.unregisterContentObserver(indicatorsObserver) }
+            observerRegistered = false
+        }
         if (receiverRegistered) {
             runCatching { unregisterReceiver(batteryReceiver) }
             receiverRegistered = false
@@ -118,6 +232,13 @@ class BatteryRingService : Service() {
         runCatching { getSystemService(WindowManager::class.java)?.removeViewImmediate(v) }
     }
 
+    private enum class IndicatorState {
+        IDLE,
+        CAMERA,
+        MIC,
+        IN_CALL,
+    }
+
     private class BatteryRingOverlayView(context: Context) : View(context) {
         private val density = context.resources.displayMetrics.density
         private var batteryPct = 100
@@ -125,6 +246,7 @@ class BatteryRingService : Service() {
         private var watts = 0.0
         private var pulsePhase = 0f
         private var cutoutRect: RectF? = null
+        private var indicatorState = IndicatorState.IDLE
 
         private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
@@ -166,6 +288,13 @@ class BatteryRingService : Service() {
             invalidate()
         }
 
+        fun updateIndicator(state: IndicatorState) {
+            if (indicatorState != state) {
+                indicatorState = state
+                invalidate()
+            }
+        }
+
         fun stopAnimation() {
             animator.cancel()
         }
@@ -192,6 +321,16 @@ class BatteryRingService : Service() {
                 RectF(cx - r, cy - r, cx + r, cy + r)
             }
             canvas.drawOval(rect, trackPaint)
+            if (indicatorState != IndicatorState.IDLE) {
+                arcPaint.color = when (indicatorState) {
+                    IndicatorState.CAMERA -> Color.rgb(0, 230, 118)   // Active camera green
+                    IndicatorState.MIC -> Color.rgb(255, 87, 34)      // Active mic orange/red
+                    IndicatorState.IN_CALL -> Color.rgb(41, 121, 255) // In-call blue
+                    IndicatorState.IDLE -> Color.rgb(52, 199, 89)
+                }
+                canvas.drawArc(rect, -90f, 360f, false, arcPaint)
+                return
+            }
             arcPaint.color = when {
                 isCharging && watts >= 20.0 -> Color.rgb(0, 230, 255) // Fast charge cyan
                 isCharging -> Color.rgb(76, 217, 100) // Charging neon green
@@ -208,10 +347,16 @@ class BatteryRingService : Service() {
     companion object {
         const val KEY_ENABLED = "custom_battery_ring_enabled"
         const val KEY_THICKNESS = "custom_battery_ring_thickness"
+        const val KEY_INDICATORS = "custom_camera_ring_indicators"
 
         fun isEnabled(context: Context): Boolean =
             Settings.Secure.getIntForUser(
                 context.contentResolver, KEY_ENABLED, 0, UserHandle.USER_CURRENT
+            ) == 1
+
+        fun areIndicatorsEnabled(context: Context): Boolean =
+            Settings.Secure.getIntForUser(
+                context.contentResolver, KEY_INDICATORS, 1, UserHandle.USER_CURRENT
             ) == 1
 
         fun sync(context: Context) {
